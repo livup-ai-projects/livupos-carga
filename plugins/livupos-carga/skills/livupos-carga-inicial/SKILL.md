@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-01.3"
+  versao: "2026-12-01.4"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -422,7 +422,11 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
 
 1. **C1, abertura:** quem está rodando (o login) e o papel na área (`contexto_liv_up_minhas_permissoes`): quem responde
    pela área (dono ou substituto), quem propõe, quem deposita ou só leitor. Diga o efeito de cada gravação antes de
-   qualquer uma. Quem só lê não conduz: diga a quem pedir o acesso de propor e pare.
+   qualquer uma. Quem só lê não conduz: diga a quem pedir o acesso de propor e pare. **O portão:** a linha `> Fonte:`
+   da estratégia da área (e da de cada área de dentro com estratégia própria) diz "saída do retreat"? Se não, a versão
+   oficial ainda não subiu: não confira estratégia, projetos nem indicadores (a subida sobrescreveria) e ofereça só o
+   que não depende dela (os apps e sistemas core, o teste do conector, quem confere cada bloco). Não há calendário:
+   cada área começa quando a versão oficial dela sobe.
 2. **C2, o mapa e a retomada:** tudo o que está publicado na área, por objetivo, e o que já foi conferido, por quem e
    quando (as notas da conferência, as mudanças abertas, o registro dos projetos). O que já foi conferido não se
    pergunta de novo.
@@ -449,7 +453,8 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
    pronto ao admin, que é quem troca o sigilo. Área sigilosa: a abertura depende do admin maior.
 10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
 
-Antes do start, a skill lê se o acompanhamento de projetos está ligado; conector antigo (sem a ferramenta de registro
+Antes do start, a skill lê se o acompanhamento de projetos está ligado; desligado, a conferência segue, o start fica
+pendente (no "Em aberto" e no registro) e se faz depois, numa conversa curta, sem conferir de novo. Conector antigo (sem a ferramenta de registro
 ou sem `estrutura`) se resolve reconectando e abrindo uma conversa nova. Área grande cabe em duas conversas, com o
 "segue tudo deste bloco" para andar rápido.
 

@@ -192,7 +192,7 @@ parceiro ou fornecedor (`geral/fornecedores/`), em qualquer profundidade. Não h
 ## 4. As pastas reservadas: `estrategia/` e `projetos/`
 
 Ficam fora do mínimo e fora das levas da carga: a estratégia (objetivos e metas do ano) e os projetos saem do retreat
-de 01 a 03/12 e foram publicados pelo time central, preliminares; a conferência da área os confere e quem responde
+da liderança e foram publicados pelo time central, preliminares; a conferência da área os confere e quem responde
 pela área valida (`references/conferencia.md`). A pasta nasce com o primeiro documento dela, junto com a visão geral de texto fixo abaixo.
 Meta, projeto ou plano do ano achados no material da carga vão para o plano local como "espera a estratégia"
 (`assets/plano-modelo.md`), sem publicar.

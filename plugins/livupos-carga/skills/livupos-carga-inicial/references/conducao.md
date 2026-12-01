@@ -521,7 +521,7 @@ Na parada C, a contagem por área numa tabela (área, metas, projetos, vai como 
 o que falta contado por diretoria, a lista do acompanhamento contada, e o efeito de enviar
 (`references/estrategia.md`, parada C). No fim, os arquivos para baixar, um por diretoria e o do acompanhamento, com:
 
-> Cada diretor anexa o arquivo da diretoria dele na sessão de 14 a 18/12; o arquivo abre com o que precisa dele. O
+> Cada diretor anexa o arquivo da diretoria dele na conversa de conferência da área; o arquivo abre com o que precisa dele. O
 > arquivo do acompanhamento é para quem dá os códigos e cuida das datas. Quem entrega é você; eu não mando a ninguém.
 > `<Se houve pasta: "Apaguei a pasta de trabalho da conferência (estrategia-2027-trabalho/), com as cópias do material`
 > `e da lista de códigos; os rascunhos estão nos arquivos.">`

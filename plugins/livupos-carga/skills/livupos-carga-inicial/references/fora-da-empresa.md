@@ -30,7 +30,7 @@ marca depois é publicar uma versão nova sem ela." O admin também pode marcar,
 As visões gerais das pastas `estrategia/` e `projetos/` (o texto fixo que diz o que a pasta guarda) nunca levam a
 marca. A visão geral de um projeto é outra coisa: na conferência da estratégia, ela pode levar a marca (a exceção abaixo).
 
-**Exceção: a estratégia 2027 (dezembro de 2026).** A estratégia, os projetos e os indicadores da área estão restritos e
+**Exceção: a estratégia 2027.** A estratégia, os projetos e os indicadores da área estão restritos e
 só abrem no fim da conferência. Ali a skill pergunta, sim, candidato por candidato, o que abre, o que é reescrito e o
 que fica restrito (`references/conferencia.md`, 8.2), por critérios genéricos que incluem esta tabela. O que fica
 restrito leva `fora_da_empresa: true` (o documento inteiro, inclusive a visão geral de um projeto, ou um documento

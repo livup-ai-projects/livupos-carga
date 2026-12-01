@@ -1,14 +1,14 @@
-# Estratégia do ano: captura e conferência (molde v1, dezembro de 2026)
+# Estratégia do ano: captura e conferência (molde v1)
 
 A estratégia de 2027 sai do retreat da liderança. Esta referência tem o molde (seções 1 e 2), a conferência automática
 (seção 5) e duas partes feitas por pessoas diferentes:
 
 - **Captura** (seção 3, para a revisão de fevereiro de 2027; não usada em 2027): alguém do time central transforma o
   material do retreat em rascunhos, confere e manda cada diretoria receber a dela. Ninguém publica nada nessa parte.
-- **Conferência** (14 a 18/12): parte do que está publicado e é feita com qualquer pessoa da área, por partes; quem
+- **Conferência** (cada área no seu tempo, depois que a versão oficial dela sobe): parte do que está publicado e é feita com qualquer pessoa da área, por partes; quem
   responde pela área valida. Está inteira em `references/conferencia.md`.
 
-Em 2027, a estratégia sobe publicada direto pelo time central (30/11 e, com a saída do retreat, 04/12), preliminar, sem passar pela captura
+Em 2027, a estratégia sobe publicada direto pelo time central, preliminar (primeiro uma versão de antes do retreat, depois a versão oficial, a saída do retreat), sem passar pela captura
 desta referência: a conferência não procura rascunho nem proposta do time central. A estratégia da empresa
 (`liv-up/estrategia/2027`) é conferida do mesmo jeito, por quem responde por `liv-up`.
 
@@ -240,7 +240,7 @@ objetivos:                                # só na estratégia de uma área: obj
 ```
 
 - **`dono` e `informa` da meta:** o `dono` responde pela meta e é quem o LivupOS deixa registrar o realizado hoje.
-  O `informa` (decidido em 01/12/2026 para a conversão de 04/12) diz quem informa o número, por exemplo o analista de
+  O `informa` (decidido em 01/12/2026 para a versão oficial) diz quem informa o número, por exemplo o analista de
   dados; o serviço ainda não o lê (a regra de quem lança o número é de janeiro). Os dois só com o e-mail certo da
   pessoa que o documento ou a conferência nomeia; sem pessoa, uma linha no "Em aberto".
 - **Escolha do tipo pelo que o material diz:** número a atingir até uma data é `chegar_a`; um nível que não pode
@@ -374,7 +374,7 @@ diga e aponte quem cria>
   Projeto ainda não registrado não tem código, e isso não é falta.
 - `id_acompanhamento` entra na visão geral só quando o registro pede (o próximo passo da resposta dele).
 
-## 3. Captura (time central, semana de 07/12)
+## 3. Captura (time central)
 
 > **Em 2027 esta seção não foi usada:** a estratégia subiu publicada direto, preliminar, e a conferência parte do que
 > está publicado (`references/conferencia.md`). A captura fica como referência para a revisão de fevereiro de 2027.
@@ -733,7 +733,7 @@ Numa mensagem, mostre:
 Diga o efeito de enviar, numa mensagem só, com o parágrafo de cada caso que existe:
 
 > Em `<áreas>`, vou abrir uma proposta por área com os rascunhos. Nada fica no ar: quem decide cada área vê a proposta
-> na lista de pendências e decide na sessão dele (de 14 a 18/12). Proposta parada há 14 dias expira; se a sessão
+> na lista de pendências e decide na conversa de conferência dele. Proposta parada há 14 dias expira; se a conversa
 > passar disso, os rascunhos continuam no arquivo da diretoria. O LivupOS mostra a proposta a quem decide a área no
 > resumo diário dele; eu não mando mensagem. Para desfazer antes da decisão, eu cancelo a proposta.
 >
@@ -765,7 +765,7 @@ os rascunhos vão nos arquivos, C1):
   ferramenta devolver o tamanho ou o hash do que recebeu, confira também contra `envio.txt`. Um subagente de envio
   custa por si mais do que o material pequeno que justifica a sequência.
 
-Quando quem roda é admin do LivupOS (o caso provável na semana de 07/12), não há envio nenhum, em nenhum caminho:
+Quando quem roda é admin do LivupOS (o caso provável na captura), não há envio nenhum, em nenhum caminho:
 os rascunhos vão só nos arquivos das diretorias (C1).
 
 O pedido ao subagente de envio (troque o que está entre `< >`):
@@ -852,7 +852,7 @@ A captura não registra resultado no LivupOS: o registro de carga é da área. T
 
 A skill não manda esses arquivos a ninguém: quem roda é quem entrega.
 
-## 4. Conferência (14 a 18/12)
+## 4. Conferência
 
 Está em `references/conferencia.md`: parte do que está publicado, qualquer pessoa da área conduz por partes, e quem
 responde pela área valida (tira o `preliminar`). A antiga "etapa de estratégia" (achar o rascunho do time central,

@@ -1,4 +1,4 @@
-# Conferência da área: a estratégia 2027 que já está no LivupOS (dezembro de 2026)
+# Conferência da área: a estratégia 2027 que já está no LivupOS
 
 A estratégia de 2027 de cada área já está publicada no LivupOS, marcada como preliminar: a estratégia do ano (objetivos,
 metas, "Em aberto" e a tabela "Datas combinadas no retreat"), um documento por indicador e um por projeto. A conferência
@@ -16,6 +16,10 @@ para a empresa no fim da conversa com quem responde por ela, depois que ele(a) d
 Abrir é trocar o sigilo para interno, e isso só um admin do LivupOS faz: a skill entrega o manifesto e o pedido (8.5).
 Até lá, a conferência acontece com a estratégia restrita: vale o que C1 diz da leitura restrita.
 
+**Não há calendário.** Cada área confere quando a versão oficial dela sobe e quando quem conduz pode; ninguém sabe
+quando cada uma termina. A skill nunca diz que a conferência tem data marcada nem prazo comum a todas as áreas: o que
+decide se dá para começar é o portão de C1 (a versão oficial já subiu?).
+
 Quem conduz pode ser **qualquer pessoa da área**, não só o diretor: o diretor pode passar um pedaço da conferência a um
 gerente que nunca viu o material. Tudo aqui é escrito para essa pessoa.
 
@@ -23,7 +27,7 @@ gerente que nunca viu o material. Tudo aqui é escrito para essa pessoa.
 
 | Passo | O quê | Quem |
 |---|---|---|
-| C1 | Abertura: quem está rodando, o papel na área e o efeito de cada gravação | qualquer pessoa |
+| C1 | Abertura: quem está rodando, o papel na área, o efeito de cada gravação e se a versão oficial da área já subiu (o portão) | qualquer pessoa |
 | C2 | O mapa da área e o que já foi conferido (por quem e quando) | qualquer pessoa |
 | C3 | O recorte: tudo, um objetivo, uma lista ou "os que são meus"; passar um pedaço a outra pessoa | qualquer pessoa |
 | C4 | Item a item: estratégia, metas, indicadores, projetos (segue, muda ou sai) e os apps e sistemas da área (5.5) | qualquer pessoa |
@@ -118,7 +122,9 @@ estratégia da área). Ele decide o start (C5):
   nesta conversa** (a conferência segue; o start fica para a conversa nova);
 - **desligado:** diga com todas as letras que o start dos projetos fica pendente até o acompanhamento ser ligado, e
   ponha uma linha no "Em aberto" da validação ("Start dos projetos pendente: o acompanhamento ainda não está ligado.
-  Responde: <quem responde pela área>. Até: <data combinada>.").
+  Responde: <quem responde pela área>. Até: <data combinada>."). A conferência segue inteira, inclusive a leitura das
+  datas; elas ficam guardadas como `pendente` (C6). Quando o acompanhamento for ligado, o start se faz numa conversa
+  curta, só com as datas já conferidas, sem conferir nada de novo (C5, "Start que ficou pendente").
 
 **O sigilo da estratégia decide o acesso.** Leia o `sigilo` de `<area>/estrategia/2027` (o cabeçalho que o `ler`
 devolve). Se o `ler` volta o documento em `nao_encontrados`, a pessoa não lê a estratégia (C1b, "nem lê").
@@ -129,6 +135,45 @@ devolve). Se o `ler` volta o documento em `nao_encontrados`, a pessoa não lê a
   áreas de dentro incluídas. Sem a leitura restrita, o `ler` não acha a estratégia nem os projetos, e o registro do
   projeto volta "não encontrado".
 - **`interno` (a área abriu):** basta o direito de propor, com quem responde pela área.
+
+**A versão oficial da área já subiu? (o portão)** Antes de conferir a estratégia, os projetos ou os indicadores, leia
+a linha `> Fonte:` de `<area>/estrategia/2027` (o `ler` que já foi feito para o sigilo; a linha pode continuar em
+outras linhas começadas por `>`). A versão de antes do retreat cita o documento final do Drive "para o retreat"; a
+versão oficial cita o "documento oficial da estratégia 2027, saída do retreat". **A conta é pelo texto: a linha tem
+"saída do retreat"?** Depois da validação ela termina com "conferida com <pessoas> em <data>" (8.3) e continua tendo
+"saída do retreat".
+- **Vale para cada estratégia que a conversa vai conferir:** a da área, a de cada área de dentro com estratégia própria
+  (seção 10; numa área como Operações, a de cada área de dentro, uma por uma) e a da Liv Up. Área de dentro sem
+  estratégia própria segue a da área de cima. Se só uma área de dentro ainda não tem a versão oficial, só ela espera:
+  as outras seguem.
+- **Tem:** siga para C2.
+- **Não tem:** a versão oficial ainda não subiu. Não confira a estratégia, as metas, os projetos nem os indicadores,
+  não registre nada sobre eles (C6) e não dê start (C5): quando a versão oficial sobe, ela sobrescreve o que está lá, e
+  o trabalho se perderia. Diga, numa mensagem só:
+  > A versão oficial da estratégia 2027 de `<Área>` ainda não está no LivupOS: o que está lá é a versão de antes do
+  > retreat. Quando a oficial subir, ela substitui esta, e o que conferíssemos agora se perderia. Enquanto isso, dá
+  > para adiantar o que não depende dela:
+  > - os apps e os sistemas core da área;
+  > - testar o conector do LivupOS nesta conversa;
+  > - escolher quem confere cada bloco, com a mensagem pronta para cada pessoa.
+  > Quando a versão oficial de `<Área>` subir, o time central avisa; aí é abrir uma conversa nova e pedir a
+  > conferência de novo. Quer adiantar algum desses?
+
+  O que cada oferta é:
+  - **Os apps e os sistemas core:** a seção 5.5 inteira, que não depende da estratégia, com o registro dela (C6, em
+    `<area>/visao-geral`).
+  - **O teste do conector:** as checagens desta abertura, sem gravar nada: o `listar` com `estrutura`, as ferramentas
+    `contexto_liv_up_atualizar_projeto` e `contexto_liv_up_conferencia` presentes nesta conversa e o
+    `acompanhamento.ligado`. O resultado numa linha ("seu conector está em dia" ou o que falta, com o caminho de
+    reconectar).
+  - **Quem confere cada bloco:** o recorte e a passagem de C3, pelos blocos que não mudam com a versão oficial (os
+    apps e sistemas; os projetos e as metas de cada pessoa, sem número nenhum). A mensagem de passagem diz que a
+    conferência começa quando a versão oficial subir. Não mostre o mapa de C2 como coisa a conferir.
+
+  Não marque data para a volta: ninguém sabe quando a versão oficial de cada área sobe. Na conversa nova, este portão
+  roda de novo.
+- **Quem não lê a estratégia** (C1b, "nem lê") não tem como ver a linha de fonte: não ofereça o start a ela; diga que
+  ele fica para depois da versão oficial, com quem responde pela área.
 
 ### C1a. O que a pessoa lê primeiro
 
@@ -172,7 +217,8 @@ Uma mensagem, conforme o papel:
   start dos projetos dela, se ela quiser). Não ofereça outro caminho (outra área, outro documento, arquivo para alguém publicar). Sem
   leitura nenhuma da estratégia, diga só a primeira e a segunda frase com "nem lê a estratégia".
 
-A pergunta que fecha C1b é a de C3 (o recorte), depois do mapa (C2).
+Depois de C1b vem o portão ("A versão oficial da área já subiu?", acima). Sem a versão oficial, a mensagem do portão
+fecha a abertura no lugar do mapa. Com ela, a pergunta que fecha C1b é a de C3 (o recorte), depois do mapa (C2).
 
 ## 3. C2. O mapa da área e a retomada
 
@@ -227,7 +273,7 @@ Mostre o mapa numa mensagem, por objetivo, sem caminho nem id:
 ```
 Estratégia de <Área> 2027 (preliminar)
   Objetivo "<nome>": 6 metas, 4 projetos
-    metas: conferidas por <nome> em 15/12 (4 seguem, 1 muda, 1 sai)
+    metas: conferidas por <nome> em <data> (4 seguem, 1 muda, 1 sai)
     projetos: 2 com start dado; 2 por conferir (dono: <nome>)
   Objetivo "<nome>": 5 metas, 3 projetos, nada conferido ainda (donos: <nome>, <nome>)
   A estratégia (objetivos, "Em aberto", datas): por conferir
@@ -236,9 +282,15 @@ Estratégia de <Área> 2027 (preliminar)
 ```
 
 **O que outra pessoa já conferiu não se pergunta de novo.** Mostre quem conferiu e quando ("conferido por <nome> em
-15/12: segue") e siga. Se a pessoa quiser mudar algo já conferido, ela diz; aí vale como conferência nova, com o nome
+<data>: segue") e siga. Se a pessoa quiser mudar algo já conferido, ela diz; aí vale como conferência nova, com o nome
 dela. Projeto com registro já começou: mostre o código, a data final e os marcos (`contexto_liv_up_atualizar_projeto`
 com `ver`) e não pergunte de novo as datas.
+
+**Start que ficou pendente** (projeto com `pendente` no registro da conferência, ou na nota, com as datas na
+observação, de quando o acompanhamento estava desligado ou o conector era antigo): se agora o acompanhamento está ligado
+e a ferramenta aparece (C1), ponha no mapa uma linha "`<N>` projetos com as datas já conferidas esperando o start" e
+ofereça o start deles antes de qualquer outra coisa (C5, "Start que ficou pendente"). Esses projetos já estão
+conferidos: não entram de novo no recorte.
 
 ## 4. C3. O recorte e a passagem de um pedaço
 
@@ -366,7 +418,7 @@ conferido com <nome> em <DD/MM/AAAA>". Até 20 mudanças por chamada; agrupe as 
 - **Objetivos e pilares:** para cada objetivo da área, o nome e a que pilar da Liv Up serve (`serve_a`, lido em
   `liv-up/estrategia/2027`). Pergunta: o objetivo segue como está, muda de nome ou de pilar, ou sai?
 - **"Em aberto":** leia cada linha no formato `- <o quê>. Responde: <quem>. Até: <quando>.`, com ou sem "(semana de
-  14/12)" no fim do "Até" (a conversão de 04/12 tira essa data; aceite os dois). Para cada linha:
+  14/12)" no fim do "Até" (a versão oficial tira essa data; aceite os dois). Para cada linha:
   resolvida (e como), segue aberta (com quem e até quando) ou sai. As linhas que são respondidas noutro bloco
   ficam marcadas como "vai no bloco" e não se perguntam duas vezes. Leia pelo começo da linha, não por texto exato:
   "Datas a definir…" (start), "Quem informa o número…" (metas), "Dono provisório…" ou "Donos provisórios…", das metas
@@ -489,6 +541,15 @@ Antes, a checagem de C1 ("O acompanhamento de projetos está ligado?"): desligad
 "Em aberto"; ligado sem a ferramenta, o conector precisa ser reconectado e o start fica para a conversa nova. Nos dois
 casos, registre as datas confirmadas como `pendente` (C6) e siga.
 
+**Start que ficou pendente.** Numa conversa depois, com o acompanhamento ligado e a ferramenta presente: a data final
+e os marcos vêm da `observacao` do registro `pendente` (ou da nota da conferência). Não pergunte de novo nada do
+projeto nem das datas, e não refaça a conferência. Só a pergunta do marco que já passou (passo 2), porque o dia pode
+ter chegado desde a conferência; depois, a leitura de volta e o ok (passo 3), e o registro. Quem pode é o mesmo do
+passo 6. Registrado, guarde o projeto como `segue` no registro da conferência, com "start dado em <data>" na
+observação (C6). A linha "Start dos projetos pendente" do "Em aberto": se a validação ainda não foi mandada, ela só
+entra em 8.3 se ainda sobrar start pendente; se a estratégia já foi validada, não mande mudança na estratégia só para
+tirá-la (o resumo da estratégia já mostra o registro), e ela sai na próxima mudança da estratégia.
+
 1. **A primeira pergunta do start** (com quem responde pela área): a lista dos projetos em que o dono é a própria
    pessoa, inclusive os provisórios.
    > Por que pergunto: o projeto precisa de alguém que atualize o andamento. Nestes `<N>` projetos, o dono é você
@@ -508,7 +569,7 @@ casos, registre as datas confirmadas como `pendente` (C6) e siga.
    | `AAAA` | 31/12 daquele ano |
    | `a definir na conferência` | pergunte. Sem data combinada, a data final é "fim de 2027" (31/12/2027), dito com essas palavras |
 
-   **Marco que já passou ou cai na semana da conferência** (há marcos em dezembro de 2026): pergunte "esse marco já
+   **Marco que já passou ou cai na semana da conferência** (compare com o dia de hoje; a conferência não tem data fixa): pergunte "esse marco já
    aconteceu?". Sim: registre com a data combinada e, logo depois do registro, conclua o marco
    (`contexto_liv_up_atualizar_projeto` com `concluir_marco`, o marco e a data em que aconteceu), dizendo isso na
    leitura de volta. Não: pergunte a data nova, que entra no registro no lugar da combinada (a tabela do retreat fica
@@ -834,7 +895,7 @@ responde pela área não consegue sozinho. A skill monta o manifesto, guarda e e
 
    Confira `aberta_para_a_empresa` (do `listar` com `estrutura: true`) em cada uma: a abertura da área de cima não
    vale para as de dentro.
-4. **Área sigilosa** (People e Financeiro em dezembro de 2026; a marca é do admin): faça o manifesto do mesmo jeito,
+4. **Área sigilosa** (as que o admin marcou como sigilosas; a marca é do admin): faça o manifesto do mesmo jeito,
    mas diga que a abertura dessas áreas precisa da decisão do admin maior do LivupOS, e o pedido diz isso na primeira
    linha ("a abertura de `<Área>` depende da sua decisão").
 5. **A estratégia da Liv Up** (`liv-up/estrategia/2027`) abre antes das áreas: sem ela, as metas da área que compõem
@@ -889,6 +950,10 @@ Vale "Quando travar" do `SKILL.md`. Os casos desta etapa:
   propor, quem responde pela área. Diga a quem pedir cada um e pare (C1).
 - **Registro recusado** (papel, data, marco): mostre o motivo em palavras, corrija o que é de data, e o que é de papel
   vai para quem responde pela área.
+- **A versão oficial da área ainda não subiu** (a linha `> Fonte:` não diz "saída do retreat"): não confira a
+  estratégia, os projetos nem os indicadores; ofereça o que não depende dela (C1, o portão).
+- **O acompanhamento está desligado:** a conferência segue; o start fica `pendente` e se faz depois, sem conferir de
+  novo (C5, "Start que ficou pendente").
 - **Ninguém sabe responder:** vira "Em aberto", com quem e até quando, e segue.
 - **Sem PyYAML:** `python3 -m pip install --user pyyaml`, ou a lista à mão (`estrategia.md`, seção 5).
 - **Conector antigo** (sem `estrutura` ou sem a ferramenta de registro): desconectar, conectar e abrir conversa nova
