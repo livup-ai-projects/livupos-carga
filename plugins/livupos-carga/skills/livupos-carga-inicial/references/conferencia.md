@@ -76,6 +76,11 @@ levar na validação).
 - O que muda em `<area>/estrategia/...` **nunca publica na hora**, nem para quem responde pela área: precisa da
   aprovação da área **e** da aprovação de `liv-up` (a segunda chave, quem responde pela Liv Up). A única exceção é o
   admin maior do LivupOS, cuja mudança na estratégia publica na hora. `liv-up/estrategia/...` pede só `liv-up`.
+  **Quem dá a última aprovação publica, em qualquer ordem:** quem aprova pela Liv Up não escreve na área, mas, quando
+  a aprovação dela é a última, a plataforma publica (D180 do LivupOS). Por isso quem responde pela área aprova a parte
+  dela ao mandar a validação (8.4), e a aprovação da Liv Up publica. Se a mudança ficar "aprovada, falta publicar"
+  (status `aprovado`: a que ficou assim antes dessa regra, ou com uma aprovação que a plataforma não aceita), quem
+  responde pela área aprova de novo e publica (8.4, passo 5).
 - Projeto (`<area>/projetos/<p>/visao-geral`) e indicador (`<area>/indicadores/<i>`): quem responde pela área publica
   direto; quem propõe manda para aprovação de quem responde pela área (a área do documento ou uma área acima).
 - Só cabe **uma mudança aberta por documento**. Se alguém já mandou mudança num documento, a segunda é recusada até a
@@ -191,8 +196,9 @@ Uma mensagem, conforme o papel:
 - **Quem responde pela área:**
   > Você está como `<nome>`, `<dona|substituta|dono|substituto>` de `<Área>`. Mudança num projeto ou num indicador
   > publica na hora, com o seu ok. A estratégia do ano muda uma vez só, no fim, quando você valida: essa mudança
-  > precisa de duas aprovações, primeiro a da Liv Up (`<nome de quem responde por liv-up>`), depois a sua, que publica.
-  > Dar o start num projeto grava na hora, sem aprovação.
+  > precisa de duas aprovações, a sua, pela área, que você dá ao mandar, e a da Liv Up
+  > (`<nome de quem responde por liv-up>`); quando a Liv Up aprovar, ela é publicada. Dar o start num projeto grava na
+  > hora, sem aprovação.
 - **Quem propõe:**
   > Você está como `<nome>`. Em `<Área>`, você pode propor mudanças: o que você mudar num projeto ou num indicador vai
   > para a aprovação de `<nome de quem responde>` (ou de `<substituto>`). O que muda na estratégia do ano fica
@@ -254,19 +260,30 @@ Leia, sem perguntar nada:
    pelas notas e pelo histórico); e o `contexto_liv_up_historico` da área desde 01/12/2026.
 6. **A validação, se já foi mandada** (com quem responde pela área; é o único caminho da retomada da validação, e
    8.4, passo 4, aponta para cá). Antes do mapa, `contexto_liv_up_minhas_propostas` com
-   `status: ["proposto", "aprovado", "ajuste_solicitado", "rejeitado"]`: a mudança da pessoa em
+   `status: ["proposto", "aprovado", "ajuste_solicitado", "rejeitado", "publicado", "conflito"]`: a mudança da pessoa em
    `<area>/estrategia/2027` cuja justificativa tem, no `Resumo:`, o item "Valida a estratégia 2027 de <Área>" (a
    justificativa começa com "Resumo:"); fique com a mais nova. As `decisoes` dizem quem já aprovou. Mostre o estado em
    uma linha e siga:
-   - **com a aprovação de quem responde por `liv-up`** (ou status "aprovada, falta publicar", quando a ordem saiu
-     trocada): "Validação nº `<N>`: aprovada pela Liv Up, falta o seu ok." e vá direto ao último ok (8.4, passo 5),
-     que publica;
-   - **esperando a Liv Up** (sem a decisão dela): "Validação nº `<N>`: esperando a Liv Up (`<nome>`)." Ofereça a
-     mensagem de novo; quando a Liv Up aprovar, o próximo passo é o último ok (8.4, passo 5);
+   - **publicada** (status `publicado`): "Validação nº `<N>`: publicada em `<data>`. A estratégia de `<Área>` está
+     validada." Se o manifesto ainda não saiu, siga para 8.5; senão, para o mapa;
+   - **esperando a Liv Up** (com a aprovação da área, sem a de quem responde por `liv-up`): "Validação nº `<N>`:
+     esperando a Liv Up (`<nome>`). Quando ela aprovar, a estratégia é publicada; você não precisa voltar." Ofereça a
+     mensagem de novo (C8) e siga para o mapa;
+   - **falta a sua aprovação** (sem a decisão da área: mandada sem aprovar, como na ordem antiga, ou a pessoa disse
+     "depois"): "Validação nº `<N>`: falta a sua aprovação pela área." e vá ao ok de 8.4, passo 2. Se a Liv Up já
+     aprovou, diga que esse ok publica;
+   - **aprovada, falta publicar** (status `aprovado`): "Validação nº `<N>`: aprovada pelas duas, falta publicar." e vá
+     a 8.4, passo 5;
    - **devolvida** (pedido de ajuste): mostre o comentário de quem devolveu, ajuste com a pessoa e reenvie com
-     `contexto_liv_up_atualizar_proposta` (`revisar`). Reenviar recomeça as duas aprovações: diga isso;
+     `contexto_liv_up_atualizar_proposta` (`revisar`). Reenviar recomeça as duas aprovações: diga isso, e peça de novo
+     o ok da área (8.4, passo 2);
    - **recusada:** mostre o comentário; a estratégia segue preliminar. Monte de novo a partir do arquivo local da
-     validação (8.3) e do que o comentário pede.
+     validação (8.3) e do que o comentário pede;
+   - **em conflito** (status `conflito`: a estratégia mudou entre o envio e a última aprovação): a validação não
+     publicou. Ela ainda conta como mudança aberta do documento: uma proposta nova seria recusada. Leia a estratégia de
+     novo, refaça a mudança a partir do arquivo local sobre o texto atual (com o `revisao_base_id` lido agora) e
+     reenvie pela mesma com `contexto_liv_up_atualizar_proposta` (`revisar`), como na devolvida. Reenviar recomeça as
+     duas aprovações: peça de novo o ok da área (8.4, passo 2).
 
 Mostre o mapa numa mensagem, por objetivo, sem caminho nem id:
 
@@ -829,8 +846,9 @@ efeito:
 
 > Validar a estratégia 2027 de `<Área>`: tira a marca de preliminar, `<N>` metas mudam, `<K>` pendências ficam no "Em
 > aberto" com quem responde e até quando, e a linha de fonte diz que a estratégia foi conferida com `<nomes>` em
-> `<data>`. Essa mudança precisa de duas aprovações: primeiro a da Liv Up (`<nome>`), depois a sua, pela área, que é
-> a última e publica. Até as duas, a estratégia continua preliminar. Depois de validada, mudar o número de uma meta
+> `<data>`. Essa mudança precisa de duas aprovações: a sua, pela área, que eu peço logo depois de mandar, e a da Liv
+> Up (`<nome>`). Quando a Liv Up aprovar, ela é publicada, sem você precisar voltar. Até as duas, a estratégia
+> continua preliminar. Depois de validada, mudar o número de uma meta
 > pede o registro do porquê, ao lado do número de partida. A estratégia segue restrita até o admin abrir o que você
 > decidiu que abre (o manifesto, que eu deixo pronto). Posso mandar?
 
@@ -840,24 +858,32 @@ Com o "pode mandar":
    resposta vier `publicado: true`, a mudança saiu por uma conta de admin com acesso total, sem a aprovação da Liv Up,
    o que a conferência não devia fazer (C1). Diga isso à pessoa e ponha na mensagem a quem aprova pela Liv Up, para
    ela conferir depois.
-2. **Não aprove pela área agora.** A ordem é: a Liv Up aprova primeiro; quem responde pela área aprova por último, e
-   essa última aprovação publica (quem responde pela área escreve nela; a Liv Up, não). Se a área aprovasse primeiro,
-   a aprovação da Liv Up deixaria a mudança "aprovada, falta publicar", e seria preciso aprovar de novo. Diga:
-   > Mandei a validação (nº `<N>`). Ela só vale depois de duas aprovações: primeiro a da Liv Up (`<nome>`), depois a
-   > sua, que publica. Quer esperar aqui enquanto `<nome>` aprova, ou volta depois para dar o último ok?
+2. **O ok da área, logo depois de mandar:** `contexto_liv_up_ver_proposta` da mudança que acabou de sair, o resumo do
+   que muda e a pergunta literal:
+   > Aprovo, pela `<Área>`, a validação da estratégia 2027 (nº `<N>`)? Com isso, falta só a Liv Up (`<nome>`): quando
+   > ela aprovar, a estratégia é publicada e deixa de ser preliminar.
+   Só o "sim" a essa pergunta, dentro de 30 minutos do que você mostrou, decide: `contexto_liv_up_decidir_proposta`
+   com `aprovar` e o `diff_hash` mostrado. A resposta traz `aprovacoes_pendentes: ["liv-up"]`; se vier
+   `publicado: true` (a Liv Up já tinha aprovado), diga que a estratégia está validada e siga para 8.5. Se a pessoa
+   disser "depois", a validação fica esperando o ok dela e o da Liv Up; a retomada (C2, item 6) pede o ok de novo.
+   Com o ok dado, diga:
+   > Mandei a validação (nº `<N>`) com a sua aprovação. Falta a da Liv Up (`<nome>`): quando ela aprovar, a
+   > estratégia é publicada, sem você precisar voltar. Quer esperar aqui enquanto `<nome>` aprova, ou seguimos?
    Entregue a mensagem pronta para quem responde pela Liv Up (C8) nas duas saídas.
 3. **Esperar na conversa** (a Liv Up está de plantão): quando a pessoa disser que a Liv Up aprovou, confira
-   (`contexto_liv_up_minhas_propostas` com o `changeset_id`: uma decisão `aprovar` de quem responde por `liv-up`) e siga
-   para o passo 5. Sem a decisão, diga que ainda não chegou e ofereça voltar depois.
-4. **Voltar depois:** antes de sair, guarde o manifesto (8.5, itens 1 e 2), para ele não depender desta conversa.
-   Diga que, quando ela voltar e pedir a conferência da área, a skill mostra a validação e pede o último ok: é a
-   retomada de C2, item 6.
-5. **O último ok:** `contexto_liv_up_ver_proposta`, o resumo do que muda e a pergunta literal:
-   > Aprovo, pela `<Área>`, a validação da estratégia 2027 (nº `<N>`)? Com isso, ela é publicada e deixa de ser
-   > preliminar.
+   (`contexto_liv_up_minhas_propostas` com o `changeset_id`): status `publicado`, diga que a estratégia está validada
+   e siga para 8.5 (o pedido de abertura), não direto para C8. Sem a decisão da Liv Up, diga que ainda não chegou e
+   siga com o manifesto (passo 4). Status `aprovado`: passo 5. Status `conflito`: C2, item 6.
+4. **Seguir sem esperar:** antes de seguir, guarde o manifesto (8.5, itens 1 e 2), para ele não depender desta
+   conversa. Diga que a estratégia é publicada quando a Liv Up aprovar, e que, ao pedir a conferência da área de novo,
+   a skill mostra se ela está "esperando a Liv Up" ou "publicada": é a retomada de C2, item 6.
+5. **Aprovada, falta publicar** (status `aprovado`: a que ficou assim antes da publicação pela plataforma, ou com uma
+   aprovação que a plataforma não aceita): `contexto_liv_up_ver_proposta`, o resumo do que muda e a pergunta literal:
+   > Publico a validação da estratégia 2027 de `<Área>` (nº `<N>`)? Ela já tem as duas aprovações; com isso, deixa de
+   > ser preliminar.
    Só o "sim" a essa pergunta, dentro de 30 minutos, decide: `contexto_liv_up_decidir_proposta` com `aprovar` e o
-   `diff_hash` mostrado. Confira na resposta `publicado: true`, diga que a estratégia está validada e siga para 8.5
-   (o pedido de abertura), não direto para C8.
+   `diff_hash` mostrado (isso publica, sem decisão nova). Confira na resposta `publicado: true`, diga que a estratégia
+   está validada e siga para 8.5.
 6. Recusa por causa dos campos do cabeçalho (`metas`, `objetivos`…): não tire campo para passar; a versão fica no
    arquivo local e a pendência vai ao admin do LivupOS (`SKILL.md`, "Recusas na publicação").
 
@@ -914,7 +940,7 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
 1. **Uma mensagem por área** (para quem responde por ela), com o que ficou em aberto e quem deve o quê:
    > **Conferência da estratégia 2027 de `<Área>`, `<DD/MM>`.** Conferido hoje: `<pedaços>`, por `<nome>`. Falta
    > conferir: `<pedaços>` (`<nome>`). Mudanças esperando a sua aprovação: `<N>` (`<lista curta>`). Projetos com
-   > start: `<N>` de `<M>`. Validação: `<feita, esperando a Liv Up | ainda não>`.
+   > start: `<N>` de `<M>`. Validação: `<publicada | esperando a Liv Up | ainda não>`.
    > Apps e sistemas: `<N>` apps core com ficha (`<K>` novas), `<M>` sistemas de outras áreas apontados, `<J>` por
    > decidir.
    > Ficou devendo:
