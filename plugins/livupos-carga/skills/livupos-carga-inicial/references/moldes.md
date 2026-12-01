@@ -270,8 +270,9 @@ plataforma de apps internos, SaaS ou sistema externo, ERP, ou planilha que é fo
 **Onde mora.** Sempre em `<area>/sistemas/<sistema>` da área que administra, mesmo que só uma frente use: a frente
 aponta para a ficha. App da plataforma mora na área do `owner_area` dele (a plataforma liga o documento ao app por
 ali), mesmo que uma área de dentro o opere: diga isso em "Quem usa". **O nome da ficha de app é o id do app na
-plataforma** (`<area>/sistemas/<id-do-app>`): a plataforma grava os pedidos do app em `sistemas/<id-do-app>/pedidos`,
-ao lado, e a skill nunca cria nem mexe nessa pasta. Área na forma anterior com fichas dentro de uma
+plataforma** (`<area>/sistemas/<id-do-app>`): ao lado dela fica o documento de pedidos do app,
+`sistemas/<id-do-app>/pedidos` (os pedidos do Slack que levaram a mudanças, aprovados por quem responde pela área), e as
+notas de cada deploy ficam em `<area>/notas/apps/<id-do-app>/`. A skill nunca cria nem mexe nesses documentos. Área na forma anterior com fichas dentro de uma
 frente (`<area>/<frente>/sistemas/`): a ficha nova vai para `<area>/sistemas/`, e as antigas ficam onde estão
 (`forma-comum.md`, seção 6).
 

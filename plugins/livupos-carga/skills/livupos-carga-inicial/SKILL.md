@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-01.1"
+  versao: "2026-12-01.3"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -120,7 +120,9 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
     não se pergunta; o que a pessoa já disse não se pergunta de novo. Na conferência da estratégia, o que outra pessoa
     já conferiu também não. Exceção: a captura tem uma parada só (`references/estrategia.md`).
 13. **Tudo abre para a empresa por padrão** (`references/fora-da-empresa.md`). A skill não sugere "não abre" como
-    rotina; o que protege o sensível é o corte da regra 8.
+    rotina; o que protege o sensível é o corte da regra 8. **Exceção: a estratégia 2027.** Ela está restrita e só abre
+    no fim da conferência da área, depois do passo "o que desta área pode abrir" (`references/conferencia.md`, 8.2),
+    em que quem responde pela área decide, trecho por trecho, o que abre, o que é reescrito e o que fica restrito.
 14. **Com o diretor, sem jargão e com nomes:** nada de "subárea", "owner", "frontmatter", "proposta", número de
     decisão, caminho ou id na conversa (o id aparece só como "endereço": na árvore da parada 2, na conferência de cada
     área de dentro e na recusa de endereço).
@@ -144,7 +146,7 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
 - `references/fora-da-empresa.md`: aberto por padrão; o dado que sai do texto; as duas exceções.
 - `references/area-e-ontologia.md`: o que é da área e o que é da ontologia da empresa.
 - `references/conferencia.md`: a conferência da área (a estratégia 2027 publicada: quem pode o quê, retomada, recorte,
-  item a item, start dos projetos, nota da conferência, validação e o que cada pessoa ficou devendo).
+  item a item, start dos projetos, registro da conferência, validação e o que cada pessoa ficou devendo).
 - `references/estrategia.md` e `scripts/conferir_estrategia.py`: o molde da estratégia do ano, a captura e a conferência
   automática.
 - `assets/plano-modelo.md`: o modelo do arquivo local do plano.
@@ -433,11 +435,23 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
 5. **C5, o start dos projetos:** a primeira pergunta é a lista dos projetos em que o dono é quem responde pela área,
    inclusive os provisórios. As datas da tabela "Datas combinadas no retreat" viram dia, são lidas de volta e só então
    registradas (`contexto_liv_up_atualizar_projeto`, `registrar`), um projeto por vez.
-6. **C6, a nota da conferência:** o que foi conferido fica guardado no LivupOS, para a próxima pessoa.
-7. **C7, validar:** só quem responde pela área. Uma mudança só na estratégia do ano tira o `preliminar` e as marcas de
-   versão provisória, leva o que mudou nas metas, reescreve o "Em aberto" (obrigatório) e leva a justificativa
-   padrão. Vai para a aprovação da área e de `liv-up`.
-8. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
+6. **C6, o registro da conferência:** o que foi conferido fica registrado no LivupOS, item por item, para a próxima
+   pessoa e para a auditoria (a nota só sem o registro).
+7. **C7a, o que desta área pode abrir:** só quem responde pela área. A skill varre a estratégia, os projetos e os
+   indicadores por critérios genéricos (pessoas e cargos, terceirização, contrato e termos de parceiro, margem e preço
+   por cliente nomeado, financiamento e dívida, jurídico e regulatório, divergência entre líderes, decisão ainda não
+   comunicada) e mostra cada candidato, um por vez: abre, é reescrito ou fica restrito.
+8. **C7, validar:** só quem responde pela área, e nunca pela conta de um admin com acesso total (publicaria sem a
+   segunda chave: a skill detecta e alerta). Uma mudança só na estratégia do ano tira o `preliminar` e as marcas de
+   versão provisória, leva o que mudou nas metas e o que ficou restrito, reescreve o "Em aberto" (obrigatório) e leva
+   a justificativa padrão, curta. Aprovação: primeiro a Liv Up, depois a área, que publica.
+9. **C7b, o manifesto:** os caminhos que abrem e os que ficam restritos, guardado numa nota restrita, e o pedido
+   pronto ao admin, que é quem troca o sigilo. Área sigilosa: a abertura depende do admin maior.
+10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
+
+Antes do start, a skill lê se o acompanhamento de projetos está ligado; conector antigo (sem a ferramenta de registro
+ou sem `estrutura`) se resolve reconectando e abrindo uma conversa nova. Área grande cabe em duas conversas, com o
+"segue tudo deste bloco" para andar rápido.
 
 A skill decide aqui só as mudanças da conferência da própria área, com quem responde por ela, depois de mostrar o que
 muda e da pergunta literal (C7). Na trilha da carga, a etapa aparece como `◆  Conferência de <Área>`, sem número.

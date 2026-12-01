@@ -27,7 +27,15 @@ O que segura o sensível não é a marca, é o **corte**: o que é de uma pessoa
 **Efeito da marca, para dizer (regra 10):** "Com a marca, só quem lê `<área>` vê este documento; a empresa não. Tirar a
 marca depois é publicar uma versão nova sem ela." O admin também pode marcar, e a marca dele só ele tira.
 
-As visões gerais de `estrategia/` e `projetos/` nunca levam a marca.
+As visões gerais das pastas `estrategia/` e `projetos/` (o texto fixo que diz o que a pasta guarda) nunca levam a
+marca. A visão geral de um projeto é outra coisa: na conferência da estratégia, ela pode levar a marca (a exceção abaixo).
+
+**Exceção: a estratégia 2027 (dezembro de 2026).** A estratégia, os projetos e os indicadores da área estão restritos e
+só abrem no fim da conferência. Ali a skill pergunta, sim, candidato por candidato, o que abre, o que é reescrito e o
+que fica restrito (`references/conferencia.md`, 8.2), por critérios genéricos que incluem esta tabela. O que fica
+restrito leva `fora_da_empresa: true` (o documento inteiro, inclusive a visão geral de um projeto, ou um documento
+separado da estratégia). Ali também não vale o "as metas do ano em `estrategia/` são abertas por desenho" da tabela
+abaixo: custo e margem que compõem meta da empresa são um dos critérios, e quem decide é quem responde pela área.
 
 ## Onde fica a decisão, quando há marca
 

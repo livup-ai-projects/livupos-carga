@@ -708,7 +708,7 @@ def main():
         quem = "dono do projeto" if um_dono else diretor  # papel, não e-mail: a lista vai ao diretor
         cod = codigo_de(cab)
         if not cod or norm(cod) in ("a confirmar", "a dar", "codigo a dar"):
-            falta(caminho, "projeto sem código do acompanhamento (não vai na proposta sem código)", lista)
+            pass  # D171 do LivupOS: o código é opcional; o registro casa o projeto pela pasta da visão geral
         elif not CODIGO.match(cod):
             falta(caminho, f"código `{cod}` fora do formato PRJ-001", lista)
         else:

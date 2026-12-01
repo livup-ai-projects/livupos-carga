@@ -477,12 +477,15 @@ A trilha da conferência:
 ◇  Quem está rodando: <nome>, <papel> em <Área>
 ◆  Conferir: <recorte>
 ○  Start dos projetos
-○  Guardar o que foi conferido
+○  Guardar o que foi conferido   (ao longo do caminho)
+○  O que pode abrir   (só quem responde pela área)
 ○  Validar            (só quem responde pela área)
+○  Manifesto e pedido de abertura
 ○  O que ficou devendo
 ```
 
-Para quem não responde pela área, a linha "Validar" sai da trilha.
+Para quem não responde pela área, as linhas "O que pode abrir", "Validar" e "Manifesto" saem da trilha. Em área
+grande, a trilha diz em qual das duas conversas a pessoa está ("1 de 2: estratégia, metas e indicadores").
 
 ## Captura (time central)
 
