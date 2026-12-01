@@ -1,0 +1,624 @@
+# Conferência da área: a estratégia 2027 que já está no LivupOS (dezembro de 2026)
+
+A estratégia de 2027 de cada área já está publicada no LivupOS, marcada como preliminar: a estratégia do ano (objetivos,
+metas, "Em aberto" e a tabela "Datas combinadas no retreat"), um documento por indicador e um por projeto. A conferência
+percorre tudo isso com quem conhece cada parte, pergunta "segue, muda ou sai" item por item, dá o start nos projetos,
+aponta os apps core e os sistemas de que a área depende e, no fim, quem responde pela área valida: tira a marca de
+preliminar.
+
+Esta referência vale no lugar da antiga "etapa de estratégia". Ninguém do time central manda rascunho: **o ponto de
+partida é o que está publicado** (`contexto_liv_up_listar` e `contexto_liv_up_ler`). Não procure proposta do time
+central, não peça arquivo de captura e não diga que "a estratégia ainda não chegou" quando a área tem
+`<area>/estrategia/2027` publicada.
+
+Quem conduz pode ser **qualquer pessoa da área**, não só o diretor: o diretor pode passar um pedaço da conferência a um
+gerente que nunca viu o material. Tudo aqui é escrito para essa pessoa.
+
+## 0. Em uma tela
+
+| Passo | O quê | Quem |
+|---|---|---|
+| C1 | Abertura: quem está rodando, o papel na área e o efeito de cada gravação | qualquer pessoa |
+| C2 | O mapa da área e o que já foi conferido (por quem e quando) | qualquer pessoa |
+| C3 | O recorte: tudo, um objetivo, uma lista ou "os que são meus"; passar um pedaço a outra pessoa | qualquer pessoa |
+| C4 | Item a item: estratégia, metas, indicadores, projetos (segue, muda ou sai) e os apps e sistemas da área (5.5) | qualquer pessoa |
+| C5 | O start dos projetos (registro com dono, data final e marcos) | quem responde pela área, ou o dono do projeto |
+| C6 | Guardar o que foi conferido (a nota da conferência) | quem deposita na área |
+| C7 | Validar: tirar o preliminar, com o "Em aberto" e a justificativa padrão | **só quem responde pela área** (dono ou substituto) |
+| C8 | Saída: o que cada pessoa ficou devendo, numa mensagem pronta | qualquer pessoa |
+
+Regras da skill que valem aqui: 2 (não manda mensagem), 4 e 5 (fonte, sem suposição), 8 (dado de pessoa), 10 (efeito
+antes do ok), 12 (uma pergunta por mensagem, com o porquê) e 14 (sem jargão, com nomes). A regra 1 ("só quem responde")
+**não** vale na conferência: qualquer pessoa da área conduz, dentro do que o papel dela permite (C1).
+
+**Palavras.** Nada de "painel" em nada que a pessoa leia: a ferramenta `contexto_liv_up_estrategia` é "o resumo da
+estratégia no LivupOS". Nada de "proposta", "frontmatter", "owner": é "mudança que vai para aprovação", "cabeçalho"
+(só se precisar) e "quem responde pela área". Datas e marcos **ficam no LivupOS**: na tabela "Datas combinadas no
+retreat" (o plano combinado) e no acompanhamento do projeto (o andamento). Nunca diga que vão "para fora do LivupOS".
+**Códigos de projeto não se inventam:** o código (`PRJ-0001`) é gerado pelo LivupOS quando o projeto é registrado
+(C5); os marcos são `m1`, `m2`… Nunca escreva `PRJ-001` nem `PRJ-001/M01`.
+
+## 1. Quem pode o quê (conferido no código em 01/12/2026)
+
+`contexto_liv_up_minhas_permissoes` devolve, por área, `ler`, `depositar`, `propor` e `publicar_direto`. Leia a linha da
+área (e das áreas de dentro, se a conferência as cobre) e nomeie o papel:
+
+| Papel | Como se reconhece | O que pode na conferência |
+|---|---|---|
+| **Quem responde pela área** (dono ou substituto, desta área ou de uma área acima) | `publicar_direto` na área **e** a pessoa é o dono ou o substituto em `responsaveis` (de `contexto_liv_up_listar` da área com `estrutura: true`), nesta área ou herdado de uma área acima (a de cima também decide pelas de dentro) | Tudo: confere, publica direto projeto e indicador, dá o start em qualquer projeto da área e das áreas de dentro, decide as mudanças que os outros mandaram e **valida** (C7) |
+| **Quem propõe** | `propor` na área, sem `publicar_direto` | Confere; a mudança num projeto ou indicador vai para aprovação de quem responde pela área; dá o start só nos projetos em que é dono ou condutor (C5); não valida |
+| **Quem deposita** | `depositar`, sem `propor` | Confere e guarda o que achou numa nota (C6); a nota é o caminho oficial de pedir mudança sem propor. Não muda documento nem valida; dá o start só nos projetos em que é dono ou condutor |
+| **Só leitor** | só `ler` | Lê e entende a estratégia. **Não conduz a conferência:** nada do que ele conferir fica guardado. Se é dono ou condutor de um projeto da área, pode dar o start nele (C5), e só isso |
+
+- `publicar_direto` só por ser admin do LivupOS não faz a pessoa responder pela área. Mas o admin com acesso total
+  (o admin maior) **publica na hora** o que manda, projeto, indicador e até a estratégia, sem a segunda chave. Com ele,
+  se não for dono nem substituto: diga esse efeito antes de cada gravação, não monte a validação (que é de quem
+  responde pela área) e guarde o que muda na estratégia na nota, como quem propõe.
+- O start é pelo e-mail no projeto, não pelo papel na área: o dono e o condutor do projeto registram os projetos deles
+  mesmo sem propor na área.
+- O que muda em `<area>/estrategia/...` **nunca publica na hora**, nem para quem responde pela área: precisa da
+  aprovação da área **e** da aprovação de `liv-up` (a segunda chave, quem responde pela Liv Up). A única exceção é o
+  admin maior do LivupOS, cuja mudança na estratégia publica na hora. `liv-up/estrategia/...` pede só `liv-up`.
+- Projeto (`<area>/projetos/<p>/visao-geral`) e indicador (`<area>/indicadores/<i>`): quem responde pela área publica
+  direto; quem propõe manda para aprovação de quem responde pela área (a área do documento ou uma área acima).
+- Só cabe **uma mudança aberta por documento**. Se alguém já mandou mudança num documento, a segunda é recusada até a
+  primeira ser decidida. Por isso, na conferência, **a estratégia do ano (`<area>/estrategia/2027`) muda uma vez só,
+  no fecho (C7)**; até lá, o que muda nela fica guardado na nota da conferência (C6).
+- Start (registro do projeto): o dono e o condutor do projeto (e-mail no cabeçalho da visão geral) e quem responde pela
+  área do projeto ou por uma área acima. O registro grava na hora, sem aprovação, e não tem desfazer.
+- Validar é tirar o `preliminar` da estratégia. A plataforma deixa qualquer pessoa que propõe mandar essa mudança, mas
+  quem aprova pela área é só o dono ou o substituto (e, depois, `liv-up`). **A skill só monta a validação com quem
+  responde pela área.** Quem propõe revisa e manda as mudanças; o fecho é de quem responde pela área.
+
+## 2. C1. Abertura
+
+Sem chamar ferramenta no primeiro turno, diga em duas ou três frases o que é a conferência (texto em C1a). No turno
+seguinte, `contexto_liv_up_minhas_permissoes` e `contexto_liv_up_listar` de `<area>` com `estrutura: true`, que
+devolve `responsaveis` (o dono e o substituto, se herdados da área de cima, a área de cima e as áreas de dentro com os
+donos delas) e `aberta_para_a_empresa`. Não tire isso da visão geral. O login de quem roda é o principal que a
+ferramenta devolve; mostre o nome da pessoa, não o e-mail. Quem responde por `liv-up` (para dizer quem aprova pela
+Liv Up) vem do mesmo `listar`, em `liv-up`.
+
+**O sigilo da estratégia decide o acesso.** Leia o `sigilo` de `<area>/estrategia/2027` (o cabeçalho que o `ler`
+devolve). Se o `ler` volta o documento em `nao_encontrados`, a pessoa não lê a estratégia (C1b, "nem lê").
+- **`restrito` (ou acima):** para conferir, a pessoa precisa de **duas coisas**: a leitura restrita, que só um admin
+  do LivupOS concede, com validade (o dono da área concede só até o nível interno), e o direito de propor, que quem
+  responde pela área concede. Sem a leitura restrita, o `ler` não acha a estratégia nem os projetos, e o registro do
+  projeto volta "não encontrado".
+- **`interno` (a área abriu):** basta o direito de propor, com quem responde pela área.
+
+### C1a. O que a pessoa lê primeiro
+
+> **Conferência da estratégia 2027 de `<Área>`.** No retreat, a liderança fechou objetivos, metas e projetos de cada
+> área, e isso já está no LivupOS, marcado como preliminar. Agora a gente confere com quem conhece cada parte: para
+> cada meta, indicador e projeto, você me diz se segue, muda ou sai. Antes de cada pergunta eu explico o que é aquilo e
+> de onde veio. Você pode conferir tudo ou só uma parte (um objetivo, as suas metas e os seus projetos), e pode parar
+> no meio: o que você conferir fica guardado no LivupOS, e quem continuar não vai ouvir a mesma pergunta. Posso
+> começar?
+
+### C1b. Quem está rodando e o efeito (depois de ler as permissões)
+
+Uma mensagem, conforme o papel:
+
+- **Quem responde pela área:**
+  > Você está como `<nome>`, `<dona|substituta|dono|substituto>` de `<Área>`. Mudança num projeto ou num indicador
+  > publica na hora, com o seu ok. A estratégia do ano muda uma vez só, no fim, quando você valida: essa mudança
+  > precisa de duas aprovações, a sua, pela área, e a da Liv Up (`<nome de quem responde por liv-up>`), antes de valer.
+  > Dar o start num projeto grava na hora, sem aprovação.
+- **Quem propõe:**
+  > Você está como `<nome>`. Em `<Área>`, você pode propor mudanças: o que você mudar num projeto ou num indicador vai
+  > para a aprovação de `<nome de quem responde>` (ou de `<substituto>`). O que muda na estratégia do ano fica
+  > guardado para `<nome de quem responde>` levar na validação, que é de quem responde pela área. Dar o start, você
+  > pode nos projetos em que é dono ou condutor.
+- **Quem deposita:**
+  > Você está como `<nome>`. Em `<Área>`, você pode deixar notas, mas não propor mudanças: o que você conferir fica
+  > numa nota para `<nome de quem responde>`, que decide. Se você vai conduzir uma parte da conferência, peça a ele(a)
+  > o acesso de propor em `<Área>`.
+- **Só leitor (ou nem leitor):**
+  > Você está como `<nome>` e, em `<Área>`, só lê. Para conferir, você precisa poder propor mudanças na área: quem
+  > concede é `<nome de quem responde>` ou `<substituto>` (ou um admin do LivupOS: `<nomes>`). Peça o acesso de
+  > propor em `<Área>` a ele(a). Enquanto isso, posso te explicar o que está publicado, sem gravar nada.
+- **Não lê a estratégia** (estratégia restrita, o `ler` não a acha):
+  > Você está como `<nome>`. A estratégia de `<Área>` ainda é de leitura restrita, e você não está entre quem lê.
+  > Para conferir, você precisa de duas coisas: a leitura, que só um admin do LivupOS concede (`<nomes>`), por um
+  > prazo, e o acesso de propor em `<Área>`, com `<nome de quem responde>` ou `<substituto>`. Peça as duas.
+  > `<Se ela é dona ou condutora de projetos da área: "Nos projetos em que você é dona ou condutora (<lista>), você
+  > pode dar o start agora: quer?">`
+
+  Os nomes dos admins vêm de `contexto_liv_up_minhas_permissoes` com `com_admins`. Pare a conferência aí (fica só o
+  start dos projetos dela, se ela quiser). Não ofereça outro caminho (outra área, outro documento, arquivo para alguém publicar). Sem
+  leitura nenhuma da estratégia, diga só a primeira e a segunda frase com "nem lê a estratégia".
+
+A pergunta que fecha C1b é a de C3 (o recorte), depois do mapa (C2).
+
+## 3. C2. O mapa da área e a retomada
+
+Leia, sem perguntar nada:
+
+1. `contexto_liv_up_ler` de `<area>/estrategia/2027` (inteiro, sem `secoes`, para ter o `revisao_id`) e
+   `contexto_liv_up_listar` de `<area>/indicadores` e de `<area>/projetos`. Na área com áreas de dentro que não têm
+   estratégia própria (seção 10), liste também `<area-de-dentro>/projetos` e `<area-de-dentro>/indicadores`: as metas
+   delas estão na estratégia da área de cima, mas os indicadores e os projetos moram nelas.
+2. `contexto_liv_up_ler` dos documentos que o recorte vai percorrer (até 20 por chamada; em área grande, por bloco, na
+   hora de conferir).
+3. `contexto_liv_up_estrategia` com `area`: os avisos da área e, nos projetos, os que já têm registro. Ela filtra pela
+   área exata: chame uma vez por área de dentro, com ou sem estratégia própria (os projetos de uma área de dentro não
+   vêm com os da área de cima).
+4. **Os apps da área na plataforma** (seção 5.5, passo 1), as fichas em `<area>/sistemas/` (`contexto_liv_up_listar`) e,
+   nelas, quais levam a marca `core` (`contexto_liv_up_ler`). A lista dos apps da plataforma, que custa algumas páginas,
+   só quando o recorte inclui os apps e sistemas; para a linha do mapa, bastam as fichas.
+5. **O que já foi conferido:** as notas da conferência da área (`contexto_liv_up_listar` de `<area>/notas`, título que
+   começa com "Conferência da estratégia 2027"), lidas com `contexto_liv_up_ler`; as mudanças abertas cuja
+   justificativa traz a frase "Conferência da estratégia 2027 de <Área>" (o `contexto_liv_up_pendencias` não devolve a
+   origem: case pela frase). O `pendencias` mostra o que espera a decisão de quem roda, e o
+   `contexto_liv_up_minhas_propostas`, só as da própria pessoa: quem propõe não vê por ali as mudanças dos outros (vê
+   pelas notas e pelo histórico); e o `contexto_liv_up_historico` da área desde 01/12/2026. Quem não lê as notas
+   da área (lê só porque a área abriu para a empresa) não vê o que os outros guardaram: diga isso numa linha e siga com
+   o que dá para ver.
+
+Mostre o mapa numa mensagem, por objetivo, sem caminho nem id:
+
+```
+Estratégia de <Área> 2027 (preliminar)
+  Objetivo "<nome>": 6 metas, 4 projetos
+    metas: conferidas por <nome> em 15/12 (4 seguem, 1 muda, 1 sai)
+    projetos: 2 com start dado; 2 por conferir (dono: <nome>)
+  Objetivo "<nome>": 5 metas, 3 projetos, nada conferido ainda (donos: <nome>, <nome>)
+  A estratégia (objetivos, "Em aberto", datas): por conferir
+  Apps e sistemas: 14 apps da área na plataforma, 3 com ficha (2 core); por conferir
+  Mudanças esperando aprovação: 2 (projeto "<nome>", indicador "<nome>")
+```
+
+**O que outra pessoa já conferiu não se pergunta de novo.** Mostre quem conferiu e quando ("conferido por <nome> em
+15/12: segue") e siga. Se a pessoa quiser mudar algo já conferido, ela diz; aí vale como conferência nova, com o nome
+dela. Projeto com registro já começou: mostre o código, a data final e os marcos (`contexto_liv_up_atualizar_projeto`
+com `ver`) e não pergunte de novo as datas.
+
+## 4. C3. O recorte e a passagem de um pedaço
+
+Uma pergunta, com as opções que o mapa mostrou:
+
+> Por onde você quer conferir? Por que pergunto: em área grande, a conferência funciona melhor dividida entre quem
+> conhece cada parte. Pode ser **tudo**, **um objetivo** ("<nome>"), **uma lista** (só as metas, só os projetos, só
+> **os apps e sistemas da área**, ou os que você disser) ou **os que são seus** (metas e projetos em que você é dono ou condutor: `<N>` metas e `<M>`
+> projetos).
+
+- "Os que são seus": metas com `dono` igual ao e-mail de quem roda e projetos com `dono` ou `condutor` igual a ele.
+  Ponha junto os indicadores dessas metas.
+- **Área grande** (mais de 20 metas ou de 15 projetos): sugira a divisão por objetivo e, dentro dele, metas e projetos
+  juntos. Ofereça passar cada objetivo a quem é dono da maior parte dos itens dele:
+  > As metas e os projetos do objetivo "<nome>" são quase todos de `<nome>`. Quer passar esse pedaço para ele(a)?
+  > Eu deixo pronta uma mensagem para você mandar.
+- **Quem precisa conferir o resto:** ao fechar o recorte, diga numa linha o que fica de fora e quem o mapa indica
+  ("O objetivo '<nome>' fica para `<nome>`, que é dono das metas dele; a estratégia em si fica com `<quem responde>`").
+- **Os apps e sistemas da área** são um pedaço próprio (5.5), que também pode ser passado: em geral, a quem mais usa
+  os apps do time no dia a dia, com a mensagem de passagem.
+- A conferência da parte "a estratégia" (objetivos, pilares e "Em aberto") é de quem responde pela área. Outra pessoa
+  pode ler e comentar, e o comentário vai para a nota (C6).
+
+**A mensagem de passagem** (para quem roda copiar e mandar; a skill não manda):
+
+> Oi, `<nome>`. Estou conferindo a estratégia 2027 de `<Área>` no LivupOS e queria que você conferisse
+> `<o pedaço: o objetivo "<nome>", com <N> metas e <M> projetos>`, que são seus. É rápido: no Claude, com o conector do
+> LivupOS, peça "quero conferir `<o pedaço>` da estratégia de `<Área>`". A skill explica cada item antes de perguntar,
+> e o que você conferir fica guardado. Até `<data>`, por favor.
+> `<Estratégia interna: "Antes, eu te dou o acesso de propor em <Área>." | Estratégia restrita: "Antes, eu te dou o
+> acesso de propor em <Área> e peço a um admin do LivupOS a leitura da estratégia, que ainda é restrita.">`
+
+Se a pessoa que recebe o pedaço não propõe na área, quem responde pela área concede o acesso de propor (e de depositar)
+pela skill de curadoria do LivupOS. Com a estratégia restrita, a leitura é concedida por um admin, com validade (diga
+os nomes): o dono só concede até o nível interno. A conferência não concede acesso.
+
+Quem recebe "os que são seus" com nada no nome dele (as metas estão todas no nome de quem responde pela área, por
+exemplo): ofereça "uma lista" no lugar, com o que quem passou disse ("as metas de qualidade e os projetos de
+fornecedores"), e diga na mensagem de passagem o que é, pelo nome dos itens.
+
+## 5. C4. Item a item
+
+Ordem dentro do recorte: a estratégia (se está no recorte), depois, por objetivo, cada meta com o indicador dela, depois
+os projetos daquele objetivo. **Uma pergunta por mensagem**, e antes dela o contexto: o que é aquilo, em linguagem
+simples, e de onde veio ("veio do documento final da área para o retreat e do que a liderança fechou no retreat";
+"a linha de base é de out/2026, que o documento dá"). Cite o documento oficial pelo nome (a linha `> Fonte:`). Nunca
+pergunte o que outra pessoa já conferiu (C2) nem o que está escrito e a pessoa só precisa confirmar: mostre e
+pergunte "segue, muda ou sai?".
+
+Toda resposta é uma de três:
+
+- **segue**: nada muda; vai para a nota da conferência (C6);
+- **muda**: diga o efeito antes do ok (tabela abaixo) e, com o ok, grave conforme o documento;
+- **sai**: diga o efeito (o documento é arquivado: some da leitura e fica no histórico; a estratégia perde a linha dele
+  no fecho) e, com o ok, arquive (`contexto_liv_up_propor_mudanca` com `arquivar` e o `revisao_base_id`) ou, na
+  estratégia, guarde para o fecho.
+
+"Não sei" é resposta: vira uma linha do "Em aberto" (C7), com quem responde e até quando. Pergunte as duas coisas só
+se a pessoa não disser; se ela não souber, quem responde é quem responde pela área e o prazo é a revisão de fevereiro
+de 2027, e diga que é o padrão.
+
+**Onde grava cada resposta "muda":**
+
+| O item | Onde mora | Quem responde pela área | Quem propõe |
+|---|---|---|---|
+| Objetivo, pilar, meta, "Em aberto" | `<area>/estrategia/2027` | guarda para o fecho (C7): muda uma vez só, com a validação | guarda na nota (C6); quem responde pela área leva no fecho |
+| Indicador | `<area>/indicadores/<i>` | publica na hora | vai para a aprovação de quem responde pela área |
+| Projeto (visão geral) | `<area>/projetos/<p>/visao-geral` | publica na hora | vai para a aprovação de quem responde pela área |
+| Datas do projeto | o registro do projeto (C5) | grava na hora, no start | grava na hora, se é dono ou condutor; senão, guarda na nota |
+
+O texto do efeito, antes do ok, diz o que muda, onde, quem passa a ver e quem precisa aprovar. Exemplo: "Isso muda o
+dono do projeto '<nome>' para `<nome>`. Vai para a aprovação de `<quem responde>`; até ele(a) aprovar, o documento
+continua como está. Posso mandar?"
+
+Cada mudança em projeto ou indicador sai numa chamada de `contexto_liv_up_propor_mudanca` com `alterar` (ou `arquivar`),
+`edicoes` sobre o `revisao_base_id` lido, origem `{ tipo: "mcp", ref: "estrategia-2027/conferencia/<area>" }` e
+justificativa no formato da ferramenta ("Resumo:" e itens), com a frase "Conferência da estratégia 2027 de <Área>,
+conferido com <nome> em <DD/MM/AAAA>". Até 20 mudanças por chamada; agrupe as de um mesmo bloco.
+
+### 5.1 A estratégia (objetivos, pilares, "Em aberto", datas)
+
+- **Objetivos e pilares:** para cada objetivo da área, o nome e a que pilar da Liv Up serve (`serve_a`, lido em
+  `liv-up/estrategia/2027`). Pergunta: o objetivo segue como está, muda de nome ou de pilar, ou sai?
+- **"Em aberto":** leia cada linha no formato `- <o quê>. Responde: <quem>. Até: <quando>.`, com ou sem "(semana de
+  14/12)" no fim do "Até" (a conversão de 04/12 tira essa data; aceite os dois). Para cada linha:
+  resolvida (e como), segue aberta (com quem e até quando) ou sai. As linhas que são respondidas noutro bloco
+  ficam marcadas como "vai no bloco" e não se perguntam duas vezes. Leia pelo começo da linha, não por texto exato:
+  "Datas a definir…" (start), "Quem informa o número…" (metas), "Dono provisório…" ou "Donos provisórios…", das metas
+  ou dos projetos, com qualquer contagem ("das 5 metas", "8 projetos com…") (metas ou projetos), "Periodicidade…" ou
+  "Frequência…" (indicadores).
+- **"Datas combinadas no retreat":** é o plano combinado no retreat, guardado como registro. Não se confere linha a
+  linha aqui: as datas de cada projeto são conferidas no start (C5). A tabela não muda na conferência, a não ser no
+  projeto que sai (C7).
+
+### 5.2 Cada meta
+
+Contexto, numa frase cada: o que a meta mede (o indicador, pelo nome), o tipo dito em palavras e os números.
+
+| `tipo` | Em palavras | Campos a mostrar |
+|---|---|---|
+| `chegar_a` | "chegar a um número até uma data" | de → para, `de_em`, `prazo`, `parciais` e `aspiracao` se houver |
+| `manter` | "manter um nível o ano todo" | `limite`, `sentido` ("no mínimo"/"no máximo"), `periodo` ("todo mês"…; sem `periodo`, diga "o documento não diz o período") |
+| `entrega` | "entregar algo até uma data" | `criterio` (o que conta como entregue) e `prazo` |
+
+Mostre também: a que objetivo serve, o que compõe na Liv Up (`compoe`, pelo nome da meta da empresa), o indicador
+apontado (o nome e a ficha, C5.3) e **quem informa o número**: o campo `informa` da meta, se houver; senão, o que o
+texto diz (a linha "Quem informa o número" do "Em aberto", a frase "responde pelas metas…" do corpo). Depois pergunte
+"segue, muda ou sai?" e, se a meta não tem pessoa que informa, pergunte quem (nome; o e-mail entra no cabeçalho como
+`informa`, só com a pessoa certa).
+
+- Mudar o número enquanto a estratégia é preliminar não pede registro de revisão: a validação é a última mudança livre.
+  Diga isso só se a pessoa perguntar por que pode mudar.
+- O tipo em dúvida ("é chegar a ou manter?"): mostre as duas formas escritas e pergunte.
+- Meta sem dono, ou com o dono provisório (a linha "Dono provisório da meta" ou "das metas"): pergunte quem é o dono.
+
+### 5.3 Cada indicador
+
+Contexto: a `definicao` em uma frase, de onde vem o número (`fonte` e a linha "De onde vem o número") e a frequência
+(`periodicidade` ou a linha "Frequência"). `fonte: a_confirmar` e "Frequência: a confirmar" são o que falta: pergunte
+de onde vem o número e com que frequência ele sai. O indicador aponta, não copia (regra 9): a conta fica no catálogo
+de dados; o documento diz a definição e a origem.
+
+### 5.4 Cada projeto
+
+Contexto: a visão geral em duas linhas (por que existe), o dono (e o condutor), a meta que ele move (pelo nome) e as
+datas da tabela "Datas combinadas no retreat" (data final e marcos, como estão). Depois:
+
+1. **Segue, muda ou sai?** "Sai" arquiva a visão geral do projeto (o projeto não pode ser encerrado antes de
+   registrado); a linha dele sai da estratégia no fecho.
+2. **Dono:** confirma ou troca (com nome e sobrenome; o e-mail você acha no Slack ou pergunta). A linha "Dono
+   provisório: <nome>, até a conferência da estratégia." do "Em aberto" do projeto, com ou sem "(semana de 14/12)" e com
+   ou sem "Candidato citado no documento: <nome>.", diz que o dono é provisório: mostre o candidato, se houver.
+   Confirmado ou trocado, a linha sai do "Em aberto" do projeto, na mesma mudança.
+3. **A meta que ele move:** confirma ou troca.
+4. **Datas:** vão para o start (C5).
+
+### 5.5 Os apps e os sistemas da área
+
+A plataforma de apps internos tem mais de 900 apps, e ninguém sabe quais importam. Este pedaço pergunta a quem conhece
+o dia a dia **quais apps são core** para a área e **de que sistemas ela depende**, internos e externos. Com isso o
+mapa de sistemas da área começa já, e a evolução dos apps core passa a ser acompanhada no LivupOS (a plataforma grava
+os pedidos de cada app em `sistemas/<id-do-app>/pedidos`, ao lado da ficha; a skill nunca cria nem mexe nessa pasta).
+Não há formato novo: valem a etapa 5 do `SKILL.md`, a seção 1 de `references/fontes.md` e o molde "Sistema da área"
+de `references/moldes.md`.
+
+Contexto antes da primeira pergunta:
+> Por que pergunto: a plataforma de apps tem centenas de apps, e o LivupOS precisa saber de quais a área depende.
+> Um app é **core** quando o processo da área depende dele, ou quando o time registra, decide ou opera nele. Esses
+> ganham uma ficha curta no LivupOS (o que é, quem usa, quem cuida), e o resto fica de fora.
+
+1. **Os apps da área.** Pelo conector da plataforma de apps (`fontes.md`, seção 1). O `list_projects` aceita só
+   `name`, `limit` (até 200) e `offset`: **não filtra por `owner_area`**. Por isso:
+   - busque pelo nome da área e as variações dele (`name`), que é barato;
+   - para os de `owner_area` da área (o id dela na plataforma, com `_` no lugar de `-`), percorra a frota com `limit:
+     200` e `offset` (umas 5 páginas, cada uma grande) e filtre à mão. No Claude Code, faça isso num subagente que
+     devolve só a lista da área; sem subagente, avise a pessoa que leva alguns minutos.
+   Para cada app: o nome e o id, a `description` em uma linha, quem criou (o nome, não o e-mail), se está aberto e
+   quando mudou pela última vez (`list_history` com `limit: 1`; o `list_changes` lista as versões do banco, não
+   serve). Sem o conector, peça a lista à pessoa.
+2. **Triagem, em lista curta.** Mostre os apps numa tabela (nome, para que serve, quem criou, aberto, última mudança),
+   em grupos de até 15, os que mudaram mais recentemente primeiro, e pergunte quais são core. A pessoa pode responder
+   em lote ("core: 1, 4 e 7; o resto não"). Depois, numa pergunta à parte: **falta algum app?** (a busca por nome não
+   garante que todos apareceram).
+   - **Core:** ganha a ficha em `<area>/sistemas/<id-do-app>`, pelo molde, com `tags: [sistema, core]`. Já tem ficha:
+     só ganha a marca `core` nas `tags` (se ainda não tem), e a pessoa confere se o texto segue.
+   - **Não core:** não ganha ficha. No máximo uma linha na visão geral ("Sistemas e apps"), ou nada; dashboard e
+     relatório que só mostram número também ficam assim. Ficha que já existe de um app que não é mais core: pergunte
+     se segue (sem a marca) ou sai (arquivar, com o ok).
+   - **De uma área de dentro** (`owner_area` dela): a ficha mora na área de dentro (`<area-de-dentro>/sistemas/<id>`);
+     quem responde pela área de cima também publica lá.
+3. **Os sistemas fora da plataforma.** Uma pergunta: de que outros sistemas os processos da área dependem? SaaS ou
+   sistema externo que a área contrata, ERP, planilha que é fonte de verdade (o time registra nela e o processo
+   depende dela). Para cada um, a ordem "Quem ganha a ficha" do molde: ferramenta de uso geral não entra; planilha de
+   trabalho não é sistema; **o de outra área, inclusive de Tech, vira link** para a ficha da área dona (ou o nome e a
+   área em texto), nunca ficha aqui; o compartilhado tem a ficha na área que administra. O que a área administra e de
+   que o processo depende é core: ficha com `tags: [sistema, core]`.
+4. **A ficha** segue o molde, curta, com a `description` do app como ponto de partida e o que a pessoa confirmar.
+   Nunca entra dado do sistema, credencial, valor de contrato nem nome de pessoa (papel no lugar). O que ela não souber
+   vai para o "Em aberto" da ficha, com quem responde.
+5. **A visão geral da área** (`<area>/visao-geral`, seção "Sistemas e apps") ganha os links das fichas novas e as
+   linhas dos que ficaram sem ficha, numa mudança só, com o `revisao_base_id` lido agora. O que ficou sem resposta
+   ("o app X é core?") vai para o "Em aberto" da visão geral, com quem responde e até quando, e para a nota (C6).
+6. **Efeito e ok.** As fichas novas, as marcas e a mudança da visão geral vão juntas, na mesma leva da conferência
+   (uma chamada de `contexto_liv_up_propor_mudanca`, até 20 mudanças; origem
+   `{ tipo: "mcp", ref: "estrategia-2027/conferencia/<area>/apps-e-sistemas" }`). Antes, o efeito:
+   > Isso cria `<N>` fichas de sistema (`<lista>`), marca `<K>` como core e põe os links na visão geral da área. Elas
+   > são lidas por quem lê a área. `<Quem responde pela área: "Publica na hora." | Quem propõe: "Vai para a aprovação
+   > de <nome>.">` Posso mandar?
+
+A marca `core` é uma tag: o LivupOS aceita (`tags` é uma lista de textos), mas ainda não a lê para nada. Ela serve
+para quem lista as fichas da área e para o mapeamento de sistemas que vem depois.
+
+## 6. C5. O start dos projetos
+
+O start é o registro do projeto no acompanhamento do LivupOS (`contexto_liv_up_atualizar_projeto` com `registrar`):
+grava a data final e os marcos como linha de base, e o projeto passa a ser acompanhado. **Não tem desfazer:** a data
+final e as datas dos marcos depois só mudam por `liv-up`, e o título de um marco nunca muda. Por isso: leitura de
+volta e ok explícito antes de gravar.
+
+Sem a ferramenta `contexto_liv_up_atualizar_projeto` (o acompanhamento ainda não foi ligado), diga numa linha que o
+start fica para quando ele for ligado, guarde as datas confirmadas na nota (C6) e siga.
+
+1. **A primeira pergunta do start** (com quem responde pela área): a lista dos projetos em que o dono é a própria
+   pessoa, inclusive os provisórios.
+   > Por que pergunto: o projeto precisa de alguém que atualize o andamento. Nestes `<N>` projetos, o dono é você
+   > (`<K>` provisórios, porque o retreat não deu nome): `<lista>`. Para cada um, você segue como dono ou passa para
+   > outra pessoa?
+   Sem outro nome, ela segue como dono e o projeto é registrado assim. A troca de dono é uma mudança na visão geral
+   (C4) e entra antes do registro.
+2. **A data final e os marcos**, projeto a projeto, lidos da tabela "Datas combinadas no retreat" (`m<n>: <título>
+   (<data>)`, separados por `; `). O registro aceita **só dia**: converta pela regra fixa e mostre o dia, em DD/MM/AAAA:
+
+   | Na tabela (qualquer ano: 2026, 2027, 2028…) | Dia para o registro |
+   |---|---|
+   | `AAAA-MM-DD` | o próprio dia |
+   | `AAAA-MM` | o último dia do mês (`2027-02` → 28/02/2027; `2028-02` → 29/02/2028) |
+   | `AAAA-T1`, `T2`, `T3`, `T4` | 31/03, 30/06, 30/09 ou 31/12 daquele ano |
+   | `AAAA-S1`, `S2` | 30/06 ou 31/12 daquele ano |
+   | `AAAA` | 31/12 daquele ano |
+   | `a definir na conferência` | pergunte. Sem data combinada, a data final é "fim de 2027" (31/12/2027), dito com essas palavras |
+
+   **Marco que já passou ou cai na semana da conferência** (há marcos em dezembro de 2026): pergunte "esse marco já
+   aconteceu?". Sim: registre com a data combinada e, logo depois do registro, conclua o marco
+   (`contexto_liv_up_atualizar_projeto` com `concluir_marco`, o marco e a data em que aconteceu), dizendo isso na
+   leitura de volta. Não: pergunte a data nova, que entra no registro no lugar da combinada (a tabela do retreat fica
+   como está).
+
+   Projeto sem marco nenhum: o registro pede pelo menos um. Sugira um por trimestre, sem travar ("um marco por
+   trimestre ajuda a ver o andamento; quer algum?"); sem resposta, um marco só, "Projeto concluído", na data final.
+   Marco depois da data final é recusado: pergunte qual das duas muda.
+3. **Leitura de volta** (um bloco por projeto, antes de gravar):
+   > **<Projeto>**, dono `<nome>`. Data final: 31/10/2027. Marcos: m1, Piloto na primeira loja, 28/02/2027; m2,
+   > Escolha das regiões, 31/03/2027. Depois de gravado, só a Liv Up muda essas datas, e o título de um marco não muda.
+   > Posso registrar?
+   Só um "sim" ou "pode registrar" a essa pergunta grava. Grave um projeto por chamada, com os marcos em ordem
+   (`m1`, `m2`…), sem `acompanhado_pelo_ceo`.
+4. **Projeto já registrado** (C2, ou a resposta "já está registrado"): não registre de novo; mostre o código e siga.
+5. **O código no cabeçalho:** se a resposta do registro trouxer o próximo passo de escrever `id_acompanhamento` na
+   visão geral, inclua essa linha numa mudança da visão geral. Quem responde pela área: leia a visão geral de novo (o
+   `revisao_id` mudou se o dono acabou de mudar) e publique. Quem propõe e já tem uma mudança aberta nessa visão
+   geral (a troca de dono, por exemplo): a segunda é recusada, então acrescente a linha à mudança aberta
+   (`contexto_liv_up_atualizar_proposta` com `revisar`). Se a resposta não trouxer o próximo passo, nada a fazer.
+6. **Quem pode registrar:** quem responde pela área (ou por uma área acima) registra qualquer projeto da área e das
+   áreas de dentro; qualquer outra pessoa, qualquer que seja o papel na área, só os projetos em que é dono ou condutor
+   **no documento publicado**. Recusado por
+   papel: guarde as datas confirmadas na nota (C6) e ponha no "o que ficou devendo" de quem responde pela área.
+
+## 7. C6. Guardar o que foi conferido (a nota da conferência)
+
+O que segue, o que muda na estratégia do ano e as datas que não deu para registrar não deixam rastro sozinhos. Eles
+ficam numa **nota da conferência**, uma por pessoa e por pedaço, que é como a próxima pessoa sabe o que já foi visto.
+
+- Quando: no fim de cada pedaço (um objetivo, uma lista) e sempre que a pessoa disser que vai parar.
+- Efeito, antes do ok: "Guardo no LivupOS uma nota com o que você conferiu (o que segue, o que muda e o que ficou em
+  aberto). Ela é lida por quem lê as notas da área, inclusive `<quem responde>`, que leva o que muda na estratégia
+  para a validação. Não muda nenhum documento. Posso guardar?"
+- Chamada: `contexto_liv_up_depositar` na área, título "Conferência da estratégia 2027: <pedaço>, por <nome>", origem
+  `{ tipo: "mcp", ref: "estrategia-2027/conferencia/<area>/nota/<pedaço em minúsculas, com hífen>" }` (a mesma
+  origem atualiza a mesma nota, se a pessoa voltar; o `/nota/` é obrigatório: o depósito procura documento do mesmo
+  autor com a mesma origem, e sem ele acharia as fichas mandadas com `.../apps-e-sistemas` e recusaria), proveniência: fonte "conversa de conferência no Claude", quem afirmou =
+  quem roda, `data_fato` = hoje, motivo "conferência da estratégia 2027 da área".
+- **Sigilo da nota = sigilo da estratégia.** A nota copia números da estratégia; sem `sigilo` no cabeçalho, ela nasce
+  interna. Com a estratégia `restrito`, o conteúdo começa com o cabeçalho `sigilo: restrito` (abaixo); com a
+  estratégia interna, o cabeçalho pode sair.
+- Conteúdo (sem dado de pessoa, sem e-mail; nomes só de quem responde por algo):
+
+```markdown
+---
+sigilo: <o sigilo de <area>/estrategia/2027>
+---
+
+# Conferência da estratégia 2027: <pedaço>, por <nome>
+
+Conferido em <DD/MM/AAAA> por <nome>, a partir da estratégia publicada (revisão <revisao_id>).
+
+## Segue
+- Meta "<nome>": segue.
+- Projeto "<nome>": segue; dono <nome>.
+
+## Muda (na estratégia do ano: vai na validação)
+- Meta "<nome>": para passa de "R$ 51 mi" a "R$ 60 mi". Por quê: <o que a pessoa disse>.
+
+## Mudanças mandadas
+- Projeto "<nome>": dono passa a <nome> (esperando aprovação de <quem responde>).
+
+## Start
+- Projeto "<nome>": registrado com 31/10/2027 e 3 marcos.
+- Projeto "<nome>": datas confirmadas, falta registrar (quem conferiu não é dono): 31/12/2027; m1, <título>, 30/06/2027.
+
+## Sai
+- Projeto "<nome>": arquivado. Por quê: <o que a pessoa disse>.
+
+## Apps e sistemas
+- Core (com ficha): app `<id>`, app `<id>` (ficha nova), <SaaS> (ficha nova).
+- Não core: <N> apps, sem ficha (<K> numa linha da visão geral).
+- De outras áreas (link): <sistema>, de <área>.
+- Por decidir: app `<id>` (falta saber se o processo depende dele). Responde: <nome>.
+
+## Em aberto
+- <o quê>. Responde: <nome>. Até: <quando>.
+```
+
+- Sem `depositar` (quem propõe sem depositar): diga que o que segue e o que muda na estratégia não fica guardado no
+  LivupOS, entregue o mesmo texto numa mensagem pronta para quem responde pela área e ponha no relato (C8) que a
+  retomada desse pedaço não vai aparecer para os outros.
+
+## 8. C7. Validar (só quem responde pela área)
+
+Validar é tirar a marca `preliminar` da estratégia do ano. Quem não é dono nem substituto ouve, se pedir:
+> Validar é de quem responde pela área (`<nome>` ou `<substituto>`). O que você conferiu fica guardado, e ele(a) leva
+> na validação.
+
+### 8.1 Antes de montar
+
+1. **O que foi conferido:** refaça C2 e mostre o que falta conferir, por pedaço, com quem o mapa indica. Pergunta:
+   > Falta conferir `<pedaços>`. Você valida agora, com isso no "Em aberto" (quem responde e até quando), ou espera
+   > `<nomes>`?
+   Validar sem conferir não é proibido, mas cada pedaço não conferido vira uma linha do "Em aberto" ("<pedaço> não foi
+   conferido. Responde: <nome>. Até: <data>.").
+2. **As mudanças da conferência esperando aprovação** (projetos e indicadores que outras pessoas mandaram): para cada
+   uma, `contexto_liv_up_ver_proposta`, o resumo do que muda e a pergunta literal "Aprovo a mudança de `<nome>` em
+   `<documento>`, como está?". Só o "sim" a essa pergunta, dentro de 30 minutos do que você mostrou, decide
+   (`contexto_liv_up_decidir_proposta` com `aprovar` e o `diff_hash` mostrado). "Não": a pergunta literal "Recuso, com
+   o comentário '<o que a pessoa disse>'?" e, com o sim, `rejeitar`. Mudança aberta em `<area>/estrategia/2027`
+   (alguém mandou antes): mostre, peça para decidir primeiro (aprovar ou recusar, com as mesmas perguntas) e só depois
+   monte a validação, porque a validação muda o mesmo documento.
+3. **O que muda na estratégia:** junte o que a pessoa respondeu nesta conversa e o que as notas da conferência
+   guardaram em "Muda" e "Sai". Mostre a lista e confirme cada item que veio de outra pessoa ("<nome> conferiu que a
+   meta '<nome>' muda para R$ 60 mi: entra?").
+
+### 8.2 A mudança que valida
+
+Uma chamada de `contexto_liv_up_propor_mudanca`, `alterar` em `<area>/estrategia/2027` com o `revisao_base_id` lido
+agora, com tudo junto:
+
+- **As marcas de preliminar, achadas no documento publicado** (sem lista fixa): procure "preliminar" e "Preliminar"
+  no cabeçalho e no corpo, e as frases que anunciam versão provisória ("antes do retreat", "até o retreat", "os números
+  podem mudar"). O que costuma aparecer:
+  - `preliminar: true` no topo do cabeçalho: sai. As entradas de `revisoes` que dizem `preliminar: true` **ficam**:
+    são o histórico, e apagar entrada de revisão nunca é parte da validação;
+  - "(preliminar)" no `titulo` e no título do texto (`# ...`): sai;
+  - no `resumo`, o que anuncia versão anterior à conferência: "Preliminar…", "antes do retreat", "até o retreat",
+    "o retreat ainda decide", "versão final levada ao retreat", "na versão final para o retreat". Pode ser a frase
+    inteira ou um pedaço no meio de uma frase: **mostre o resumo antes e depois e pergunte**, porque cortar no meio
+    pode deixar a frase sem sentido. O resumo continua com 20 a 300 caracteres. Resumo sem marca nenhuma fica como
+    está;
+  - a linha `> Fonte:` (que pode continuar em outras linhas começadas por `>`) passa a terminar com ", conferida com
+    <nomes de quem conferiu> em <data ou datas>"; o que ela já cita fica, e a frase dela que diz que os números são
+    preliminares sai;
+  - aviso de acesso restrito ou temporário (um bloco `>` dizendo quem lê até quando): mostre e pergunte se sai, porque
+    ele deixa de valer quando a área abre;
+  - outra frase do corpo que anuncia a versão provisória (um "(preliminar)" ao lado de um número, por exemplo): mostre
+    e pergunte.
+  Mostre cada marca achada, com o trecho, antes de montar. Depois da validação, "preliminar" só pode sobrar em
+  `revisoes` e no que a pessoa decidiu manter.
+- **As metas, objetivos e textos** que mudaram ou saíram (8.1, item 3), com a tabela do texto acertada junto. Meta que
+  sai: sai do cabeçalho e da tabela; o projeto que a movia precisa de outra (pergunte). O `informa` confirmado entra na
+  meta, só com o e-mail certo.
+- **Projeto que saiu:** a linha dele sai da tabela de projetos; na tabela "Datas combinadas no retreat", a linha fica
+  (é o registro do retreat), sem o link e com "(saiu na conferência)" depois do nome.
+- **"Em aberto", obrigatório:** reescrito no formato `- <o quê>. Responde: <nome>. Até: <quando>.`, uma pendência por
+  linha, sem quebrar a linha. Sai o que foi resolvido; o que segue aberto ganha o "Até" real (nunca "conferência da
+  estratégia"); entram o que ficou sem resposta (C4) e os pedaços não conferidos (8.1). Sem pendência nenhuma, a seção
+  fica com a linha "- Nenhuma pendência na validação de <DD/MM/AAAA>." (nunca some).
+- **A justificativa padrão**, no formato da ferramenta:
+  ```
+  Resumo:
+  - Valida a estratégia 2027 de <Área>: tira a marca de preliminar.
+  - Pendências: <N> (lista no Em aberto).
+  - Avisos da estratégia no momento: <contagem por tipo, de contexto_liv_up_estrategia com a área>.
+  - Conferida por <nome> (<pedaços>) e <nome> (<pedaços>), de <DD/MM> a <DD/MM/AAAA>.
+  <Depois: o que mudou nas metas e por quê, uma linha cada, e as notas da conferência citadas pelo caminho.>
+  ```
+  É o que fica no histórico do documento: com o que a área foi validada, quem conferiu e quando.
+
+### 8.3 Efeito, ok e aprovação
+
+Rode a conferência automática na versão final (`scripts/conferir_estrategia.py`, `references/estrategia.md`, seção
+5) só com a estratégia da área (a versão final) e a de `liv-up`, com `--existentes` tirado do `listar` (indicadores e
+projetos da área e das áreas de dentro) e `--subareas` das áreas de dentro sem estratégia própria: link fora do
+formato ou para documento que não existe não vai ao ar. A seção "Datas combinadas no retreat" não conta como data no
+texto. Na saída, ignore a seção `## liv-up` (a estratégia da empresa entra só para a conta, não é desta conferência) e
+o aviso "Sem a lista de códigos" (o código vem do registro). Com áreas de dentro sem estratégia própria, ponha em
+`--existentes` também os indicadores e projetos delas. Traduza o que sobrar em linguagem simples; o que é de quem montou a estratégia (texto, tabela) você corrige
+na mesma mudança, com o ok. Mostre o texto inteiro, se a pessoa pedir, e o
+efeito:
+
+> Validar a estratégia 2027 de `<Área>`: tira a marca de preliminar, `<N>` metas mudam, `<K>` pendências ficam no "Em
+> aberto" com quem responde e até quando, e a linha de fonte diz que a estratégia foi conferida com `<nomes>` em
+> `<data>`. Essa mudança precisa de duas aprovações: a sua, pela área, e a da Liv Up (`<nome>`). Até as duas, a
+> estratégia continua preliminar. Depois de validada, mudar o número de uma meta pede o registro do porquê, ao lado
+> do número de partida. Posso mandar?
+
+Com o "pode mandar":
+
+1. `contexto_liv_up_propor_mudanca` (origem `{ tipo: "mcp", ref: "estrategia-2027/conferencia/<area>" }`). Se a
+   resposta vier `publicado: true` (admin maior do LivupOS), diga que já valeu e pule para C8.
+2. `contexto_liv_up_ver_proposta`, o resumo do que muda e a pergunta literal:
+   > Aprovo, pela `<Área>`, a validação da estratégia 2027 (nº `<N>`)? Depois, falta só a aprovação da Liv Up.
+   Só o "sim" a essa pergunta, dentro de 30 minutos, decide: `contexto_liv_up_decidir_proposta` com `aprovar` e o
+   `diff_hash` mostrado.
+3. Diga o que falta: a aprovação de `liv-up`, com o nome de quem responde por ela, e a mensagem pronta para ela(e)
+   (C8). Se, depois da aprovação da Liv Up, a mudança ficar "aprovada, falta publicar" (quem aprovou por último não
+   escreve na área), quem responde pela área roda a skill de novo e aprova outra vez: isso publica.
+4. Recusa por causa dos campos do cabeçalho (`metas`, `objetivos`…): não tire campo para passar; a versão fica no
+   arquivo local e a pendência vai ao admin do LivupOS (`SKILL.md`, "Recusas na publicação").
+
+## 9. C8. Saída: o que cada pessoa ficou devendo
+
+No fim de cada conversa (não só na validação), entregue, prontas para copiar:
+
+1. **Uma mensagem por área** (para quem responde por ela), com o que ficou em aberto e quem deve o quê:
+   > **Conferência da estratégia 2027 de `<Área>`, `<DD/MM>`.** Conferido hoje: `<pedaços>`, por `<nome>`. Falta
+   > conferir: `<pedaços>` (`<nome>`). Mudanças esperando a sua aprovação: `<N>` (`<lista curta>`). Projetos com
+   > start: `<N>` de `<M>`. Validação: `<feita, esperando a Liv Up | ainda não>`.
+   > Apps e sistemas: `<N>` apps core com ficha (`<K>` novas), `<M>` sistemas de outras áreas apontados, `<J>` por
+   > decidir.
+   > Ficou devendo:
+   > - `<nome>`: `<o quê>`, até `<quando>`.
+2. **Uma mensagem por pessoa a quem foi passado um pedaço** (a de C3, se ainda não saiu) ou que ficou devendo algo.
+3. **Na validação, uma mensagem para quem aprova pela Liv Up**, com o número da mudança, as pendências e os avisos.
+4. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
+   projeto): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
+   entregamos o marco 1").
+
+A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo local
+`conferencia-estrategia-2027-<area>-<AAAA-MM-DD>.md`.
+
+## 10. Áreas de dentro
+
+- **Com estratégia própria** (por exemplo, uma área de dentro que tem `<area-de-dentro>/estrategia/2027`): a
+  conferência é dela, com quem responde por ela, e a validação dela é separada. Chame `contexto_liv_up_estrategia` com
+  a área dela (a da área de cima não traz as de dentro).
+- **Sem estratégia própria** (só a visão geral de `estrategia/`): as metas ficam na estratégia da área de cima, e os
+  projetos moram em `<area-de-dentro>/projetos/`. A conferência da área de cima percorre esses projetos junto, e a
+  tabela "Datas combinadas no retreat" dela os aponta com `../../<area-de-dentro>/projetos/<p>/visao-geral.md`. Quem
+  responde pela área de cima também publica e registra nas áreas de dentro.
+
+## 11. Quando travar
+
+Vale "Quando travar" do `SKILL.md`. Os casos desta etapa:
+
+- **Mudança aberta de outra pessoa no mesmo documento:** a ferramenta recusa a segunda. Diga quem mandou e que a sua
+  espera a decisão de quem responde pela área; guarde a sua na nota (C6). Não crie outro documento para contornar.
+- **A estratégia ainda é restrita e a pessoa não lê:** a leitura só um admin concede, com validade; o direito de
+  propor, quem responde pela área. Diga a quem pedir cada um e pare (C1).
+- **Registro recusado** (papel, data, marco): mostre o motivo em palavras, corrija o que é de data, e o que é de papel
+  vai para quem responde pela área.
+- **Ninguém sabe responder:** vira "Em aberto", com quem e até quando, e segue.

@@ -461,60 +461,28 @@ A leva para publicar, com o efeito:
 > quem lê `<Área>` passa a vê-los`<, e as <N> notas ficam como anotação, não como texto oficial>`. Para corrigir
 > depois, publica-se uma versão nova; para tirar do ar, arquiva-se; a versão anterior fica no histórico. Posso publicar?
 
-## Etapa de estratégia (depois do retreat)
+## Conferência da área (a estratégia 2027 publicada)
 
-**Se nada chegou** (nem proposta nem arquivo do time central), uma frase só, sem parada:
+O que a pessoa lê na conferência está em `references/conferencia.md`: a abertura (C1a e C1b, com o papel de quem roda
+e o efeito de cada gravação), o mapa do que já foi conferido (C2), a pergunta do recorte e a mensagem de passagem
+(C3), o contexto antes de cada pergunta (C4), a leitura de volta das datas (C5), o efeito da nota (C6), o efeito da
+validação e as perguntas literais de aprovar (C7) e as mensagens do que cada pessoa ficou devendo (C8).
 
-> A estratégia da diretoria ainda não chegou: o time central monta a partir do retreat. As pastas de estratégia e
-> de projetos nascem quando ela chegar.
+Quem roda pode ser um gerente que nunca viu o material: diga de onde veio cada coisa (o documento final da área para o
+retreat e o que a liderança fechou no retreat) antes de perguntar. Uma pergunta por mensagem.
 
-**Se chegou**, abra assim:
+A trilha da conferência:
 
-> **Estratégia de `<Área>`.** O time central montou, a partir do retreat, `<N>` metas e `<M>` projetos
-> da sua diretoria. Eu conferi com o que já existe; abaixo, o que está pronto e o que falta. Nada vai ao ar sem o seu
-> ok. `<Se veio por arquivo e ele não anexou: "Se você recebeu o arquivo da estratégia da sua diretoria, anexe aqui.">`
+```
+◇  Quem está rodando: <nome>, <papel> em <Área>
+◆  Conferir: <recorte>
+○  Start dos projetos
+○  Guardar o que foi conferido
+○  Validar            (só quem responde pela área)
+○  O que ficou devendo
+```
 
-Depois, numa mensagem: as metas em tabela (meta, de, para, prazo, o que compõe), cada projeto em duas linhas
-(o que é e quem é o dono), o que falta por documento, e o que outras diretorias esperam dos projetos dele:
-
-> `<Diretoria>` diz que o projeto `<nome>` depende de `<o que espera>` do seu projeto `<nome>`. O material da sua área
-> não cita esse pedido. Dá para entregar?
-
-Pedido que o material da área dele já cita vai numa linha, sem pergunta: "`<Diretoria>` conta com `<o que espera>`
-do `<projeto>`; o material da sua área diz `<como cita>`. Se mudou, me diga."
-
-**Parada 7** (efeito):
-
-> Publicar a estratégia de `<Área>`: `<N>` metas e `<M>` projetos. A empresa toda lê, porque as pastas de estratégia
-> e de projetos são abertas para a empresa, mesmo com a área fechada`<,
-> exceto "<documento com a marca>", que fica fora da leitura pela empresa>`. Os números publicados são o compromisso do
-> ano: se mudarem depois, a mudança entra ao lado, com o porquê, e o número de partida continua lá. Para tirar um
-> documento do ar, você mesmo arquiva; a versão fica no histórico. Datas e andamento continuam na ferramenta de
-> acompanhamento. Posso publicar?
-
-Depois do "pode publicar", se veio rascunho do time central, mostre o que muda (o diff, em resumo) e faça **uma** destas
-perguntas, com o número; só o "sim" a ela decide o rascunho:
-
-> Aprovo como está o rascunho que o time central mandou (nº `<N>`)? Isso publica os `<N>` documentos dele de uma vez.
-
-> Recuso o rascunho que o time central mandou (nº `<N>`) e publico a sua versão no lugar? Recusar não publica nada;
-> em seguida, eu publico a sua versão, com `<N>` documentos. Se o LivupOS recusar a publicação, nada fica no ar e a sua
-> versão fica guardada no arquivo, para publicar depois. Fica de fora: `<documentos que saíram>`.
-
-## Só a estratégia
-
-Quando o owner vem só conferir a estratégia da diretoria (a área já teve carga), a primeira resposta é esta, sem
-chamar ferramenta no mesmo turno:
-
-> **Estratégia de `<Área>` 2027.** O time central montou, a partir do retreat, a estratégia da sua diretoria: as metas
-> do ano e um documento por projeto. Eu confiro com o que já está no LivupOS, mostro o que falta e pergunto só o que
-> muda os documentos. Nada vai ao ar sem o seu ok. Leva de 20 a 40 minutos. Se você recebeu o arquivo da estratégia
-> da sua diretoria, anexe aqui. Posso começar?
-
-A trilha tem três passos: `A área`, `Estratégia de <Área>`, `Fechar`. A parada 1 aqui é só a linha de quem responde
-(etapa 1, sem a pergunta das áreas de dentro), seguida da conferência. Na conversa com o diretor, o que o time
-central mandou é "o rascunho do time central", não "proposta"; o número dele aparece só na pergunta de aprovar ou
-recusar.
+Para quem não responde pela área, a linha "Validar" sai da trilha.
 
 ## Captura (time central)
 
@@ -605,8 +573,8 @@ Depois, as sugestões que valem (cada uma numa linha, e a pessoa decide):
 > - `<N>` notas do seu Livup Brain viraram texto oficial. Se quiser, eu ponho em cada uma o link para o documento.
 >   Só com o seu ok, e sem mexer no diário nem nas reuniões.
 > - `<N>` metas e `<M>` projetos que achei estão no plano, em "espera a estratégia", para o retreat.
-> - `<Só se há rascunho do time central:>` O time central já mandou a estratégia de `<Área>`. Dá para conferir agora
->   ou noutra conversa ("quero conferir a estratégia de `<Área>`").
+> - `<Só se a área tem a estratégia 2027 preliminar:>` A estratégia de `<Área>` está no LivupOS, ainda preliminar. A
+>   conferência é uma conversa à parte, que pode ser dividida entre o time ("quero conferir a estratégia de `<Área>`").
 
 ## Quando travar
 

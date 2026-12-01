@@ -62,8 +62,8 @@ Regras para usar:
    - Na carga: faça a etapa 1 e a 2 (criar as áreas de dentro e o pedido ao admin não dependem da forma dos documentos) e monte o
      mínimo como rascunho, sem publicar. Diga o texto de `references/conducao.md`, "Forma desconhecida", na parada 1 e
      de novo antes de mostrar o rascunho.
-   - Na sessão só de estratégia: confira e mostre o que falta (etapa de estratégia, até antes da parada 7), sem
-     publicar, e entregue `estrategia-2027-<area>-conferida-AAAA-MM-DD.md`.
+   - Na conferência da estratégia: confira item a item, sem gravar nada (nem mudança, nem nota, nem registro de
+     projeto), e entregue `conferencia-estrategia-2027-<area>-AAAA-MM-DD.md` com o que foi conferido.
    - Não publique nada. Registre no plano a forma "desconhecida, não publicar", a versão que veio e o que a definição
      traz de novo. Entregue o plano e o rascunho e encerre, sem checklist e sem registrar resultado.
 5. **Sem o campo no schema** (conector antigo): use este arquivo e siga, sem travar. Diga na parada 1 como reconectar
@@ -77,7 +77,7 @@ Regras para usar:
    mensagens às áreas de dentro esperam a publicação, como sempre. Não há fechamento com registro de resultado.
    **Vale para toda publicação da carga**, não só o mínimo: com `versao_atual` abaixo de 4, nenhuma leva sai
    (sistemas, indicadores, documentos do dia a dia ficam em rascunho no plano), nada leva `estrutura: 4` e nenhuma
-   visão geral troca `estrutura: 3` por `4`. A etapa de estratégia segue as regras dela (`estrategia.md`).
+   visão geral troca `estrutura: 3` por `4`. A conferência da estratégia segue as regras dela (`conferencia.md`).
 
 ## 1. A árvore (a raiz fixa)
 
@@ -192,8 +192,8 @@ parceiro ou fornecedor (`geral/fornecedores/`), em qualquer profundidade. Não h
 ## 4. As pastas reservadas: `estrategia/` e `projetos/`
 
 Ficam fora do mínimo e fora das levas da carga: a estratégia (objetivos e metas do ano) e os projetos saem do retreat
-de 01 a 03/12, montados pelo time central, e entram pela etapa de estratégia, conferidos por quem responde pela área
-(`references/estrategia.md`). A pasta nasce com o primeiro documento dela, junto com a visão geral de texto fixo abaixo.
+de 01 a 03/12 e foram publicados pelo time central, preliminares; a conferência da área os confere e quem responde
+pela área valida (`references/conferencia.md`). A pasta nasce com o primeiro documento dela, junto com a visão geral de texto fixo abaixo.
 Meta, projeto ou plano do ano achados no material da carga vão para o plano local como "espera a estratégia"
 (`assets/plano-modelo.md`), sem publicar.
 
@@ -201,8 +201,7 @@ As duas pastas são abertas para a empresa toda por regra da Liv Up, mesmo numa 
 genérico e sem nada da área além do nome. Se a lista `pastas_abertas_para_a_empresa` vier diferente desse par, a forma é
 desconhecida (seção 0, item 4).
 
-Se a pasta já existe na área, não crie de novo nem altere. Exceção: na etapa de estratégia, se a visão geral não é o
-texto fixo, a skill oferece trocar, com o ok de quem responde (`references/estrategia.md`, seção 4).
+Se a pasta já existe na área, não crie de novo nem altere. A conferência da área também não mexe nelas.
 
 **`<area>/estrategia/visao-geral`** (troque só `<Área>`; estas visões gerais não têm a linha `> Fonte:`):
 

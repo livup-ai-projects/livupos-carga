@@ -18,7 +18,7 @@ assim, por tipo (`geral/politicas/`); nunca com nome reservado (`forma-comum.md`
 | Regra de cálculo | o que entra na prévia da folha, qual verba vai em cada conta contábil (se é de uma área de dentro, entra pela carga dela) | Regra de cálculo (abaixo) | `processo` |
 | Indicador | absenteísmo, turnover, pontualidade | Indicador (`moldes.md`), um documento em `indicadores/`, sem meta | `referencia` |
 | Termo | falta justificada, desistente, new hire | Glossário da área (`moldes.md`) | `glossario` |
-| Sistema da área | o que a área administra e de que um processo dela depende: app da plataforma do time em que ele registra ou opera, planilha que é fonte de verdade de um processo, SaaS, ERP ou sistema externo que a área contrata (sistema de outra área, inclusive de tech, ferramenta geral, planilha de análise e painel não; ver a ordem em `moldes.md`) | Sistema da área (`moldes.md`), a ficha em `<area>/sistemas/` | `referencia` |
+| Sistema da área | o que a área administra e de que um processo dela depende: app da plataforma do time em que ele registra ou opera, planilha que é fonte de verdade de um processo, SaaS, ERP ou sistema externo que a área contrata (sistema de outra área, inclusive de tech, ferramenta geral, planilha de análise e dashboard não; ver a ordem em `moldes.md`) | Sistema da área (`moldes.md`), a ficha em `<area>/sistemas/` | `referencia` |
 | Ritual | daily, semanal, comitê | Uma linha na visão geral da área (`moldes.md`); documento em `geral/` (na frente dele) só se tem regra própria | `referencia` |
 | Meta, projeto, plano do ano | meta de turnover de 2027, projeto de nova trilha, plano de ação do ano | Não sobe na carga: vai para o plano como "espera a estratégia" (`forma-comum.md`, seção 4) | — |
 

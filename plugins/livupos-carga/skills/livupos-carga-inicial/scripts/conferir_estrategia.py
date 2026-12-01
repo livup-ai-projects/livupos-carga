@@ -12,7 +12,7 @@ Uso:
 --existentes: caminhos que já existem no LivupOS (um por linha), tirados do listar: indicadores e projetos.
 --codigos: a lista de códigos do acompanhamento, como ela vier (CSV com cabeçalho, separado por vírgula ou ponto e
   vírgula, UTF-8 ou Latin-1). Coluna do código obrigatória (`codigo` ou `código`); `projeto` ou `nome`, `diretoria` e
-  `dono` (e-mail ou nome) opcionais. Marco: a coluna `marco` (PRJ-001/M01) ou a linha cujo código tem barra. Uma
+  `dono` (e-mail ou nome) opcionais. Marco: a coluna `marco` (PRJ-0001/m1) ou a linha cujo código tem barra. Uma
   linha por marco, com o código do projeto repetido, é aceita.
 --subareas: as subáreas que existem no LivupOS, cada uma com a diretoria-pai (producao=operacoes,last-mile=logistica).
   O que falta num projeto de subárea vai para a lista da diretoria-pai, que é quem confere. Projeto cuja primeira
@@ -42,7 +42,9 @@ except ImportError:  # pragma: no cover
     sys.exit(2)
 
 CODIGO = re.compile(r"^PRJ-\d{3,}$")
-MARCO = re.compile(r"^(PRJ-\d{3,})/M\d{2,}$")
+# O marco do registro (PRJ-0001/m1, gerado ao registrar o projeto) e o da lista antiga (PRJ-001/M01), aceito para não
+# quebrar a captura que ainda tenha a lista.
+MARCO = re.compile(r"^(PRJ-\d{3,})/(?:M\d{2,}|[a-z0-9][a-z0-9-]{0,59})$")
 MESES = (r"janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro"
          r"|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez")
 DATA_NO_TEXTO = re.compile(
@@ -154,9 +156,10 @@ def escrever(n, unidade):
 
 
 def sem_partes_permitidas(corpo):
-    """Tira do texto o que pode ter data: a linha de Fonte, "Fora do escopo" e "Em aberto"."""
+    """Tira do texto o que pode ter data: a linha de Fonte, "Fora do escopo", "Em aberto" e "Datas combinadas no
+    retreat" (a tabela do plano combinado, no fim da estratégia da área: é o único lugar da estratégia com datas)."""
     corpo = re.sub(r"^>\s*Fonte:.*(\n>.*)*", "", corpo, flags=re.MULTILINE)
-    return re.sub(r"^#{2,4}\s+(Fora do escopo|Em aberto).*?(?=^#{2,4}\s|\Z)", "", corpo,
+    return re.sub(r"^#{2,4}\s+(Fora do escopo|Em aberto|Datas combinadas no retreat).*?(?=^#{2,4}\s|\Z)", "", corpo,
                   flags=re.MULTILINE | re.DOTALL | re.IGNORECASE)
 
 
@@ -836,7 +839,7 @@ def main():
             if marco:
                 m = MARCO.match(marco)
                 if not m:
-                    falta(caminho, f"o marco `{marco}` está fora do formato PRJ-001/M01", quem)
+                    falta(caminho, f"o marco `{marco}` está fora do formato PRJ-0001/m1", quem)
                 else:
                     cod_alvo = id_do_projeto.get(alvo) if alvo else None
                     if cod_alvo and CODIGO.match(cod_alvo) and m.group(1) != cod_alvo:

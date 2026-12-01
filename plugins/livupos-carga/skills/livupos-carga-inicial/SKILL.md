@@ -1,17 +1,17 @@
 ---
 name: livupos-carga-inicial
 description: |
-  Guia o diretor (ou quem responde por uma área da Liv Up, ou o substituto) a montar o contexto da área no LivupOS:
-  primeiro a estrutura (a área, quem responde e quem substitui, as áreas de dentro e quem responde por cada uma,
-  criadas com o ok dele; abrir fica num pedido ao admin), depois o mínimo (visão geral e glossário), publicado só com o ok dele, e então
-  uma mensagem pronta para cada responsável rodar a carga da área de dentro. Sistemas, indicadores e os documentos do
-  dia a dia vêm depois (os sistemas sempre; o resto, opcional). Tudo abre para a empresa; dado de pessoa nunca entra. Também monta e confere a
-  estratégia do ano depois do retreat. Use para "quero subir o contexto da minha área", "carga inicial do LivupOS",
-  "montar a estrutura da minha diretoria no LivupOS", "mensagens das áreas de dentro", "conferir a estratégia da minha diretoria",
-  ou para retomar. Não use para
-  correção pontual (`livupos-contribuir`), para aprovar propostas (`livupos-curadoria`) nem para criar diretoria (admin).
+  Guia quem responde por uma área da Liv Up (ou o substituto) a montar o contexto da área no LivupOS: a estrutura
+  (quem responde e quem substitui, as áreas de dentro, criadas com o ok dele; abrir fica num pedido ao admin), o mínimo
+  (visão geral e glossário), publicado só com o ok dele, e uma mensagem pronta para cada área de dentro rodar a dela.
+  Sistemas, indicadores e documentos do dia a dia vêm depois. Tudo abre para a empresa; dado de pessoa nunca entra.
+  Também conduz a conferência da estratégia 2027 publicada: qualquer pessoa da área, por partes, e quem responde pela
+  área valida. Use para "quero subir o contexto da minha área", "carga inicial do LivupOS", "montar a estrutura da
+  minha diretoria no LivupOS", "mensagens das áreas de dentro", "conferir a estratégia da minha área", "conferir as
+  minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
+  propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-11-27.5"
+  versao: "2026-12-01.1"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -25,9 +25,10 @@ quais pedaços têm alguém que cuida do dia a dia? Pode ser uma gerência ou um
 cada pedaço vira uma área de dentro, com alguém que mantém o contexto dela atualizado; você segue respondendo pelo
 todo." Se o pedido é montar a
 estratégia do ano a partir do material do retreat (captura), não use este texto: vá para "Captura da estratégia (time
-central)", no fim deste arquivo. Se o pedido é só conferir a estratégia da diretoria ("quero conferir a estratégia de
-<área>"), também não: abra com o texto de `references/conducao.md`, "Só a estratégia", faça a etapa 1 (a parada 1 sai
-sem a pergunta das áreas de dentro) e vá direto para a etapa de estratégia. Se o pedido é "mensagens das áreas de
+central)", no fim deste arquivo. Se o pedido é conferir a estratégia de uma área, inteira ou em parte ("quero conferir
+a estratégia de <área>", "quero conferir as minhas metas e os meus projetos", "me passaram o objetivo X para
+conferir"), também não: vá para "Conferência da área", abaixo, e abra com o texto C1a de `references/conferencia.md`.
+Se o pedido é "mensagens das áreas de
 dentro", também não: vá para a etapa 4, "Pedido 'mensagens das áreas de dentro'".
 
 INÍCIO
@@ -44,7 +45,7 @@ Hoje a gente faz duas coisas:
    gente revisa juntos, bloco por bloco, o texto exato que vai subir. Depois, cada área de dentro monta o dela, com
    quem responde por ela.
 
-A estratégia de 2027 entra depois do retreat.
+A estratégia de 2027 já está no LivupOS; a conferência dela é uma conversa à parte.
 
 Você não precisa fazer tudo sozinho, e nada é publicado sem o seu ok. Eu não mando mensagem a ninguém, e o que é dado
 de uma pessoa (salário, avaliação, saúde) não entra. Pode parar no meio: eu guardo onde paramos.
@@ -76,7 +77,9 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    (`references/subareas.md`, seção 3). Nunca área na raiz, nunca `sigilosa`, nunca abaixo de uma área que a pessoa
    não responde nem substitui, mesmo se ela for admin e pedir. A troca de quem responde pela área em que quem roda é
    o próprio responsável ou substituto (sem decidir a área de cima) não se faz daqui: vai ao pedido ao admin, ou numa
-   mensagem pronta para quem responde pela área de cima. Não chame `acesso`, `abrir_para_a_empresa`, `compartilhar`,
+   mensagem pronta para quem responde pela área de cima. **A conferência da estratégia também não segue esta regra:**
+   qualquer pessoa da área conduz, dentro do que o papel dela permite, e só quem responde pela área valida
+   (`references/conferencia.md`, seção 1). Não chame `acesso`, `abrir_para_a_empresa`, `compartilhar`,
    `marcar_fora_da_empresa`, `arquivar_area` nem `mover`: o caminho é o pedido ao admin em arquivo. Para acesso, diga que isso fica fora da carga (numa conversa à parte, com a skill de curadoria, ou com o
    admin) e siga.
 2. **A skill só fala com quem está rodando.** Nunca manda DM, post, e-mail, convite ou comentário; nunca chama
@@ -114,8 +117,8 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
     seção 6).
 12. **Uma pergunta por mensagem, sempre com o porquê.** Antes de cada pergunta, uma frase dizendo para que a resposta
     serve. "Não sei" é resposta e nunca trava: vira "Em aberto" ou fica em branco. O que dá para ler numa ferramenta
-    não se pergunta; o que a pessoa já disse não se pergunta de novo. Exceção: na conferência da estratégia, perguntas
-    sobre o mesmo documento vêm juntas, e a captura tem uma parada só (`references/estrategia.md`).
+    não se pergunta; o que a pessoa já disse não se pergunta de novo. Na conferência da estratégia, o que outra pessoa
+    já conferiu também não. Exceção: a captura tem uma parada só (`references/estrategia.md`).
 13. **Tudo abre para a empresa por padrão** (`references/fora-da-empresa.md`). A skill não sugere "não abre" como
     rotina; o que protege o sensível é o corte da regra 8.
 14. **Com o diretor, sem jargão e com nomes:** nada de "subárea", "owner", "frontmatter", "proposta", número de
@@ -140,7 +143,10 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
   justificativa da publicação.
 - `references/fora-da-empresa.md`: aberto por padrão; o dado que sai do texto; as duas exceções.
 - `references/area-e-ontologia.md`: o que é da área e o que é da ontologia da empresa.
-- `references/estrategia.md` e `scripts/conferir_estrategia.py`: a estratégia do ano (captura e conferência).
+- `references/conferencia.md`: a conferência da área (a estratégia 2027 publicada: quem pode o quê, retomada, recorte,
+  item a item, start dos projetos, nota da conferência, validação e o que cada pessoa ficou devendo).
+- `references/estrategia.md` e `scripts/conferir_estrategia.py`: o molde da estratégia do ano, a captura e a conferência
+  automática.
 - `assets/plano-modelo.md`: o modelo do arquivo local do plano.
 
 ## Etapa 1: a área
@@ -179,8 +185,8 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    (`estrutura: 4`; frente citada como assunto em `geral/`; nenhuma lista na raiz; sistemas em `sistemas/`) e mostre
    na revisão, como bloco mudado, o que mudou de lugar. Com a plataforma ainda abaixo da 4, nada se publica
    (`forma-comum.md`, seção 0, item 6).
-5. `contexto_liv_up_pendencias`: se há proposta aberta do time central em `estrategia/` ou `projetos/` da área, anote
-   para o fechamento.
+5. `contexto_liv_up_listar` de `<area>/estrategia`: se a área tem a estratégia 2027 publicada e ainda preliminar, anote
+   para o fechamento (a conferência é uma conversa à parte).
 
 ⏸ **Parada 1.** A abertura já perguntou a área e como ela se organiza. A mensagem seguinte (`references/conducao.md`,
 etapa 1) confirma a área, quem responde e quem substitui (o que o LivupOS diz, com o porquê dos dois papéis, sem ser
@@ -347,7 +353,9 @@ deixa pendência.
   geral não entra; sistema que outra área administra (inclusive tech) é link para a ficha do dono, ou o nome e a área
   em texto; sistema compartilhado tem a ficha na área que administra, e o uso do time vai para `geral/`; planilha de
   trabalho ou análise não é sistema; sistema que uma área de dentro administra fica para a carga dela. O que a área
-  administra ganha a ficha em `<area>/sistemas/<sistema>`, uma por sistema.
+  administra ganha a ficha em `<area>/sistemas/<sistema>`, uma por sistema. O app ou sistema de que o processo da área
+  depende (o time registra, decide ou opera nele) é core e leva `tags: [sistema, core]`; com muitos apps, a triagem é a
+  da conferência (`references/conferencia.md`, 5.5).
 - **Indicadores:** os números que a área acompanha. Para cada um, a definição em uma ou duas linhas e de onde vem o
   número (`moldes.md`, Indicador), com a busca no catálogo de Dados. O id do termo do catálogo é opcional.
 
@@ -398,30 +406,41 @@ Confira você mesmo o checklist de `references/conducao.md` (fechamento). ⏸ Mo
 - o pedido ao admin, de novo, com "mande ao admin do LivupOS", se ainda não foi mandado;
 - as mensagens às áreas de dentro, se ele não copiou;
 - o que espera a estratégia (metas, projetos achados), para levar ao retreat;
-- se há rascunho do time central em `estrategia/` ou `projetos/` (etapa 1, item 5): uma linha dizendo que dá para
-  conferir agora (etapa de estratégia) ou noutra sessão;
+- se a área tem a estratégia 2027 preliminar (etapa 1, item 5): uma linha dizendo que a conferência dela é uma conversa
+  à parte, que qualquer pessoa da área pode conduzir por partes ("quero conferir a estratégia de <área>");
 - as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento).
 
 Termine com duas mensagens, uma pergunta em cada (`conducao.md`, fechamento): o efeito de registrar o resumo da carga (sem nome de pessoa, visto pelo time do LivupOS)
 e a data da próxima conversa. Com o ok, `contexto_liv_up_registrar_resultado` (sem nome de pessoa nem dado sensível).
 
-## Etapa de estratégia (depois do retreat; antes, "etapa 7")
+## Conferência da área (a estratégia 2027 publicada)
 
-Fora da carga até o retreat (01 a 03/12). Entra numa sessão "Só a estratégia" ou, na carga, quando o fechamento achou
-o rascunho do time central e o diretor quer conferir agora. Siga `references/estrategia.md`, seção 4:
+A estratégia 2027 de cada área já está publicada no LivupOS, preliminar. A conferência parte dela (`listar` e `ler`):
+não há proposta do time central para procurar nem arquivo para pedir. Siga `references/conferencia.md`, na ordem:
 
-1. Ache o que chegou: as propostas abertas da área em `estrategia/` e `projetos/` (`contexto_liv_up_pendencias`), o
-   arquivo `estrategia-2027-<area>-….md` do time central (peça para anexar) e o que já está publicado. Nada chegou:
-   diga numa frase que a estratégia ainda não chegou e encerre a etapa.
-2. Rode a conferência (`scripts/conferir_estrategia.py`, ou a lista à mão da seção 5) com o estado de hoje. Mostre os
-   documentos, o que falta e o que outras diretorias esperam dos projetos dele, e pergunte só o que muda o documento.
-3. ⏸ **Parada 7.** A versão final e o efeito de publicar (`references/conducao.md`, parada 7). O "pode publicar" não
-   decide o rascunho do time central: depois dele, mostre o diff (`contexto_liv_up_ver_proposta`) e faça a pergunta
-   literal de aprovar ou de recusar, com o número. Só o "sim" a essa pergunta decide (`references/estrategia.md`).
+1. **C1, abertura:** quem está rodando (o login) e o papel na área (`contexto_liv_up_minhas_permissoes`): quem responde
+   pela área (dono ou substituto), quem propõe, quem deposita ou só leitor. Diga o efeito de cada gravação antes de
+   qualquer uma. Quem só lê não conduz: diga a quem pedir o acesso de propor e pare.
+2. **C2, o mapa e a retomada:** tudo o que está publicado na área, por objetivo, e o que já foi conferido, por quem e
+   quando (as notas da conferência, as mudanças abertas, o registro dos projetos). O que já foi conferido não se
+   pergunta de novo.
+3. **C3, o recorte:** tudo, um objetivo, uma lista ou "os que são meus". Em área grande, ofereça passar cada pedaço a
+   quem é dono dele, com a mensagem pronta, e diga quem precisa conferir o resto.
+4. **C4, item a item:** a estratégia (objetivos, pilares, "Em aberto"), cada meta, cada indicador e cada projeto.
+   Antes de cada pergunta, o que é aquilo e de onde veio. "Segue, muda ou sai", com o efeito antes do ok.
+   Os apps e sistemas da área são um pedaço próprio (5.5): a triagem dos apps core da plataforma e os sistemas de que a
+   área depende, com a ficha pelo molde de sempre.
+5. **C5, o start dos projetos:** a primeira pergunta é a lista dos projetos em que o dono é quem responde pela área,
+   inclusive os provisórios. As datas da tabela "Datas combinadas no retreat" viram dia, são lidas de volta e só então
+   registradas (`contexto_liv_up_atualizar_projeto`, `registrar`), um projeto por vez.
+6. **C6, a nota da conferência:** o que foi conferido fica guardado no LivupOS, para a próxima pessoa.
+7. **C7, validar:** só quem responde pela área. Uma mudança só na estratégia do ano tira o `preliminar` e as marcas de
+   versão provisória, leva o que mudou nas metas, reescreve o "Em aberto" (obrigatório) e leva a justificativa
+   padrão. Vai para a aprovação da área e de `liv-up`.
+8. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
 
-É a única etapa em que a skill decide uma proposta de outra pessoa: só a da estratégia da própria área, com o pedido
-explícito de quem responde depois de ver o diff. **Sessão só de estratégia:** o fechamento é o da estratégia
-(`references/estrategia.md`, E3).
+A skill decide aqui só as mudanças da conferência da própria área, com quem responde por ela, depois de mostrar o que
+muda e da pergunta literal (C7). Na trilha da carga, a etapa aparece como `◆  Conferência de <Área>`, sem número.
 
 ## Quando travar
 
@@ -481,9 +500,11 @@ reservadas, `references/forma-comum.md` (seção 4).
   conferência e o ok dela (etapa 2); não troca quem responde pela diretoria; não marca sigilosa; não arquiva nem move
   área; não concede nem revoga acesso; não abre nem fecha área para a empresa (pede ao admin, no arquivo).
 - Não manda mensagem a ninguém (entrega o texto pronto).
-- Não publica sem ok; não decide proposta de outra pessoa, exceto a da estratégia da própria área.
-- Não escreve meta nem projeto fora da etapa de estratégia e da captura; não migra área que está em outra forma.
-- Não dá código a projeto nem escreve data, marco ou situação de projeto (é do acompanhamento).
+- Não publica sem ok; não decide proposta de outra pessoa, exceto, na conferência, as mudanças da conferência da
+  própria área, com quem responde por ela.
+- Não escreve meta nem projeto fora da conferência e da captura; não migra área que está em outra forma.
+- Não inventa código de projeto (o LivupOS gera no registro). Data final e marcos só no start do projeto, na
+  conferência, com a leitura de volta e o ok; nunca situação nem andamento (é de quem toca o projeto).
 - Não lê vault, agenda, diário ou 1:1 de outra pessoa.
 - Não descreve sistema de tech, não escreve ontologia de área, não cria campo de frontmatter além dos de
   `references/moldes.md` (e, na estratégia e nos projetos, dos de `references/estrategia.md`).

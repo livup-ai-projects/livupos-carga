@@ -7,7 +7,9 @@ que ela apontar. Todas as chamadas abaixo são de leitura.
 
 1. `list_projects` com `name` pelo nome do time e as variações dele (`lastmile`, `last-mile`, `last_mile`, `last`) e
    pelo que a pessoa citar. É barato e busca na frota inteira. Evite paginar sem `name`: cada página tem ~100 mil
-   caracteres. Se precisar, use `limit` pequeno.
+   caracteres. Se precisar, use `limit` pequeno. Exceção: a triagem dos apps core da conferência precisa de todos os
+   apps com o `owner_area` da área, e o `list_projects` não filtra por ele; ali, pagina-se a frota
+   (`references/conferencia.md`, 5.5).
 2. **Quais são do time:** os que têm `owner_area` igual ao id do time na plataforma (que usa `_`: a pasta `last-mile` é
    `last_mile` lá), mais os criados por gente do time com `owner_area` da área. `area_raiz` traz a área inteira (no
    Last Mile, 55 apps contra 14 do time): use só para mostrar à pessoa os que ficaram em dúvida. Em área onde todo app
@@ -17,12 +19,12 @@ que ela apontar. Todas as chamadas abaixo são de leitura.
 3. Para cada app: nome, `description`, `creator`, `owner_area`, `aberto`. O app do time em que ele registra, decide
    ou opera é um **sistema da área**: ganha a ficha em `<area>/sistemas/` (`moldes.md`, "Sistema da área"), com a
    `description` como ponto de partida e a estrutura que a plataforma já gera
-   (`<area>/estrutura-dos-apps/<app>.yaml`, só o caminho achado no `listar` ou no `buscar`) apontada em texto, nunca copiada. Painel e relatório ficam
+   (`<area>/estrutura-dos-apps/<app>.yaml`, só o caminho achado no `listar` ou no `buscar`) apontada em texto, nunca copiada. Dashboard e relatório ficam
    só numa linha da visão geral. Todos vão para a visão geral ("Sistemas e apps")
    e é a forma de achar onde mora um valor: frases como "fonte oficial", "metas mantidas no próprio app", "lê a
    planilha X" dizem qual fonte vale (`moldes.md`, "Regras de texto", item "Valor que mora noutro lugar").
 4. **Quais ler primeiro,** quando são muitos: os que se descrevem como base de conhecimento, guia, regras, processo ou
-   manual. Painel e relatório só entram na lista de apps da visão geral.
+   manual. Dashboard e relatório só entram na lista de apps da visão geral.
 
    `list_files` em cada app que parece ter texto. Leia com `get_file`:
    - `content/**/*.md` (fichas de processo, como a aba Processos do Last Mile One), quando o app tem;

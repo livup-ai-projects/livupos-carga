@@ -87,7 +87,7 @@ time de Dados (o glossário de negócio do BigQuery, que o Claude lê por `get_b
 documento guarda a definição nas palavras da área e de onde vem o número. **Não traz meta** (a meta mora na estratégia
 do ano; a achada no material vai para o plano como "espera a estratégia") e **não traz a fórmula**.
 
-`definicao` e `fonte` são obrigatórios no cabeçalho (D148; o painel avisa "indicador sem fonte" e "indicador sem
+`definicao` e `fonte` são obrigatórios no cabeçalho (D148; o resumo da estratégia no LivupOS avisa "indicador sem fonte" e "indicador sem
 definição"); `catalogo` e `tipo_indicador` são opcionais:
 
 ```markdown
@@ -233,7 +233,9 @@ Sistemas que ela usa: <links para `../../sistemas/<sistema>.md` ou para a ficha 
 ## Sistema da área
 
 `<area>/sistemas/<sistema>`, sempre na raiz da área (nunca dentro de `geral/` nem de uma frente), `tipo: referencia`,
-`tags: [sistema]`. Depois do mínimo (`SKILL.md`, etapa 5). Este molde vence o "copie os vizinhos": se a área já tem
+`tags: [sistema]`, ou `tags: [sistema, core]` no app ou sistema que quem responde pela área (ou quem conduz a
+conferência) marcou como core: o processo da área depende dele, ou o time registra, decide ou opera nele
+(`references/conferencia.md`, 5.5). Depois do mínimo (`SKILL.md`, etapa 5). Este molde vence o "copie os vizinhos": se a área já tem
 fichas de sistema mais longas (telas, o que o app grava, código), siga este molde no documento novo e não mexa nas
 antigas.
 
@@ -257,7 +259,7 @@ plataforma de apps internos, SaaS ou sistema externo, ERP, ou planilha que é fo
    - **uma área de dentro desta área** (o sistema que só ela administra): a ficha mora na área de dentro e entra pela
      carga dela; aqui, uma linha na visão geral;
    - **esta área:** ganha a ficha. Vale para o **app da plataforma** com `owner_area` da área (quem escreveu o código
-     não importa, e rodar na plataforma de apps, de tech, não torna o app "de tech"; painel e relatório, que só mostram
+     não importa, e rodar na plataforma de apps, de tech, não torna o app "de tech"; dashboard e relatório, que só mostram
      número, não ganham ficha: uma linha na visão geral), a **planilha que é fonte de verdade** (o time registra e
      consulta nela: cadastro, controle, fila) e o **SaaS, ERP ou sistema externo** que a área contrata e administra.
 4. **Sistema compartilhado** (o ERP que três áreas usam): a ficha mora na área que administra; as outras leem dali e

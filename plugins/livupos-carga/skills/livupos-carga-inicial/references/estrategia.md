@@ -1,14 +1,16 @@
 # Estratégia do ano: captura e conferência (molde v1, dezembro de 2026)
 
-A estratégia de 2027 sai do retreat da liderança. Esta referência tem duas partes, feitas por pessoas diferentes:
+A estratégia de 2027 sai do retreat da liderança. Esta referência tem o molde (seções 1 e 2), a conferência automática
+(seção 5) e duas partes feitas por pessoas diferentes:
 
-- **Captura** (semana de 07/12): alguém do time central transforma o material do retreat em rascunhos, confere e
-  manda cada diretoria receber a dela. Ninguém publica nada nessa parte.
-- **Conferência** (14 a 18/12, etapa de estratégia da sessão do diretor): o owner da área confere os rascunhos da diretoria
-  dele com a lista do que falta, responde o que dá e publica.
+- **Captura** (seção 3, para a revisão de fevereiro de 2027; não usada em 2027): alguém do time central transforma o
+  material do retreat em rascunhos, confere e manda cada diretoria receber a dela. Ninguém publica nada nessa parte.
+- **Conferência** (14 a 18/12): parte do que está publicado e é feita com qualquer pessoa da área, por partes; quem
+  responde pela área valida. Está inteira em `references/conferencia.md`.
 
-A estratégia da empresa (`liv-up/estrategia/2027`) segue o mesmo caminho: a captura monta, e quem decide a área
-`liv-up` confere e publica rodando a etapa de estratégia em `liv-up`.
+Em 2027, a estratégia sobe publicada direto pelo time central (30/11 e, com a saída do retreat, 04/12), preliminar, sem passar pela captura
+desta referência: a conferência não procura rascunho nem proposta do time central. A estratégia da empresa
+(`liv-up/estrategia/2027`) é conferida do mesmo jeito, por quem responde por `liv-up`.
 
 O molde é a versão 1, para usar até a revisão de fevereiro de 2027. Nada aqui é regra nova da plataforma.
 
@@ -19,7 +21,8 @@ O molde é a versão 1, para usar até a revisão de fevereiro de 2027. Nada aqu
 | Objetivos e metas da Liv Up | `liv-up/estrategia/2027` |
 | Metas da diretoria, ligadas às da empresa | `<area>/estrategia/2027` |
 | Um projeto: tese, objetivo, dono, contribuição, dependências | `<area ou subárea>/projetos/<projeto>/visao-geral` |
-| Datas, marcos, situação, atualizações | a ferramenta de acompanhamento (fora do LivupOS) |
+| As datas combinadas no retreat (data final e marcos de cada projeto) | a seção "Datas combinadas no retreat", a última de `<area>/estrategia/2027` |
+| O andamento: datas da linha de base, marcos, situação, atualizações | o acompanhamento do projeto no LivupOS (`contexto_liv_up_atualizar_projeto`), a partir do registro do projeto |
 | O valor medido de cada indicador | a fonte que o documento do indicador aponta |
 
 - O nome da pasta do projeto vem do nome do projeto, em minúsculas, sem acento, com hífen. Não leva o código nem o ano:
@@ -38,8 +41,8 @@ O molde é a versão 1, para usar até a revisão de fevereiro de 2027. Nada aqu
   dela, e a justificativa diz que faz parte da estratégia da diretoria-pai. A subárea que só recebe projeto ganha só a
   visão geral de `projetos/`.
 - **Pedido de subárea:** a skill não cria subárea. Na captura, o material que diz que o diretor quer uma subárea vira
-  pergunta no arquivo da diretoria, e o projeto fica na diretoria. Na etapa de estratégia, se o diretor pede, siga
-  `references/subareas.md` (seções 2 e 3) e entregue o arquivo `areas-de-dentro-<area>-AAAA-MM-DD.md` no fechamento (E3);
+  pergunta no arquivo da diretoria, e o projeto fica na diretoria. Na conferência, se quem responde pela área pede, siga
+  `references/subareas.md` (seções 2 e 3) e entregue o arquivo `areas-de-dentro-<area>-AAAA-MM-DD.md` na saída (C8);
   quando a subárea for criada, o projeto muda de lugar com ela.
 - `estrategia/` e `projetos/` são lidas pela empresa toda, mesmo numa área fechada. Uma meta ou um projeto que não pode
   ser lido pela empresa não entra no documento aberto. Vira pergunta ao diretor, e só com o sim dele vai para um
@@ -106,7 +109,7 @@ metas:
   mês (`2027-12`), trimestre (`2027-T1`), semestre (`2027-S1`) ou ano (`2027`). O molde acima é de uma meta
   `chegar_a`; os outros tipos estão em "Metas com tipo", abaixo. Os valores de `de`, `para` e `efeito` vão **sempre** entre aspas, com a unidade: `"R$ 111 mi"`, `"36%"`,
   `"4,2 dias"`, e também o número sem unidade: `"1.750"`. Sem aspas, o YAML lê `1.750` como 1,75, e a conta das metas
-  sai errada no painel e na conferência, às vezes sem aviso. Ao alterar um documento, não tire as aspas. O que o material não
+  sai errada no resumo da estratégia e na conferência, às vezes sem aviso. Ao alterar um documento, não tire as aspas. O que o material não
   dá fica `"a confirmar"` (vale também para `objetivo` e `indicador`, aqui e na contribuição do projeto), e a
   conferência aponta.
 - `indicador` é o caminho do documento do indicador. Em área que quem roda não lê, escreva o caminho provável e passe
@@ -145,7 +148,9 @@ que objetivo serve. A meta própria da diretoria (que não compõe nenhuma meta 
 compõe uma meta da empresa e é resultado-chave de um objetivo da área leva os dois. Na tabela, a coluna "Como abre" vira "Compõe": o id da
 meta da empresa ou, na meta própria, "própria: `<nome do objetivo>`". Depois da
 tabela, uma seção "Por que estas metas" com as escolhas que o material explica, e "Em aberto". Data de entrega ou de
-marco também não entra no texto da estratégia: vai para o acompanhamento. O documento da diretoria traz só os números
+marco também não entra no texto da estratégia, salvo na seção "Datas combinadas no retreat", que é a última do
+documento, depois do "Em aberto" (o plano combinado no retreat; o andamento fica no acompanhamento do projeto no
+LivupOS). O documento da diretoria traz só os números
 dela. Se alguma meta compõe uma da empresa, a tabela é seguida da frase fixa "O fechamento com as metas da Liv Up está
 na estratégia da Liv Up.", tenha a soma fechado ou não: a conta entre diretorias, e o que não fecha, ficam só no
 documento da empresa, e assim ninguém reabre o da diretoria por causa dela. O diretor fica sabendo pela lista do que
@@ -192,7 +197,7 @@ projeto-chave. É o retreat que corta a lista, não a carga.
   vão ao retreat como projetos-chave? Se não, quais?". Não marque nada antes da resposta, e não escolha por ele.
 - **Limite (D166, 27/11/2026):** não há limite padrão de projetos-chave por área. Não escreva
   `limite_projetos_chave` por conta própria. Ele só entra se o diretor (ou a liderança, depois do retreat) quiser um
-  teto para a área: aí vai na estratégia do ano da área, e o painel avisa quando a área passa dele.
+  teto para a área: aí vai na estratégia do ano da área, e o resumo da estratégia no LivupOS avisa quando a área passa dele.
 - Escreva exatamente `chave: true` (não `sim` nem `yes`, nem `"true"` entre aspas: a plataforma só reconhece o
   booleano `true`, e com aspas o documento publica sem contar como projeto-chave).
 
@@ -226,13 +231,18 @@ metas:
     objetivo: varejo-em-novas-redes
     criterio: "primeira rede nova com pedido faturado"
     prazo: 2027-S1
-    dono: dono.exemplo@livup.com.br       # opcional, em qualquer tipo: quem registra o realizado
+    dono: dono.exemplo@livup.com.br       # opcional, em qualquer tipo: quem responde pela meta e registra o realizado
+    informa: analista.exemplo@livup.com.br  # opcional (01/12/2026): quem informa o número, só com a pessoa nomeada
 objetivos:                                # só na estratégia de uma área: objetivos dela
   - id: varejo-em-novas-redes
     nome: Entrar em novas redes
     serve_a: [crescer]                    # os ids dos objetivos de liv-up/estrategia/<ano> (os pilares)
 ```
 
+- **`dono` e `informa` da meta:** o `dono` responde pela meta e é quem o LivupOS deixa registrar o realizado hoje.
+  O `informa` (decidido em 01/12/2026 para a conversão de 04/12) diz quem informa o número, por exemplo o analista de
+  dados; o serviço ainda não o lê (a regra de quem lança o número é de janeiro). Os dois só com o e-mail certo da
+  pessoa que o documento ou a conferência nomeia; sem pessoa, uma linha no "Em aberto".
 - **Escolha do tipo pelo que o material diz:** número a atingir até uma data é `chegar_a`; um nível que não pode
   passar (ou cair) durante o ano é `manter` ("ruptura abaixo de 3% todo mês"); algo que fica pronto ou não numa data é
   `entrega` ("abrir a primeira rede nova até junho"). Não se chama "marco": marco é a etapa de um projeto. Na dúvida
@@ -265,7 +275,7 @@ tipo: referencia
 titulo: "Régua de retenção"
 resumo: "Régua que fala com o cliente novo no dia 7, 21 e 40 para ele fazer o segundo pedido; serve à retenção."
 tags: [projeto]
-id_acompanhamento: PRJ-016
+id_acompanhamento: PRJ-0016
 objetivo: reter-quem-ja-comprou
 meta: recompra-90-dias-growth-2027
 chave: true
@@ -277,7 +287,7 @@ contribuicao:
 depende_de:
   - projeto: tech/projetos/base-de-recompra
     espera: Tabela diária por cliente com a data do último pedido
-    marco: PRJ-015/M02
+    marco: PRJ-0015/m2
 ---
 
 # Régua de retenção
@@ -299,7 +309,7 @@ diga e aponte quem cria>
 
 ## Depende de
 - [Base de recompra](../../../tech/projetos/base-de-recompra/visao-geral.md): a tabela diária por cliente (marco
-  PRJ-015/M02).
+  PRJ-0015/m2).
 
 ## Quem espera algo deste projeto
 - <na captura, sempre a frase "Quem depende deste projeto entra aqui quando a diretoria dona confirma."; na conferência, as linhas confirmadas entram no lugar dela>
@@ -313,7 +323,7 @@ diga e aponte quem cria>
   `"+3 p.p."`, `"de 90 para 45 dias"`, `"60%"`. Escreva como o material diz.
 - **Contribuição cujo indicador não existe:** `indicador: "a confirmar"`; o "Como saber se funcionou" diz o que medir,
   e a lista do que falta diz quem cria o indicador.
-- **Obrigatórios:** `id_acompanhamento`, `objetivo`, `dono` e o que o projeto move: `meta` (o id do resultado-chave,
+- **Obrigatórios:** `objetivo`, `dono` e o que o projeto move: `meta` (o id do resultado-chave,
   ou uma lista) ou `contribuicao`. Os dois juntos é o melhor. `depende_de` só quando houver.
 - **`meta`** aponta a meta da estratégia do ano pelo id (da área ou da empresa). Meta que não está nos rascunhos nem na
   estratégia da área é falta.
@@ -322,27 +332,26 @@ diga e aponte quem cria>
 - **`objetivos: [a, b]`** é para o projeto que serve a mais de um objetivo. Pode ficar sem o `objetivo` ou junto
   dele, e os dois se somam. `proprio-da-area` não entra na lista.
 - **`pai`** é para o subprojeto: o caminho da visão geral do projeto de que ele é parte, sem `.md` e sem barra no
-  começo ou no fim (`growth/projetos/regua/visao-geral`; o código do projeto, `PRJ-016`, também vale). É um nível só, então o pai
+  começo ou no fim (`growth/projetos/regua/visao-geral`; o código do projeto, `PRJ-0016`, também vale). É um nível só, então o pai
   não tem pai. Etapa, onda ou fase não é subprojeto: vai como marco na lista do acompanhamento. Subprojeto que o
   material lista sem dono, código nem KPI próprio também não vira projeto: entra no texto do projeto, em "Tese" ou
   "Fora do escopo".
   `condutor` (quem toca no dia a dia, se não é o dono) e `patrocinador` (a diretoria que cobra) são opcionais.
-- **Projeto com código e sem dono ou sem objetivo vai na proposta,** com `"a confirmar"` no campo e a linha na lista
-  do diretor. Só o projeto sem código fica fora da proposta.
+- **Projeto sem dono ou sem objetivo vai assim mesmo,** com `"a confirmar"` no campo e a linha na lista do diretor.
 - **Projeto que é só da área, sem objetivo da empresa, de propósito** (comum em subárea): `objetivo: proprio-da-area`.
   Só com o material dizendo isso com todas as letras ("projeto interno do time, não ligado aos objetivos da
   empresa") ou com a resposta explícita do diretor; nunca por chute. Na coluna de objetivo de uma planilha, vazio,
   traço, "N/A", "interno" ou o nome da área é silêncio, não "só da área": fica `"a confirmar"`. O `proprio-da-area`
   que só a planilha diz entra, como todo objetivo que só a planilha dá, no "Em aberto" para o diretor confirmar. Se o material não diz o objetivo, o campo fica `"a confirmar"` e a pergunta ao diretor
   dá as duas saídas ("serve a qual objetivo da Liv Up, ou é só da área?"). Projeto `proprio-da-area` não entra no que
-  falta por falta de objetivo; ainda precisa de dono, código e o que move (a `meta` ou a contribuição num indicador da
+  falta por falta de objetivo; ainda precisa de dono e do que move (a `meta` ou a contribuição num indicador da
   própria área).
 - **`dono` é UMA pessoa, pelo e-mail.** Ele e o `condutor` são a única exceção à troca de nome por papel desta skill:
   o projeto precisa de quem responde por ele. Quem toca o projeto, decidido no retreat, é dado do projeto (`condutor`), não mudança de
   lotação. O resto do texto segue a regra (papel, não nome).
 - **`depende_de`:** `projeto` é o caminho da pasta do projeto do qual este depende. Se a dependência é de uma área sem
-  projeto, use `area: <id>`. `espera` diz o que este projeto espera dela, e `marco` o código do marco. A data fica no
-  acompanhamento.
+  projeto, use `area: <id>`. `espera` diz o que este projeto espera dela, e `marco` o marco do outro projeto
+  (`PRJ-0015/m2`), só quando o outro projeto já está registrado. A data fica no acompanhamento do projeto.
 - **"Termos deste projeto"** entra antes de "Fora do escopo" só quando o projeto usa um termo do glossário com outro
   sentido. Escreva o sentido do projeto e ponha o link do oficial.
 - **Link** só para documento publicado ou que vai na mesma chamada, no formato relativo com `.md` de
@@ -350,24 +359,27 @@ diga e aponte quem cria>
   área ("Base de recompra, de Tech"). A conferência aponta link fora disso.
 - **"Quem espera algo deste projeto"** é o outro lado de `depende_de`. A captura escreve só a frase "Quem depende deste projeto entra aqui quando a diretoria dona confirma." Na conferência,
   o diretor da área dona confirma cada dependência que outra diretoria declarou e ela entra aí, uma linha por
-  projeto, começando pelo código: "- PRJ-014, Régua de retenção (Growth): a tabela diária por cliente". É pelo
-  código que a conferência acha o outro lado.
-- **Datas não entram no texto do projeto:** marco, data de entrega, "até março", "no 2º trimestre" vão para a lista do
-  acompanhamento. Podem ficar: o `ate` da contribuição, a linha `> Fonte:`, a data da decisão em "Fora do escopo" e a
+  projeto: "- Régua de retenção (Growth): a tabela diária por cliente", com o link do projeto que espera.
+- **Datas não entram no texto do projeto:** marco, data de entrega, "até março", "no 2º trimestre" vão para a seção
+  "Datas combinadas no retreat" da estratégia e, no start, para o registro do projeto. Podem ficar: o `ate` da contribuição, a linha `> Fonte:`, a data da decisão em "Fora do escopo" e a
   data de uma fonte citada (a ata de 01/12/2026, por exemplo).
 
 ### Código dos projetos e dos marcos
 
-- O código do projeto é `PRJ-001`, `PRJ-002`… É uma sequência única da empresa e nunca é reaproveitado. Não leva
-  área nem ano.
-- O código do marco é `PRJ-001/M01`, `PRJ-001/M02`…, numerado dentro do projeto.
-- Quem dá o código é a responsável pela lista de códigos do acompanhamento. A skill **nunca inventa código**.
-- **A lista vence.** Código do material que diverge da lista vai para o arquivo do acompanhamento. Código que, na
-  lista, é de outro projeto não vale: o projeto fica sem código.
-- **Projeto sem código não vai na proposta:** o rascunho fica no arquivo da diretoria, conferido como os outros, e o
-  projeto entra na lista "pedir código". O diretor publica quando o código existir.
+- O código do projeto (`PRJ-0001`, `PRJ-0002`…) é **gerado pelo LivupOS** quando o projeto é registrado no
+  acompanhamento (`contexto_liv_up_atualizar_projeto`, `registrar`; `references/conferencia.md`, C5). É uma sequência
+  única da empresa, nunca reaproveitada, sem área nem ano.
+- O marco é `m1`, `m2`…, dentro do projeto; o marco de outro projeto é `PRJ-0001/m2`.
+- A skill **nunca inventa código**, nem no formato antigo (`PRJ-001`, `PRJ-001/M01`), que não existe no registro.
+  Projeto ainda não registrado não tem código, e isso não é falta.
+- `id_acompanhamento` entra na visão geral só quando o registro pede (o próximo passo da resposta dele).
 
 ## 3. Captura (time central, semana de 07/12)
+
+> **Em 2027 esta seção não foi usada:** a estratégia subiu publicada direto, preliminar, e a conferência parte do que
+> está publicado (`references/conferencia.md`). A captura fica como referência para a revisão de fevereiro de 2027.
+> Nela, onde se lê "lista de códigos", vale a seção 2: o código é o do registro do projeto, e projeto sem código não é
+> falta.
 
 **Quem roda:** alguém do time central, que não precisa ser owner de nenhuma área. Das regras do `SKILL.md`, não se
 aplicam aqui a 1 (só owner; a proibição das ferramentas de admin continua) e a 3 (publicar com ok), porque a captura
@@ -840,116 +852,11 @@ A captura não registra resultado no LivupOS: o registro de carga é da área. T
 
 A skill não manda esses arquivos a ninguém: quem roda é quem entrega.
 
-## 4. Conferência (etapa de estratégia, owner da diretoria, 14 a 18/12)
+## 4. Conferência (14 a 18/12)
 
-Vale a regra 1 do `SKILL.md`: só owner ou substituto, conferido na etapa 1.
-
-### E1. Achar o que chegou
-
-- `contexto_liv_up_pendencias`: as propostas abertas da área com documento em `<area>/estrategia/` ou
-  `<area>/projetos/`, e as das subáreas dela em `<subárea>/projetos/`. Abra cada uma com `contexto_liv_up_ver_proposta`. Só entra na etapa de estratégia a proposta da captura:
-  a que tem o número anotado no arquivo da diretoria ou, sem arquivo, a que abre com "Propõe a estratégia 2027" e
-  o nome da área. Qualquer outra proposta nessas pastas fica fora: diga numa linha que ela existe e que a decisão é com a
-  curadoria, não aqui.
-- O arquivo `estrategia-2027-<area>-…` que a pessoa anexar (peça na abertura da etapa, se não veio).
-- `contexto_liv_up_listar` em `<area>/estrategia` e `<area>/projetos`: o que já está publicado.
-- `contexto_liv_up_ler` de `liv-up/estrategia/2027` (para objetivos e metas da empresa). Se ainda não está publicado,
-  confira contra o rascunho da empresa que vem no arquivo, e diga isso.
-
-Nem proposta nem arquivo: diga numa frase que a estratégia da diretoria ainda não chegou (o time central monta a
-partir do retreat) e encerre a etapa.
-
-Se o arquivo não traz os objetivos da empresa ou a lista de códigos, e a estratégia da empresa não está publicada,
-diga numa linha o que não deu para conferir (objetivos, metas da empresa, códigos), siga com o resto e deixe como
-pendência "conferir de novo quando a estratégia da Liv Up for publicada".
-
-Se a visão geral de `estrategia/` ou de `projetos/` da área não é o texto fixo (`references/forma-comum.md`, seção 4),
-por exemplo com metas ou projetos do ano anterior, ofereça trocar pelo texto fixo, com o efeito e o ok. A troca é um
-`alterar` com o `revisao_base_id` lido agora, na chamada de `propor_mudanca` da versão dele; se a proposta do time
-central foi aprovada sem mudança, numa chamada à parte, depois. O conteúdo antigo, se ele quiser guardar, vira
-`estrategia/<ano anterior>` (criar), com o mesmo texto.
-
-### E2. Conferir de novo e perguntar
-
-Rode a conferência (seção 5) com o estado de hoje: o que estava faltando pode ter sido publicado nesse meio tempo.
-Mostre ao diretor, numa mensagem:
-
-- os documentos, com o resumo e a tabela de metas;
-- o que falta, por documento;
-- o que outras diretorias esperam dos projetos dele: o "já citado" aparece com o que o material da área dele diz,
-  para ele só corrigir se mudou; pergunta mesmo só o "não citado" (o que a pessoa já disse não se pergunta);
-- os projetos marcados como só da área, numa linha, para ele confirmar a escolha;
-- os projetos das subáreas dele, que ele confere junto (E1 também procura propostas em `<subárea>/projetos/`).
-
-Se o plano da carga está à mão (na sessão só de estratégia, peça para anexar; sem ele, pule) e tem itens em "espera
-a estratégia", compare com o que chegou e mostre, numa linha cada, o que
-está no plano e não está nos rascunhos. O diretor decide se entra (com fonte) ou se fica de fora.
-
-As perguntas seguem a exceção da regra 12 para a estratégia: junte as do mesmo documento e não pergunte o que ele já respondeu. Pergunta sobre um
-número dá as opções ("a meta fica em R$ 111 mi ou passa a R$ 105 mi, sem o projeto cortado?"). Nome de quem decidiu no
-retreat vira papel ("a CEO", "o diretor de Operações").
-
-O que ele não souber vira "Em aberto" no documento, com dono e data. Se ele não diz quem nem quando, use o padrão e
-diga que é o padrão, para ele trocar na parada 7: o dono é quem o rascunho ou a lista do que falta indicou; a data é o
-fim da semana de conferência, ou a revisão de fevereiro de 2027 quando depende de outra diretoria.
-
-Se um "Em aberto" pode mudar o `para` de uma meta, pergunte numa linha: publica o número agora (e, se mudar, entra
-como revisão) ou publica `"a confirmar"`?
-
-A dependência que ele confirma entra em "Quem espera algo deste projeto", no lugar da frase "Quem depende deste projeto entra aqui quando a diretoria dona confirma." (que fica se ele
-não confirma nenhuma). A dependência que o arquivo marca como "espera resposta do time central" não vira pergunta:
-fica como está, com `"a confirmar"`, e o "Em aberto" diz que o time central responde. A que ele não reconhece vai para a lista do
-diretor da outra área, como pergunta.
-
-Projeto com `objetivo: "a confirmar"`: pergunte a que objetivo da Liv Up ele serve, ou se é só da área. Só com a
-resposta explícita "só da área" grave `objetivo: proprio-da-area`; resposta em dúvida ("acho que é mais da área")
-fica `"a confirmar"`, com o diretor no "Em aberto". O `ate` de uma contribuição que o material não data fica
-`"a confirmar"`.
-
-### ⏸ Parada 7
-
-Mostre a versão final de cada documento (o texto inteiro dos que ele pedir) e o efeito, com o texto de
-`references/conducao.md`, parada 7.
-
-A decisão sobre a proposta é dela inteira: aprovar publica todos os documentos dela. O "pode publicar" da parada 7
-não basta para decidir a proposta: a ferramenta exige o pedido explícito do diretor para aquela proposta, depois de
-ver o diff. Então:
-
-1. **Rode a conferência de novo na versão final**, antes de tudo: link fora do formato ou para documento não publicado
-   não vai ao ar.
-2. **Veio em proposta e nenhum documento mudou nem saiu:** chame `contexto_liv_up_ver_proposta`, mostre o diff em
-   resumo e faça a pergunta literal de aprovação (`references/conducao.md`, parada 7). Só um "sim" ou "aprova" a essa
-   pergunta, dentro de 30 minutos do diff, é o pedido: então `contexto_liv_up_decidir_proposta` com `aprovar` e o
-   `diff_hash` mostrado. Qualquer outra resposta: não decida.
-3. **Veio em proposta e algum documento mudou ou saiu:** chame `ver_proposta`, mostre o diff e faça a pergunta literal
-   de recusa (`conducao.md`, parada 7). Só com o "sim" a essa pergunta, dentro de 30 minutos do diff:
-   `decidir_proposta` com `rejeitar`, o `diff_hash` mostrado e o comentário "Substituída pela versão conferida pelo diretor em AAAA-MM-DD; fora desta
-   versão: `<documentos que saíram e por quê>`". Depois, `contexto_liv_up_propor_mudanca` com `criar` e a versão
-   conferida; como owner, ele publica direto. Se essa publicação falhar, nada fica no ar: a versão conferida fica no
-   arquivo `estrategia-2027-<area>-conferida-…`, e "Quando travar" vale.
-4. **Veio só no arquivo:** `contexto_liv_up_propor_mudanca` com `criar`, com o "pode publicar"; publica direto.
-
-`origem` das chamadas da etapa de estratégia: `{ tipo: "mcp", ref: "estrategia-2027/conferencia/<area>" }`. Projeto sem código
-continua fora: o diretor publica quando o código existir.
-
-Até 20 mudanças por chamada. Se a área ainda não tem a visão geral de `estrategia/` ou de `projetos/`, ela entra na
-mesma chamada (também quando a proposta da captura, que a trazia, foi recusada). Recusas: as mesmas regras de `SKILL.md`, "Recusas na publicação", com uma exceção: se a recusa for por causa dos campos do
-cabeçalho da estratégia (`metas`, `objetivos`, `contribuicao`, `depende_de`…), não tire os campos para passar. A
-versão conferida fica no arquivo, a pendência vai ao admin do LivupOS, e o diretor publica quando a plataforma
-aceitar. O que ficou pendente vai para o plano local e para a lista de perguntas por pessoa, com dono e data.
-
-### E3. Fechar a sessão só de estratégia
-
-Quando a sessão foi só de estratégia (a área já teve carga), o fechamento é curto. Confira você mesmo e mostre só o
-que falhou: cada documento publicado aparece com título e caminho; nenhum link quebrado; toda pendência tem dono e
-data; o que ficou de fora (projeto sem código, não decidido, cortado) está dito. Entregue o arquivo
-`estrategia-2027-<area>-conferida-AAAA-MM-DD.md` (o que foi publicado, as pendências por pessoa, prontas para copiar,
-e o que ficou de fora). Não refaça o plano nem a lista do que não abre da carga, não pergunte da próxima leva e não
-registre resultado de carga.
-
-Na trilha da carga, a etapa aparece como `◆  Estratégia de <Área>`, sem número; na sessão só de estratégia, a
-trilha tem três passos (`references/conducao.md`, "Só a estratégia"). Quando feita, aparece como
-`◇  Estratégia: <N> metas, <M> projetos` ou `◇  Estratégia: ainda não chegou`.
+Está em `references/conferencia.md`: parte do que está publicado, qualquer pessoa da área conduz por partes, e quem
+responde pela área valida (tira o `preliminar`). A antiga "etapa de estratégia" (achar o rascunho do time central,
+aprovar ou recusar a proposta dele) não vale mais.
 
 ## 5. Conferência automática
 
@@ -1015,5 +922,5 @@ mesma lista à mão, item por item:
 14. Campo do sistema no cabeçalho (`camada`, `autoridade`, `status`, `owner`, `owner_id`, `revisar_em`): o LivupOS
     recusa.
 
-A conta não julga. O que só lendo se acha fica para a leitura do diretor na parada 7: projeto que promete algo que o
+A conta não julga. O que só lendo se acha fica para a leitura de quem confere (`references/conferencia.md`, C4): projeto que promete algo que o
 indicador não mede, escopo que a ata cortou e o texto ainda promete, risco sem dono.
