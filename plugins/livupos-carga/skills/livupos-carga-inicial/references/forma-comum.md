@@ -48,8 +48,9 @@ Regras para usar:
    - o `estrutura: 4` gravado como número inteiro, sem aspas, na visão geral da raiz;
    - **na raiz, só os nomes da raiz fixa** (seção 1): nenhum documento solto, nenhuma pasta de frente, de tipo ou de
      lista ao lado de `geral/`;
-   - o glossário geral em `<area>/glossario`, os temas, quando houver, em `<area>/glossario/<tema>`, os indicadores
-     em `<area>/indicadores/` e os sistemas em `<area>/sistemas/`, nunca dentro de `geral/`;
+   - o glossário num documento só, `<area>/glossario`, com uma seção por tema (nunca uma pasta `glossario/` nem
+     `glossario-<tema>`), os indicadores em `<area>/indicadores/` e os sistemas em `<area>/sistemas/`, nunca dentro
+     de `geral/`;
    - **dentro de `geral/`, nenhum nome reservado**, em nível nenhum (seção 3);
    - **nunca cria as pastas da plataforma** (`foruns/`, `canais/`, `notas/`, `curadoria/`, `dados-publicados/`,
      `estrutura-dos-apps/`) nem `agentes/`, `ontologia/` ou `sistemas/<app>/pedidos`: quem escreve
@@ -88,9 +89,9 @@ A mesma em toda área e em toda área de dentro. **Na raiz, só estes nomes:**
 ├── visao-geral          estrutura: 4 no frontmatter. O mapa da área: o que ela faz, as áreas de dentro (com quem
 │                        responde por cada uma), quem é quem, os sistemas, onde fica cada coisa de geral/, as
 │                        perguntas que mais chegam
-├── glossario            o glossário geral (documento): os termos que valem para a área inteira; é o do mínimo
-├── glossario/           os temas, quando um assunto crescer: um documento do tipo glossario por tema
-│   └── <tema>
+├── glossario            o glossário (um documento só): os termos da área, uma seção `## <tema>` por assunto e
+│                        `## Termos de outras áreas` no fim; é o do mínimo. Assunto que cresce ganha seção, não
+│                        documento
 ├── geral/               o conteúdo do time, LIVRE por dentro (seção 3): qualquer subpasta, qualquer profundidade
 │   ├── <documento>      o que vale para a área inteira (uma política, um ritual com regra própria)
 │   └── <frente>/        um pedaço do trabalho sem responsável próprio (seção 2), ou uma pasta por tipo
@@ -114,13 +115,13 @@ o da diretoria na frente (`logistica-last-mile/...`), com a mesma raiz fixa (se�
 
 **O mínimo** (`minimo_d0` da definição) é o que toda área publica antes de qualquer outra coisa: a visão geral, as
 áreas de dentro (criadas na carga com o ok de quem responde, ou pelo admin, com quem responde por cada uma, e listadas
-na visão geral) e o glossário geral, em `<area>/glossario`. Pasta vazia não existe: `geral/`, `sistemas/`,
+na visão geral) e o glossário, em `<area>/glossario`. Pasta vazia não existe: `geral/`, `sistemas/`,
 `indicadores/`, `estrategia/` e `projetos/` só nascem quando têm o primeiro documento. `sistemas/` é base porque toda
 área tem sistemas, não porque nasce vazia: a ficha de cada um entra na etapa 5 (`SKILL.md`).
 
-**Documentos básicos** são `visao-geral`, `glossario` (com a pasta `glossario/` dos temas), `sistemas/` e
-`indicadores/`, sempre na raiz da área. O documento `glossario` e a pasta `glossario/` convivem, como um sistema e a
-pasta dele em `tech/sistemas`.
+**Documentos básicos** são `visao-geral`, `glossario`, `sistemas/` e `indicadores/`, sempre na raiz da área. O
+glossário é um documento só por área (D182 do LivupOS): cada tema é uma seção dele, e não há
+pasta `glossario/` de temas.
 - Glossário, `sistemas/` e `indicadores/` nunca vão dentro de `geral/`. O indicador que uma frente acompanha mora em
   `<area>/indicadores/`, e o sistema que só uma frente usa, em `<area>/sistemas/`; o documento da frente aponta.
 - A visão geral da área é o único documento com `estrutura: 4` no frontmatter. É ela que diz em que versão a área está.
@@ -279,14 +280,18 @@ Se a área já tem documentos (seção 0, item 2) e não está na versão 4, ela
 a migração tem plano próprio, com prévia e aprovação de quem responde (mover é do admin). Nesse caso, diga numa frase
 na parada 1 e siga assim:
 
-- o novo entra na forma 4 (documento novo de uma frente em `geral/<frente>/`, tema novo de glossário em
-  `glossario/<tema>`, indicador novo em `indicadores/`, sistema novo em `sistemas/`, na raiz), sem mover, renomear nem
+- o novo entra na forma 4 (documento novo de uma frente em `geral/<frente>/`, termo novo numa seção de
+  `<area>/glossario`, indicador novo em `indicadores/`, sistema novo em `sistemas/`, na raiz), sem mover, renomear nem
   arquivar o que existe; **exceção:** se a área já tem na raiz uma pasta do mesmo assunto ou do mesmo tipo (Tech:
   `processos/`, `runbooks/`, `incidentes/`; Compras: a pasta de fornecedores), o documento novo vai para ela até a
   migração, para o conteúdo não se partir em dois lugares (as ferramentas da plataforma de Tech ainda gravam ali); na
   dúvida, pergunte ao diretor onde o time procura;
-- se a área já tem glossário em `<area>/glossario`, a carga **altera** esse glossário; se os termos dela estão noutro
-  formato (`glossario-<tema>` na raiz, ou só temas em `glossario/`), a carga acrescenta onde ela já tem, sem mover;
+- se a área já tem glossário em `<area>/glossario`, a carga **altera** esse glossário; se os termos dela estão no
+  formato antigo (temas numa pasta `glossario/` ou `glossario-<tema>` solto na raiz), a carga acrescenta no
+  `<area>/glossario` (alterado com a revisão atual como base, se já existe; criado só quando não existe), na seção do
+  tema; não cria tema novo em pasta nem solto e não move nada (os temas existentes estão sendo juntados no documento
+  único pelo admin). Não criar tema novo quer dizer não criar DOCUMENTO de tema (nem `glossario/<tema>` nem
+  `glossario-<tema>`); criar uma SEÇÃO nova dentro de `<area>/glossario` pode, inclusive em área no formato antigo;
 - documento que já existe e trata do mesmo assunto é alterado no lugar dele, não duplicado, mesmo fora da raiz fixa;
 - a visão geral existente não ganha `estrutura: 4` (quem marca é a migração), salvo a da área na 3 que já cabe na 4
   (abaixo);

@@ -18,8 +18,8 @@ levam os campos de `references/estrategia.md`, seção 2.
 Tipos usados na carga: `processo` (processo e regra), `glossario`, `referencia` (visões gerais, indicadores, política,
 valores). Se a área já tem documentos de processo com outro tipo, siga a área; numa área nova ou vazia, use estes.
 
-Caminho: minúsculas, sem acento, com hífen. Glossário: `<area>/glossario` (o geral) e `<area>/glossario/<tema>` (um
-tema); indicador: `<area>/indicadores/<indicador>`; sistema: `<area>/sistemas/<sistema>`; documento que vale para a
+Caminho: minúsculas, sem acento, com hífen. Glossário: `<area>/glossario`, um documento só, com uma seção por
+tema; indicador: `<area>/indicadores/<indicador>`; sistema: `<area>/sistemas/<sistema>`; documento que vale para a
 área inteira: `<area>/geral/<documento>`; de frente: `<area>/geral/<frente>/<documento>` (ou numa subpasta que o time
 escolher, `<area>/geral/<frente>/<pasta>/<documento>`). Na raiz da área, só a raiz fixa; dentro de `geral/`, livre,
 menos os nomes reservados (`forma-comum.md`, seções 1 e 3).
@@ -31,7 +31,7 @@ menos os nomes reservados (`forma-comum.md`, seções 1 e 3).
 - Sistema de tech, tabela e entidade: link para o documento de `tech/sistemas` ou da ontologia, com o nome que as pessoas usam
   (`[Sistema de entregas](../../tech/sistemas/sistema-de-entregas.md)`, link relativo com `.md`, como os documentos publicados fazem; conte os
   `../` pela profundidade real do documento, um por pasta acima dele: `logistica/visao-geral` usa um;
-  `logistica/glossario/rotas`, `logistica/sistemas/x` e `logistica/geral/x` usam dois; `logistica/geral/expedicao/x`
+  `logistica/sistemas/x` e `logistica/geral/x` usam dois; `logistica/geral/expedicao/x`
   usa três; `logistica/geral/expedicao/carregamento/x` usa quatro). Nunca descreva o sistema de outra área. Sistema
   da área (app do time, planilha que é fonte de verdade de um processo, sistema externo que a área administra): link
   para a ficha dele em `<area>/sistemas/` ("Sistema da área", abaixo). Entre documentos da própria área, o mesmo
@@ -132,19 +132,50 @@ Indicador curto é normal (algumas centenas de tokens).
 
 ## Glossário da área
 
-O mínimo é um documento `tipo: glossario` em `<area>/glossario`, com os termos que valem para a área inteira (o que a
-área já sabe: siglas, nomes de rituais, de programas, de etapas, os termos que alguém de fora não entende). Se um tema
-crescer, ele ganha `<area>/glossario/<tema>`, e o geral continua em `<area>/glossario`. Se a área já tem
-glossário noutro lugar ou noutro formato (numa área na forma antiga, como Tech, uma pasta com documentos no formato
-`## Termo`), altere o documento de termos que já existe (o geral da área, se houver vários) e acrescente no formato que
-ele já usa, sem converter nem mover o que existe (`forma-comum.md`, seção 6). O formato abaixo é para a área que ainda não tem glossário. Se já existe, a carga
-**altera** esse documento (`edicoes` ou documento inteiro com `revisao_base_id`), nunca cria um segundo.
+O glossário da área é **um documento só**, `tipo: glossario`, em `<area>/glossario` (D182 do LivupOS): os termos da
+área (o que ela já sabe: siglas, nomes de rituais, de programas, de etapas, os termos que alguém de fora não entende),
+uma seção `## <tema>` por assunto e a seção `## Termos de outras áreas` no fim. Quando um assunto crescer, ele ganha
+uma seção nova no mesmo documento, nunca um documento novo: não existe pasta `glossario/` de temas nem
+`glossario-<tema>` solto na raiz. **Não criar tema novo quer dizer não criar DOCUMENTO de tema** (nem
+`glossario/<tema>` nem `glossario-<tema>`); criar uma SEÇÃO nova dentro de `<area>/glossario` pode, inclusive em área
+no formato antigo.
 
-Formato que o extrator lê, um item por termo:
+Se `<area>/glossario` já existe, altere-o (com a revisão atual como base: `edicoes` ou documento inteiro com
+`revisao_base_id`), nunca crie um segundo; só crie quando não existir. Se a área ainda tem temas no formato antigo
+(uma pasta `glossario/` com um documento por tema, ou `glossario-<tema>` solto na raiz), o termo novo vai para
+`<area>/glossario`, na seção do tema (nova, se ainda não houver); não crie documento de tema, e não mova, converta nem
+arquive o que existe: os temas estão sendo juntados pelo admin (`forma-comum.md`, seção 6). Se `<area>/glossario` já
+existe noutro formato, acrescente no formato que ele já usa. O formato abaixo é para a área que ainda não tem
+glossário.
+
+A forma do documento, com uma seção por tema e um item por termo (o formato que o extrator lê):
 
 ```markdown
+---
+tipo: glossario
+titulo: "<Área>: glossário"
+resumo: "Os termos da <área>, por tema"
+---
+
+## <tema>
+
 - **Termo (sinônimo, outro sinônimo):** definição curta. [documento da regra](caminho.md)
+
+## <outro tema>
+
+- **Termo:** definição curta.
+
+## Termos de outras áreas
+
+- **Termo:** a versão local. Área dona: <id da área>
 ```
+
+**O título do tema (`## <tema>`) não leva texto logo abaixo: vem direto o primeiro termo.** A explicação, se houver,
+fica antes da primeira seção, logo abaixo do título do documento. O leitor de termos trata título com texto corrido e
+sem item de termo como um termo: um parágrafo sob o `##` vira um termo falso com o nome do tema.
+
+Os termos que valem para a área inteira ficam em `## Geral`, a primeira seção, como em Tech; área pequena pode ter só
+ela. A seção de outras áreas só entra se houver termo.
 
 - Termo que é **entidade de sistema** (entrega, rota, pedido, parceiro): definição curta, onde mora e o link. Ver
   `area-e-ontologia.md`.
@@ -377,7 +408,7 @@ Se a fonte não diz quem escreveu, pergunte ao owner; não deposite sem.
 
 ```text
 Resumo:
-- Publica o mínimo de Logística: a visão geral, com as quatro áreas de dentro e quem responde por cada uma, e o glossário geral
+- Publica o mínimo de Logística: a visão geral, com as quatro áreas de dentro e quem responde por cada uma, e o glossário
 - Sai da apresentação da área, das notas do diretor confirmadas por ele e das respostas dele de 26/11
 
 Detalhes: fontes de cada documento, o que foi inferido, o que ficou para a próxima leva e por quê.

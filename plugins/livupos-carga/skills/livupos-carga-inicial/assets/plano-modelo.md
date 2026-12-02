@@ -38,7 +38,7 @@ Mensagens às áreas de dentro: <entregues em AAAA-MM-DD | esperam o mínimo>
 | Documento | Caminho | De onde sai | Estado (escrito · mostrado · publicado (revisao_id)) |
 |---|---|---|---|
 | Visão geral | `<area>/visao-geral` (`estrutura: 4`) | | |
-| Glossário geral | `<area>/glossario` | | |
+| Glossário | `<area>/glossario` | | |
 
 ### Rascunho do mínimo (só quando espera a v4 ou a pessoa parou antes de publicar)
 

@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-02.5"
+  versao: "2026-12-02.6"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -112,8 +112,8 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
     desfaz. Os textos estão em `references/conducao.md` e `references/subareas.md`. Se a pessoa responder sem ter
     entendido o efeito, explique de novo antes de agir.
 11. **A área nasce na estrutura 4, a raiz fixa** (`references/forma-comum.md`): `estrutura: 4` na visão geral
-    (número inteiro, sem aspas); na raiz, só a visão geral, o glossário geral (`<area>/glossario`, temas em
-    `glossario/<tema>`), `geral/`, `sistemas/`, `indicadores/` e as reservadas; o conteúdo do time, livre, dentro de
+    (número inteiro, sem aspas); na raiz, só a visão geral, o glossário (`<area>/glossario`, um documento só, com
+    uma seção por tema), `geral/`, `sistemas/`, `indicadores/` e as reservadas; o conteúdo do time, livre, dentro de
     `geral/` (a frente é `geral/<frente>/`), sem nome reservado em nível nenhum; a skill nunca cria as pastas da
     plataforma (`foruns/`, `canais/`, `notas/`, `curadoria/`, `dados-publicados/`, `estrutura-dos-apps/`); pasta vazia
     não existe. Área que já tem documentos em outra forma, inclusive na 3, não é migrada pela carga (`forma-comum.md`,
@@ -273,7 +273,7 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
 
 ## Etapa 3: o mínimo da área
 
-O mínimo (`forma-comum.md`, seção 1) é a **visão geral** da área e o **glossário geral** (`<area>/glossario`); as áreas
+O mínimo (`forma-comum.md`, seção 1) é a **visão geral** da área e o **glossário** (`<area>/glossario`); as áreas
 de dentro entram na visão geral, com quem responde por cada uma. Nada mais: sem frentes com documento, sem
 indicadores, sem pastas de estratégia e projetos (a estratégia 2027 e os projetos já foram publicados pelo time
 central, preliminares, e são conferidos na conferência da área).
@@ -305,7 +305,7 @@ central, preliminares, e são conferidos na conferência da área).
    elas, que o diretor pode pular). Valem as regras da etapa 5 (o formato da linha, 2 a 5, sem 1:1 nem comitês de
    pessoas); o campo que nem o material nem o `sobre` dizem fica fora da linha, sem pergunta aqui, e a etapa 5
    completa. E o glossário
-   geral (`moldes.md`, "Glossário da área"). **Antes do glossário, os termos que as reuniões já citaram:** quem roda a
+   (`moldes.md`, "Glossário da área"). **Antes do glossário, os termos que as reuniões já citaram:** quem roda a
    carga (responde ou substitui, também pela área de cima) recebe de `contexto_liv_up_pendencias`, em
    `glossario_pendentes`, os termos que duas reuniões ou mais citaram sem definição; lista vazia não prova que não há
    termos.

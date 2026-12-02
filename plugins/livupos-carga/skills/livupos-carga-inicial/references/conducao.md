@@ -607,7 +607,7 @@ Checklist (a skill confere sozinha e mostra só o que falhou):
 
 - [ ] A visão geral da área tem `estrutura: 4` (fora da área na forma anterior), as áreas de dentro com quem responde por cada uma, e as perguntas que
       o contexto responde, cada uma apontando um documento publicado, uma área de dentro ou "Em aberto".
-- [ ] O glossário geral está em `<area>/glossario` (ou a área já tinha glossário noutro formato e ele foi alterado no
+- [ ] O glossário está num documento só, em `<area>/glossario`, com uma seção por tema (ou a área já tinha glossário noutro formato e ele foi alterado no
       lugar).
 - [ ] Na raiz da área, só a raiz fixa (visão geral, glossário, `geral/`, `sistemas/`, `indicadores/`, as reservadas):
       nada que a carga criou está solto na raiz; frente só dentro de `geral/`; nenhum nome reservado dentro de

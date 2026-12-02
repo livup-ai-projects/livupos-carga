@@ -12,7 +12,7 @@ Instruções para o Claude:
 1. Baixar o zip https://github.com/livup-ai-projects/livupos-carga/archive/refs/heads/main.zip e extrair só a pasta
    `livupos-carga-main/plugins/livupos-carga/skills/livupos-carga-inicial/` em `~/.claude/skills/livupos-carga-inicial/`
    (no Windows, `$env:USERPROFILE\.claude\skills\livupos-carga-inicial\`). Se a pasta já existir, apagar e extrair de novo.
-2. Conferir que existe `~/.claude/skills/livupos-carga-inicial/SKILL.md` e que a linha `versao:` dele é 2026-12-02.5.
+2. Conferir que existe `~/.claude/skills/livupos-carga-inicial/SKILL.md` e que a linha `versao:` dele é 2026-12-02.6.
 3. Avisar a pessoa para reiniciar o app do Claude, conferir que o conector do LivupOS está ligado e, numa conversa
    nova, escrever "quero montar o contexto de <área> no LivupOS".
 
@@ -30,4 +30,4 @@ Peça de novo "instala essa skill" com o link deste repositório: o Claude troca
 /plugin install livupos-carga@livupos-carga
 ```
 
-Gerado de livup/livupos-carga-inicial, commit 12eb5c0, versão 2026-12-02.5.
+Gerado de livup/livupos-carga-inicial, commit 2261bc5, versão 2026-12-02.6.
