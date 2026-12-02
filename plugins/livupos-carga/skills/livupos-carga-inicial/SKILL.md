@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-02.6"
+  versao: "2026-12-02.7"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -129,6 +129,8 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
 14. **Com o diretor, sem jargão e com nomes:** nada de "subárea", "owner", "frontmatter", "proposta", número de
     decisão, caminho ou id na conversa (o id aparece só como "endereço": na árvore da parada 2, na conferência de cada
     área de dentro e na recusa de endereço).
+    "Carga" e "leva" são explicadas na primeira vez que aparecem: a carga é este trabalho de montar o contexto da área no
+    LivupOS; uma leva é cada rodada de documentos que sobe junta, depois do mínimo.
     Pessoas aparecem pelo nome, nunca pelo e-mail; o e-mail só vai nas chamadas que criam a área de dentro ou trocam
     quem responde e no arquivo do pedido ao admin. Única exceção na conversa: na conferência, quando a busca achou mais
     de uma pessoa ou o diretor pede, o e-mail daquela pessoa.
@@ -196,6 +198,14 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    (`estrutura: 4`; frente citada como assunto em `geral/`; nenhuma lista na raiz; sistemas em `sistemas/`) e mostre
    na revisão, como bloco mudado, o que mudou de lugar. Com a plataforma ainda abaixo da 4, nada se publica
    (`forma-comum.md`, seção 0, item 6).
+   Plano com uma leva em revisão: siga do primeiro bloco sem resposta, com o texto que o plano guardou e, nos blocos
+   ainda não escritos, as respostas da pessoa como ela deu (a definição, a unidade, quem cuida), sem dado de pessoa
+   (regra 8): não reescreva o que ela já disse nem pergunte de novo. Se quem roda agora não é quem aprovou os blocos (o
+   substituto que termina no lugar de quem responde), os aprovados são mostrados de novo antes do efeito, um bloco por
+   mensagem e com as mesmas marcas, com a oferta de ver o resto de uma vez ("pode passar o resto": regra 15,
+   `conducao.md`, etapa 3, "Revisão"): o ok de outra pessoa não vale por ele. Pergunta a outra pessoa já entregue a quem roda (na lista para
+   copiar) não se entrega de novo; se quem roda agora é a pessoa a quem ela foi endereçada, faça a pergunta a ela, uma
+   por mensagem, e marque no plano. Diga numa linha de quando é o plano que recebeu ("Versão do plano").
 5. `contexto_liv_up_listar` de `<area>/estrategia`: se a área tem a estratégia 2027 publicada e ainda preliminar, anote
    para o fechamento (a conferência é uma conversa à parte). Com a estratégia publicada, leia a linha `> Fonte:` de
    `<area>/estrategia/2027` (o portão de `references/conferencia.md`: tem "saída do retreat"?) e anote no plano
@@ -299,7 +309,8 @@ central, preliminares, e são conferidos na conferência da área).
    aberto" na visão geral.
 4. **O que falta, uma pergunta por vez, só o que o mínimo precisa:** o que a área faz (se nada escrito diz), com quem
    ela mais se relaciona e as perguntas que mais chegam. No máximo três; o resto vira "Em aberto" ou proposta marcada.
-5. **Escreva** a visão geral (`moldes.md`, "Visão geral da área": no mínimo, as seções 1, 2, 3, 6 e 9, e a 5,
+5. **Escreva** com a coerência com o que já existe (etapa 5) quando a área já tem visão geral ou documentos
+   publicados: a visão geral (`moldes.md`, "Visão geral da área": no mínimo, as seções 1, 2, 3, 6 e 9, e a 5,
    Rituais, com as reuniões que já se conhecem: as do material e as que já geram ata, `contexto_liv_up_listar` de
    `<area>/foruns` e o documento `<area>/foruns/<forum>/sobre` (`tipo: forum`) de cada uma; não espere a etapa 5 para
    elas, que o diretor pode pular). Valem as regras da etapa 5 (o formato da linha, 2 a 5, sem 1:1 nem comitês de
@@ -399,18 +410,27 @@ são quatro assuntos, uma pergunta curta de cada vez, e o diretor responde o que
   externos que a área contrata, ERP, e planilhas que são fonte de verdade de um processo (o time registra nelas e o
   processo depende delas). Antes de perguntar, junte o que já se sabe e mostre na pergunta: os apps da área na
   plataforma (`fontes.md`, seção 1), as fichas que a área já tem em `sistemas/` e os sistemas que o material citou.
+  Case cada app com as fichas pelo id do app (no texto ou nos metadados da ficha) e pela descrição, não só pelo nome:
+  o app que já tem ficha com outro nome (a ficha "Cotações" do app `cotacao-de-fornecedores`) aparece como "já tem
+  ficha", não volta a ser pergunta e não vai para a carga de uma área de dentro.
   Para cada um, decida pelo molde (`moldes.md`, "Sistema da área", a ordem de "Quem ganha a ficha"): ferramenta de uso
   geral não entra; sistema que outra área administra (inclusive tech) é link para a ficha do dono, ou o nome e a área
   em texto; sistema compartilhado tem a ficha na área que administra, e o uso do time vai para `geral/`; planilha de
   trabalho ou análise não é sistema; sistema que uma área de dentro administra fica para a carga dela. O que a área
   administra ganha a ficha em `<area>/sistemas/<sistema>`, uma por sistema. O app ou sistema de que o processo da área
   depende (o time registra, decide ou opera nele) é core e leva `tags: [sistema, core]`; com muitos apps, a triagem é a
-  da conferência (`references/conferencia.md`, 5.5).
+  da conferência (`references/conferencia.md`, 5.5). Depois, uma mensagem por sistema que vai ganhar ficha em
+  `<area>/sistemas/` ou cujo dono ficou incerto (os de outra área viram link, sem pergunta), já com o que a pessoa
+  disse dele, perguntando só o que falta (`conducao.md`, etapa 5); nunca uma tabela com campos em branco para ela
+  preencher.
 - **Reuniões:** antes de perguntar, veja o que o LivupOS já tem: `contexto_liv_up_listar` de `<area>/foruns` (as
   reuniões que já geram ata) e as atas pelo nome dos rituais em `reunioes/` (`fontes.md`), e a seção "Rituais" que o
-  mínimo publicou. Mostre-as na pergunta ("já geram ata: <A>, <B>; falta alguma?"; "já estão na visão geral: <C>"),
+  mínimo publicou, e as reuniões que os documentos publicados da área citam sem fórum (`contexto_liv_up_buscar` por
+  "reunião" na área; uma pasta de rituais em `geral/`). Mostre-as na pergunta ("já geram ata: <A>, <B>; falta alguma?"; "já estão na visão geral: <C>"),
   contando reuniões, não atas (uma pasta em `foruns/` é uma reunião), e pergunte só pelas que faltam e pelo campo que
-  o `sobre` não disse. As reuniões mais importantes do time, as que decidem algo (2 a 5, não todas): o nome, de quanto
+  o `sobre` não disse; as citadas sem fórum que decidem algo vêm com o que o documento diz e entram na lista, a menos
+  que a pessoa diga para tirar (uma frase, não outra pergunta: `conducao.md`, etapa 5), dentro do mesmo limite de 2 a 5:
+  se com elas a lista passa de 5, mostre todas e peça as principais. As reuniões mais importantes do time, as que decidem algo (2 a 5, não todas): o nome, de quanto
   em quanto tempo, quem conduz (o papel) e o que se decide nela. As que já geram ata também entram em "Rituais": a
   cadência, o papel de quem conduz e o que se decide saem de `<area>/foruns/<forum>/sobre` (documento `tipo: forum`).
   Entram na seção "Rituais" da visão geral, uma linha cada,
@@ -422,12 +442,34 @@ são quatro assuntos, uma pergunta curta de cada vez, e o diretor responde o que
 - **Indicadores:** antes de perguntar, `contexto_liv_up_listar` de `<area>/indicadores` (e das áreas de dentro que
   seguem a estratégia da área): os indicadores das metas vêm com a estratégia, um documento por indicador, e são
   conferidos na conferência da área, não aqui. A pergunta é só pelos **outros** números que o time acompanha no dia a
-  dia. Indicador com o mesmo nome ou a mesma definição de um que já existe não ganha documento novo: aponte o que
-  existe. Para cada número novo, a definição em uma ou duas linhas e de onde vem o
+  dia. Conte o que já existe como ele é: `<N>` indicadores publicados, `<M>` deles ligados às metas (não diga que
+  todos vieram com a estratégia quando a pasta tem outros). Indicador com o mesmo nome ou a mesma definição de um que
+  já existe não ganha documento novo: aponte o que existe. Antes de dizer que um número é novo, procure-o também em
+  `geral/` e no glossário (`contexto_liv_up_buscar`). Se achar a definição num documento da área, o número ganha o
+  documento de indicador do mesmo jeito, com a `definicao` tirada de lá (a linha de fonte cita o documento), sem
+  perguntar a definição de novo; o termo do glossário passa a apontar para o indicador, e o documento de `geral/` também:
+  troca a cópia da definição pelo link (alteração dele, com o ok, na mesma leva; regra 9). Para cada número novo, a definição em uma ou duas linhas e de onde vem o
   número (`moldes.md`, Indicador), com a busca no catálogo de Dados. O id do termo do catálogo é opcional.
 - **Processos (opcional, leve):** se há algum processo do time que o diretor queira detalhar, de preferência o que
   muita gente pergunta como funciona ou que costuma dar erro. Não é obrigatório. O que ele citar entra no plano como o
   primeiro documento da leva seguinte (molde "Processo e regra"), feito hoje ou noutra conversa, como ele preferir.
+
+**Coerência com o que já existe** (no mínimo, quando a área já tem visão geral ou documentos publicados que ele toca;
+nesta leva e nas seguintes). Antes de escrever um documento, leia os documentos publicados da área que tocam o mesmo
+fato e os que ele vai ligar; se um deles já é o documento do assunto, ele é alterado, não duplicado (`forma-comum.md`,
+seção 6). Se um deles diz outra coisa (o documento da coleta diz que o app coleta nos sites; a pessoa diz que ele lê de
+um serviço contratado), a diferença vai no bloco, numa linha antes de "Fica, muda ou sai?" (`conducao.md`, etapa 3,
+"Revisão"). A nota da área parada à espera do dono sobre o mesmo assunto conta como um documento que diz outra coisa:
+entra no bloco do mesmo jeito, citada (a decisão dela segue com a curadoria). Se a pessoa decide ali, o documento leva
+a versão dela. Sem resposta de quem sabe, é divergência aberta (`separar.md`, seção 4): nenhuma das duas versões entra
+no documento novo, que leva a linha de "Em aberto" (responde: o papel de quem sabe), e ela vira também nota da área,
+com as duas versões e as fontes (passo 4 abaixo: a curadoria e quem responde ficam sabendo); se quem sabe é outra
+pessoa, a pergunta entra na lista "De outras pessoas" (passo 3). A contradição não sobe calada. O documento antigo só
+muda com o ok, nesta leva ou noutra. Documento publicado da área que traz o que estas regras não deixam subir (regra 8,
+`fora-da-empresa.md`; os valores de uma alçada, por exemplo) é apontado uma vez, no bloco que o toca ou no fechamento,
+com a pergunta se a correção entra na leva; ele só muda com o ok. Enquanto a leva está em revisão, o plano guarda, por
+bloco, o texto já escrito e, nos ainda não escritos, as respostas da pessoa como ela deu, sem dado de pessoa (regra 8),
+para a retomada não reescrever nem perguntar de novo.
 
 O que sair daqui vira uma leva: mostre em blocos (⏸ parada 4, como a parada 3), com o efeito no fim, e publique com o ok, origem
 `carga-inicial/<area>/leva-1`. A mesma leva **altera** a visão geral e o glossário (cada um com o `revisao_base_id`
@@ -451,7 +493,8 @@ Para o que é da diretoria e não de uma área de dentro, depois do mínimo. Seg
 3. **Perguntas:** as do diretor, uma por vez, da que destrava mais documentos para a que destrava menos; as regras
    tiradas de pista vêm numa lista só, item a item (`fontes.md`, seção 5). As de outras pessoas saem numa lista
    pronta para copiar, por pessoa. Se quem roda é quem substitui, o "não sei" dele vai para a lista de quem responde.
-4. **Escrever** pelo molde do tipo (`moldes.md`, `tipos-de-contexto.md`), 1 a 3 mil tokens, fonte em cada afirmação,
+4. **Escrever** pelo molde do tipo (`moldes.md`, `tipos-de-contexto.md`), com a coerência com o que já existe
+   (etapa 5), 1 a 3 mil tokens, fonte em cada afirmação,
    "Em aberto" curto no fim. ⏸ Mostre a leva com o efeito (`conducao.md`, "Levas seguintes") e publique com o ok,
    até 20 mudanças por chamada, origem `carga-inicial/<area>/leva-<n>`. Notas (divergência, o que falta fora da área):
    `contexto_liv_up_depositar`, uma por assunto, com proveniência completa; nunca invente `afirmado_por` nem `data_fato`.
@@ -554,7 +597,8 @@ O plano e o pedido ao admin (com os e-mails) ficam fora do LivupOS.
   projeto "Carga do LivupOS" em `10-Projetos/`, que o dono nomeia): o Brain não cria pasta nem projeto que o dono não
   nomeou. Anote o caminho no próprio plano.
 - **No Claude do navegador ou do desktop (sem pasta):** entregue os arquivos para baixar na parada 2, depois de
-  publicar o mínimo, no fechamento e sempre que a pessoa disser que vai parar. O nome não muda; diga "o arquivo que
+  publicar o mínimo, no fechamento e sempre que a pessoa disser que vai parar. A cada arquivo entregue (no Claude
+  Code, a cada bloco respondido), atualize a "Versão do plano" com a data e a hora. O nome não muda; diga "o arquivo que
   vale é o último que você baixou" e peça para anexá-lo ao retomar.
 
 ## Sem o conector

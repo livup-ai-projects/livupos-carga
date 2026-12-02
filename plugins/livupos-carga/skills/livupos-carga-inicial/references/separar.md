@@ -55,7 +55,9 @@ de quem decide, ou o owner diz que não sabe qual vale, é divergência aberta (
 
 - **❗ divergência aberta** (duas fontes dizem coisas diferentes e ninguém decidiu): nenhuma das versões vai para o
   forte, em nenhum documento (nem na visão geral, nem no glossário). No lugar, uma linha de "Em aberto" com quem
-  responde. Vira nota da área, com as duas versões e as fontes, e pergunta ao dono.
+  responde. Vira nota da área, com as duas versões e as fontes, e pergunta ao dono; se quem sabe a resposta é outra
+  pessoa, a pergunta entra na lista "De outras pessoas". Vale também quando uma das versões é um documento já publicado
+  da área (`SKILL.md`, etapa 5, "Coerência com o que já existe").
 - **⚠️ lacuna:** vira pergunta ao dono. Se não tem dono claro ou a resposta não vai chegar logo, uma linha na seção "Em
   aberto" no fim do documento, dizendo quem responde.
 - **💭 hipótese ou sugestão** de quem escreveu a ficha: sai do forte. Se for útil, nota da área.

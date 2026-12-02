@@ -3,7 +3,7 @@
 Arquivo de trabalho da skill `livupos-carga-inicial`. Fica na máquina de quem roda a carga; não vai para o LivupOS. Serve
 para retomar noutro dia (ou para quem substitui terminar).
 
-Etapa atual: <1 a 6, ou "leva <n>"> · Mínimo: <não publicado | publicado em AAAA-MM-DD> · Forma: <estrutura 4 |
+Versão do plano: <AAAA-MM-DD hh:mm> (a retomada diz qual versão recebeu) · Etapa atual: <1 a 6, ou "leva <n>"> · Mínimo: <não publicado | publicado em AAAA-MM-DD> · Forma: <estrutura 4 |
 estrutura 4, mínimo espera a v4 (plataforma na <n>) | estrutura 3 que cabe na 4 (marcar 4 ao alterar a visão geral) |
 anterior, sem migrar | desconhecida (<versão n>), não publicar>
 
@@ -64,6 +64,17 @@ das áreas de dentro (ficam para a carga delas): <nomes, com a área que adminis
 | `<area>/geral/<documento>` | | | | |
 | `<area>/geral/<frente>/<documento>` | | | | |
 
+### Leva em revisão (enquanto a leva está em revisão; sai quando ela é publicada)
+
+| Bloco | Documento (caminho, criar ou alterar) | Estado (aprovado · mostrado sem resposta · a mostrar) |
+|---|---|---|
+
+O texto de cada bloco já escrito, como foi mostrado (com as mudanças que a pessoa pediu), e, nos blocos ainda não
+escritos, **as respostas dela como ela deu** (a definição, a unidade, quem cuida, o que fica em aberto), com a data e
+sem dado de pessoa (regra 8 do `SKILL.md`). A
+retomada parte daqui: não reescreve o que ela disse nem pergunta de novo. A divergência com um documento publicado
+(`SKILL.md`, etapa 5, "Coerência com o que já existe") fica anotada no bloco e, se ninguém decidir, vira nota da área.
+
 Para a área de dentro (fica para a carga dela, não entra aqui): <assuntos, com a área de dentro>.
 
 ## 6. O que não sobe
@@ -92,8 +103,11 @@ publicada entra, para a conferência da área (`references/forma-comum.md`, seç
 1. <pergunta> → destrava <documento> · resposta: <...> (AAAA-MM-DD)
 
 ### De outras pessoas (quem responde pela área manda, se quiser)
-**<Pessoa>**
-1. ...
+**<Pessoa>** · entregue a quem roda em <AAAA-MM-DD | ainda não>
+1. ... · resposta: <...> (AAAA-MM-DD)
+
+Pergunta entregue não se entrega de novo na retomada. Se quem roda a retomada é a pessoa da pergunta (o substituto que
+termina no lugar de quem responde), ela é feita a ele na conversa.
 
 ## 10. O que não abre (só se o diretor pediu a marca)
 

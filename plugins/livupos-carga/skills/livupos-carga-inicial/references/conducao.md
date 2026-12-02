@@ -329,6 +329,9 @@ E então um bloco por mensagem:
 > De onde veio: `<das suas notas (no texto: "confirmado por quem responde por <Área>") | da apresentação de <data> | das
 > suas respostas de hoje | deduzido por mim>`. `<Se houve corte:>` Ficou de fora deste bloco: `<o tipo, sem o dado:
 > valores negociados, nome de contato, caso de pessoa>`.
+> `<Se diverge de um documento publicado (SKILL.md, etapa 5, "Coerência com o que já existe"):>` O documento
+> `<título>` diz `<X>`; aqui está `<Y>`. Se não souber qual vale, fica "Em aberto" (responde: `<papel>`) e eu anoto a
+> pergunta.
 >
 > Fica, muda ou sai?
 
@@ -452,9 +455,13 @@ assuntos (sistemas, reuniões, indicadores e processos), cada um com uma pergunt
 > sistema que `<Área>` administra ganha uma ficha curta, e o de outra área, só o link para a ficha dela. Se for melhor
 > noutra conversa, "depois".
 
-**Para cada sistema sem ficha** (o que a skill achou e o que a pessoa citou), numa pergunta à parte, depois: "Quem usa
-`<sistema>`, para quê e quem cuida dele (o contrato, a configuração, o acesso)? Por que pergunto: é o que vai na
-ficha." Os que já têm ficha não ganham essa pergunta.
+**Para cada sistema sem ficha** (o que a skill achou e o que a pessoa citou), numa pergunta à parte, depois, **um
+sistema por mensagem**: "Quem usa `<sistema>`, para quê e quem cuida dele (o contrato, a configuração, o acesso)? Por
+que pergunto: é o que vai na ficha." O que a pessoa já disse do sistema (na resposta anterior ou no material) entra
+pronto, e a pergunta é só pelo que falta ("O `<sistema>`, você disse que `<o que disse>`. Quem usa e se o time depende
+dele no dia a dia? Por que pergunto: é o que falta para a ficha."); nunca uma tabela com campos em branco para ela
+preencher. Só os que vão ganhar ficha em `<Área>` ou cujo dono ficou incerto: os de outra área viram link, sem
+pergunta, e os que já têm ficha, inclusive com outro nome, não ganham essa pergunta.
 
 **Sistema compartilhado ou de dono incerto** (mais de uma área usa, ou a resposta acima não disse quem administra),
 uma pergunta, só sobre o que ficou em aberto:
@@ -468,11 +475,14 @@ uma pergunta, só sobre o que ficou em aberto:
 > `<reunião A>` e `<reunião B>` (`<as que já geram ata:>` `<A>` já gera ata no LivupOS)`<; de <B> falta quem conduz>`.
 > `<Senão, se o LivupOS já tem:>` `<Reunião A>` já gera ata no LivupOS e entra na visão geral também; o que a
 > descrição dela no LivupOS não diz, me conte. `<Se o material cita outras:>` Também vi `<reunião C>` no material.
+> `<Se os documentos da área citam outras que decidem algo, sem ata:>` Os documentos de `<Área>` também citam `<D>`
+> (`<o que o documento diz: cadência, quem conduz>`) e `<E>`: entram na lista, a menos que você diga para tirar.
+> `<Se com elas a lista passa de 5:>` Com elas, são `<N>`: quais são as 5 principais?
 > Falta alguma? Por que pergunto: elas entram na visão geral de `<Área>`, e o time do LivupOS usa essa lista para
 > juntar depois a gravação dessas reuniões e gerar as atas, que entram no contexto da área. Se for melhor noutra conversa, "depois".
 
-> **Indicadores.** `<Se <area>/indicadores já tem documentos:>` Os indicadores das suas metas já vieram com a
-> estratégia (`<N>`, como `<indicador A>` e `<indicador B>`), e você confere `<versão oficial: "na conferência da
+> **Indicadores.** `<Se <area>/indicadores já tem documentos:>` `<Área>` já tem `<N>` indicadores publicados
+> (`<M>` deles ligados às metas da estratégia, como `<indicador A>` e `<indicador B>`); os das metas você confere `<versão oficial: "na conferência da
 > área" | sem ela: "quando a versão oficial subir">`. Tem algum **outro** número
 > que `<Área>` acompanha no dia a dia? `<Senão:>` Que números `<Área>` acompanha? Para cada um, de onde vem o número: do catálogo do time de Dados, de uma
 > consulta, de um app, de uma planilha, ou "eu informo"? A definição de cada um eu escrevo e você confere na revisão. Por que
@@ -635,6 +645,9 @@ Termine com duas mensagens, uma pergunta em cada:
 > precisar corrigir nesta conversa, o registro novo substitui este. Posso registrar?
 
 > Quando a gente volta? Por que pergunto: eu anoto no plano, para a próxima conversa começar de onde paramos.
+
+Se a pessoa já disse nesta conversa quando volta ou quem termina no lugar dela, não pergunte: anote no plano o que ela
+disse e diga numa linha (regra 12).
 
 Depois, as sugestões que valem (cada uma numa linha, e a pessoa decide):
 
