@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-02.2"
+  versao: "2026-12-02.3"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -104,7 +104,7 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    pelo título; se o diretor colar, o dado não se repete na conversa, no plano nem no documento.
 9. **O indicador aponta, não copia, e a meta só entra na estratégia.** O documento do indicador traz a definição em uma
    ou duas linhas e de onde vem o número (`references/moldes.md`, Indicador); a conta mora no catálogo de Dados; a meta
-   mora na estratégia do ano, depois do retreat.
+   mora na estratégia do ano (publicada pelo time central e conferida na conferência da área).
 10. **Antes de toda ação com efeito, diga o efeito em linguagem simples e espere o ok.** Criar área de dentro, trocar
     quem responde por ela, publicar, entregar o pedido ao admin, depositar nota, registrar o resultado: diga o que acontece, quem passa a ver, quem passa a decidir e como se
     desfaz. Os textos estão em `references/conducao.md` e `references/subareas.md`. Se a pessoa responder sem ter
@@ -189,7 +189,11 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    na revisão, como bloco mudado, o que mudou de lugar. Com a plataforma ainda abaixo da 4, nada se publica
    (`forma-comum.md`, seção 0, item 6).
 5. `contexto_liv_up_listar` de `<area>/estrategia`: se a área tem a estratégia 2027 publicada e ainda preliminar, anote
-   para o fechamento (a conferência é uma conversa à parte).
+   para o fechamento (a conferência é uma conversa à parte). Com a estratégia publicada, leia a linha `> Fonte:` de
+   `<area>/estrategia/2027` (o portão de `references/conferencia.md`: tem "saída do retreat"?) e anote no plano
+   "Versão oficial: sim" ou "não". É desse dado que dependem o destino das metas e dos projetos achados no material
+   (`forma-comum.md`, seção 4: espera a estratégia ou vai para a conferência) e a variante `<Antes/Depois da versão
+   oficial:>` do fechamento (`conducao.md`). Sem a estratégia publicada, "não".
 
 ⏸ **Parada 1.** A abertura já perguntou a área e como ela se organiza. A mensagem seguinte (`references/conducao.md`,
 etapa 1) confirma a área, quem responde e quem substitui (o que o LivupOS diz, com o porquê dos dois papéis, sem ser
@@ -261,7 +265,8 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
 
 O mínimo (`forma-comum.md`, seção 1) é a **visão geral** da área e o **glossário geral** (`<area>/glossario`); as áreas
 de dentro entram na visão geral, com quem responde por cada uma. Nada mais: sem frentes com documento, sem
-indicadores, sem pastas de estratégia e projetos (entram depois do retreat).
+indicadores, sem pastas de estratégia e projetos (a estratégia 2027 e os projetos já foram publicados pelo time
+central, preliminares, e são conferidos na conferência da área).
 
 1. **A pergunta do material** (`conducao.md`, etapa 3): o que ajuda a não partir do zero, com o porquê. Pode ser o
    "second brain" do diretor (Livup Brain, Obsidian, notas soltas), uma apresentação da área, um onboarding, a página
@@ -273,9 +278,10 @@ indicadores, sem pastas de estratégia e projetos (entram depois do retreat).
    paralelo, procure no LivupOS (`contexto_liv_up_buscar` pela área) e os apps da área na plataforma pelo nome.
 3. **Leia e separe** (`references/separar.md`): só o que serve ao mínimo: o que a área faz e não faz, com quem se
    relaciona, rituais (uma linha cada), as perguntas que chegam e os termos. Decisão datada, regra com condição ou
-   exceção e processo ficam no plano para as levas seguintes. Meta, projeto e plano do ano: "espera a estratégia". A
-   frase que define um termo entra inteira, mesmo com um dado ("Janela de corte: horário até o qual o pedido entra na rota do dia, hoje 14h"), **exceto
-   valor de remuneração e número financeiro**, que saem mesmo da definição (`fora-da-empresa.md`). Corte o sensível.
+   exceção e processo ficam no plano para as levas seguintes. Meta, projeto e plano do ano: "espera a estratégia"
+   (ou, se a versão oficial já subiu, a lista para a conferência: `forma-comum.md`, seção 4). A frase que define um
+   termo entra inteira, mesmo com um dado ("Janela de corte: horário até o qual o pedido entra na rota do dia, hoje
+   14h"), **exceto valor de remuneração e número financeiro**, que saem mesmo da definição (`fora-da-empresa.md`). Corte o sensível.
    Se o material **ou os apps da plataforma** mostram um pedaço com alguém que cuida do dia a dia que não está na
    árvore, pergunte numa linha se ele é área de dentro (com o porquê, e sem nome tirado das notas: diga o pedaço); se
    for, faça a conferência dela, o efeito e o ok (`subareas.md`, seção 3) antes de seguir, e o que a plataforma
@@ -284,7 +290,22 @@ indicadores, sem pastas de estratégia e projetos (entram depois do retreat).
 4. **O que falta, uma pergunta por vez, só o que o mínimo precisa:** o que a área faz (se nada escrito diz), com quem
    ela mais se relaciona e as perguntas que mais chegam. No máximo três; o resto vira "Em aberto" ou proposta marcada.
 5. **Escreva** a visão geral (`moldes.md`, "Visão geral da área": no mínimo, as seções 1, 2, 3, 6 e 9) e o glossário
-   geral (`moldes.md`, "Glossário da área"). Antes de mostrar, a conferência da área sensível (`tipos-de-contexto.md`).
+   geral (`moldes.md`, "Glossário da área"). **Antes do glossário, os termos que as reuniões já citaram:** quem roda a
+   carga (responde ou substitui, também pela área de cima) recebe de `contexto_liv_up_pendencias`, em
+   `glossario_pendentes`, os termos que duas reuniões ou mais citaram sem definição; lista vazia não prova que não há
+   termos.
+   - **Só os desta área.** A lista traz os termos de todas as áreas de quem roda: filtre pelo caminho das atas
+     (`<area>/foruns/...` é da área; em `reunioes/...`, pelo nome do ritual, os da seção "Rituais" ou os que o diretor
+     citou). Os termos das áreas de dentro ficam para a carga delas.
+   - **Só o que a empresa pode ler.** Termo que só aparece em ata restrita ou `fora_da_empresa` não entra no glossário,
+     que abre para a empresa. Na dúvida, pergunte ao diretor se o termo pode ser lido pela empresa, com o porquê.
+   - **Uma versão só.** Se `contexto_liv_up_pendencias` mostra uma proposta aberta da curadora no glossário da área, ela
+     é decidida antes de a carga alterar o glossário: quem responde decide (numa conversa à parte, com a skill de
+     curadoria; esta skill não decide proposta de outra pessoa), e a carga lê o `revisao_base_id` depois, para não
+     gerar duas versões.
+   Os que sobram entram na lista do bloco do glossário, e o diretor define os que souber (`conducao.md`, etapa 3,
+   "Termos das reuniões"); "não sei" tira o termo, e a curadora propõe depois, só com o que as reuniões disseram.
+   Antes de mostrar, a conferência da área sensível (`tipos-de-contexto.md`).
 6. ⏸ **Parada 3: a revisão ativa, bloco por bloco.** Nada sobe sem que quem responde veja o texto. Passe o mínimo em
    blocos, **um bloco por mensagem**, o primeiro junto da abertura da revisão (`conducao.md`, etapa 3, "Revisão"): a visão geral em uns cinco (o que a área faz;
    áreas de dentro e frentes; rituais e quem é quem; com quem se relaciona e fontes; as perguntas que o contexto
@@ -360,14 +381,23 @@ são quatro perguntas curtas, e o diretor responde o que souber.
   administra ganha a ficha em `<area>/sistemas/<sistema>`, uma por sistema. O app ou sistema de que o processo da área
   depende (o time registra, decide ou opera nele) é core e leva `tags: [sistema, core]`; com muitos apps, a triagem é a
   da conferência (`references/conferencia.md`, 5.5).
-- **Reuniões:** as reuniões mais importantes do time, as que decidem algo (2 a 5, não todas): o nome, de quanto em
-  quanto tempo, quem conduz (o papel) e o que se decide nela. Entram na seção "Rituais" da visão geral, uma linha cada,
+- **Reuniões:** antes de perguntar, veja o que o LivupOS já tem: `contexto_liv_up_listar` de `<area>/foruns` (as
+  reuniões que já geram ata) e as atas pelo nome dos rituais em `reunioes/` (`fontes.md`). Mostre-as na pergunta ("já
+  geram ata: <A>, <B>; falta alguma?") e pergunte só pelas que faltam. As reuniões mais importantes do time, as que
+  decidem algo (2 a 5, não todas): o nome, de quanto em
+  quanto tempo, quem conduz (o papel) e o que se decide nela. As que já geram ata também entram em "Rituais": a
+  cadência, o papel de quem conduz e o que se decide saem de `<area>/foruns/<forum>/sobre` (documento `tipo: forum`);
+  pergunte só o que o `sobre` não diz. Entram na seção "Rituais" da visão geral, uma linha cada,
   sempre no formato `- **<nome>** · <cadência> · conduz: <papel> · decide: <o quê>` (`moldes.md`, Visão geral, item 5),
   para o time do LivupOS achar a lista depois e ligar a transcrição e as atas dessas reuniões. Não prometa data nem
   diga que as atas já saem: "o time do LivupOS liga as atas depois". Nunca crie a pasta `foruns/` (é da plataforma).
   **1:1 e comitês de pessoas** (calibração, promoção, desempenho) não entram na lista: não ganham ata
   (`fontes.md`).
-- **Indicadores:** os números que a área acompanha. Para cada um, a definição em uma ou duas linhas e de onde vem o
+- **Indicadores:** antes de perguntar, `contexto_liv_up_listar` de `<area>/indicadores` (e das áreas de dentro que
+  seguem a estratégia da área): os indicadores das metas vêm com a estratégia, um documento por indicador, e são
+  conferidos na conferência da área, não aqui. A pergunta é só pelos **outros** números que o time acompanha no dia a
+  dia. Indicador com o mesmo nome ou a mesma definição de um que já existe não ganha documento novo: aponte o que
+  existe. Para cada número novo, a definição em uma ou duas linhas e de onde vem o
   número (`moldes.md`, Indicador), com a busca no catálogo de Dados. O id do termo do catálogo é opcional.
 - **Processos (opcional, leve):** se há algum processo do time que o diretor queira detalhar, de preferência o que
   muita gente pergunta como funciona ou que costuma dar erro. Não é obrigatório. O que ele citar entra no plano como o
@@ -419,7 +449,8 @@ Confira você mesmo o checklist de `references/conducao.md` (fechamento). ⏸ Mo
 - o que foi publicado (título), e o que ficou para depois;
 - o pedido ao admin, de novo, com "mande ao admin do LivupOS", se ainda não foi mandado;
 - as mensagens às áreas de dentro, se ele não copiou;
-- o que espera a estratégia (metas, projetos achados), para levar ao retreat;
+- as metas e os projetos achados: antes da versão oficial, o que espera a estratégia, para o retreat; depois dela, o
+  que difere da estratégia publicada, para a conferência da área (etapa 1, item 5);
 - se a área tem a estratégia 2027 preliminar (etapa 1, item 5): uma linha dizendo que a conferência dela é uma conversa
   à parte, que qualquer pessoa da área pode conduzir por partes ("quero conferir a estratégia de <área>");
 - as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento).

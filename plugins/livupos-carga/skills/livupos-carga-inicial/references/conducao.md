@@ -323,6 +323,16 @@ O glossário em dois ou três blocos (termos da área; siglas; termos de outras 
 "fica" segue; "muda", aplique (e mostre o bloco de novo só se a mudança foi grande); "sai", tire; "não sei" num trecho
 das notas dele mantém o trecho (a fonte é ele), e num trecho deduzido tira o trecho.
 
+**Termos das reuniões** (`SKILL.md`, etapa 3, item 5: os de `glossario_pendentes` que são desta área e que a empresa
+pode ler), no bloco dos termos da área, um termo por linha:
+
+> Termos das reuniões: `<termo>`, citado em `<N>` reuniões (`<reunião A>`, `<reunião B>`) sem definição: o que
+> significa? Se não souber, "não sei", e ele fica de fora. Por que pergunto: quem lê a ata não sabe o que o termo quer
+> dizer, e a definição sai de você.
+
+Aqui o "não sei" **tira o termo** do glossário (não há trecho das notas dele a manter): a curadora propõe depois, só
+com o que as reuniões disseram.
+
 Depois do último bloco, o efeito e a pergunta:
 
 > Revisamos os `<N>` blocos`<; em <M> deles houve mudança (um termo que saiu conta como mudança)>`.
@@ -431,14 +441,18 @@ perguntas curtas: sistemas, reuniões, indicadores e processos.
 
 > **Reuniões.** Quais são as reuniões mais importantes de `<Área>`, as que decidem alguma coisa? Não precisa listar
 > todas: as 2 a 5 principais. Para cada uma: o nome, de quanto em quanto tempo acontece, quem conduz e o que se decide
-> nela. 1:1 e comitês de pessoas ficam de fora. `<Se o material cita alguma:>` Já vi `<reunião A>` e `<reunião B>`:
-> falta alguma? Por que pergunto: elas entram na visão geral de `<Área>`, e o time do LivupOS usa essa lista para
+> nela. 1:1 e comitês de pessoas ficam de fora. `<Se o LivupOS já tem:>` `<Reunião A>` e `<reunião B>` já geram ata
+> no LivupOS e entram na visão geral também; o que a descrição delas no LivupOS não diz `<(a cadência de A, quem
+> conduz B)>`, me conte. `<Se o material cita outras:>` Também vi `<reunião C>` no material. Falta alguma? Por que pergunto: elas entram na visão geral de `<Área>`, e o time do LivupOS usa essa lista para
 > juntar depois a gravação dessas reuniões e gerar as atas, que entram no contexto da área. Se for melhor noutra conversa, "depois".
 
-> **Indicadores.** Que números `<Área>` acompanha, e de onde vem cada um: do catálogo do time de Dados, de uma
+> **Indicadores.** `<Se <area>/indicadores já tem documentos:>` Os indicadores das suas metas já vieram com a
+> estratégia (`<N>`, como `<indicador A>` e `<indicador B>`), e você confere `<versão oficial: "na conferência da
+> área" | sem ela: "quando a versão oficial subir">`. Tem algum **outro** número
+> que `<Área>` acompanha no dia a dia? `<Senão:>` Que números `<Área>` acompanha? Para cada um, de onde vem o número: do catálogo do time de Dados, de uma
 > consulta, de um app, de uma planilha, ou "eu informo"? A definição de cada um eu escrevo e você confere na revisão. Por que
 > pergunto: cada indicador vira um documento curto que aponta para onde o número mora, para ninguém refazer a conta nem
-> ter duas versões. A meta não entra agora: vai na estratégia, depois do retreat. Se preferir, "pular".
+> ter duas versões. A meta não entra aqui: fica na estratégia. Se preferir, "pular".
 
 Com o catálogo ligado, antes de mostrar: "`<N>` desses já estão no catálogo do time de Dados, com o mesmo nome; o
 `<nome>` não está: pus na lista para levar ao time de Dados."
@@ -572,7 +586,7 @@ Checklist (a skill confere sozinha e mostra só o que falhou):
 - [ ] Sistemas: a pergunta foi feita; nenhum sistema de outra área (inclusive tech) descrito (só link); cada sistema
       que a área administra e entrou tem a ficha em `<area>/sistemas/`, sem dado, credencial nem estrutura de tabela.
       "Depois" não é falha: fica no plano.
-- [ ] Reuniões: a pergunta foi feita; as que o diretor citou estão na seção "Rituais" da visão geral, no formato de
+- [ ] Reuniões: a pergunta foi feita; as que o diretor citou e as que já geram ata estão na seção "Rituais" da visão geral, no formato de
       uma linha (nome, cadência, quem conduz, o que decide), sem 1:1 nem comitê de pessoas. "Depois" não é falha:
       fica no plano.
 - [ ] Se citou um processo: ele está no plano como o primeiro documento da leva seguinte.
@@ -601,7 +615,9 @@ Depois, as sugestões que valem (cada uma numa linha, e a pessoa decide):
 > - A `<skill ou agente do time>` tem uma cópia das regras que agora estão publicadas. O ideal é ela passar a ler daqui.
 > - `<N>` notas do seu Livup Brain viraram texto oficial. Se quiser, eu ponho em cada uma o link para o documento.
 >   Só com o seu ok, e sem mexer no diário nem nas reuniões.
-> - `<N>` metas e `<M>` projetos que achei estão no plano, em "espera a estratégia", para o retreat.
+> - `<Antes da versão oficial:>` `<N>` metas e `<M>` projetos que achei estão no plano, em "espera a estratégia",
+>   para o retreat. `<Depois dela:>` `<N>` pontos do seu material diferem da estratégia publicada: deixei a lista para
+>   a conferência da área.
 > - `<Só se a área tem a estratégia 2027 preliminar:>` A estratégia de `<Área>` está no LivupOS, ainda preliminar. A
 >   conferência é uma conversa à parte, que pode ser dividida entre o time ("quero conferir a estratégia de `<Área>`").
 

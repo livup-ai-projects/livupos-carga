@@ -99,8 +99,8 @@ A mesma em toda área e em toda área de dentro. **Na raiz, só estes nomes:**
 │   └── <sistema>
 ├── indicadores/         um documento por indicador (opcional, depois do mínimo)
 │   └── <indicador>
-├── estrategia/          reservada: entra depois do retreat (seção 4)
-└── projetos/            reservada: entra depois do retreat (seção 4)
+├── estrategia/          reservada: publicada pelo time central (preliminar), conferida na conferência (seção 4)
+└── projetos/            reservada: publicada pelo time central (preliminar), conferida na conferência (seção 4)
 ```
 
 Também podem estar na raiz, mas **a skill nunca cria nem mexe:** `agentes/` (reservada, da plataforma de agentes) e as
@@ -143,7 +143,7 @@ normal é tudo frente; área de dentro dela só quando um pedaço tem quem respo
   `geral/` (`<area>/geral/<frente>/`), sem responsável na plataforma; quem aprova o que entra é quem responde pela
   área. Na dúvida, pergunte ao diretor se há alguém que cuida daquilo no dia a dia; se não há, é frente.
 - **Não é área de dentro:** tipo de documento (`processos/`, `politicas/`: pode virar pasta dentro de `geral/`, se o
-  time procura assim), projeto (vai em `projetos/`, depois do retreat), pessoa, parceiro ou fornecedor (pasta dentro de
+  time procura assim), projeto (vai em `projetos/`, publicado pelo time central), pessoa, parceiro ou fornecedor (pasta dentro de
   `geral/`) e sistema (`sistemas/`, na raiz).
 - Um pedaço de uma frente que tem responsável próprio vira área de dentro, com a raiz dela.
 - Nome de frente e de pasta: substantivo, minúsculas, sem acento, com hífen, e nunca um nome reservado (seção 3).
@@ -195,7 +195,11 @@ Ficam fora do mínimo e fora das levas da carga: a estratégia (objetivos e meta
 da liderança e foram publicados pelo time central, preliminares; a conferência da área os confere e quem responde
 pela área valida (`references/conferencia.md`). A pasta nasce com o primeiro documento dela, junto com a visão geral de texto fixo abaixo.
 Meta, projeto ou plano do ano achados no material da carga vão para o plano local como "espera a estratégia"
-(`assets/plano-modelo.md`), sem publicar.
+(`assets/plano-modelo.md`), sem publicar. **Se a versão oficial da área já subiu** (a linha `> Fonte:` da estratégia
+diz "saída do retreat", o portão de `references/conferencia.md`), não guarde nada para o retreat: compare o achado com
+a estratégia, as metas, os indicadores e os projetos publicados. O que já está lá não vira item; o que difere ou falta
+vai para a conferência da área ("leve para a conferência: <o quê>"), que é onde se muda a estratégia. Nunca crie meta,
+projeto ou indicador de meta pela carga.
 
 As duas pastas são abertas para a empresa toda por regra da Liv Up, mesmo numa área fechada. Por isso o texto é fixo,
 genérico e sem nada da área além do nome. Se a lista `pastas_abertas_para_a_empresa` vier diferente desse par, a forma é

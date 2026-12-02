@@ -16,7 +16,7 @@ dividir entre frentes.
 | Ritual | daily, semanal, comitê, checkpoint: objetivo, participantes, cadência | uma linha na seção Rituais da visão geral da área; documento em `geral/` (na frente dele) só se tem regra própria |
 | De outra área | o dono é de outra área (expansão, comercial de varejo) | uma linha na visão geral ou termo na seção de outras áreas do glossário; não vira documento |
 | Acompanhamento de projetos | status de projeto, "roda?", candidatos, colunas de acompanhamento de agente ou app | sai; fica no app |
-| Projeto, meta ou plano do ano | tese de projeto, meta de indicador para o ano, plano de ação, OKR | não sobe na carga: vai para o plano como "espera a estratégia" (`forma-comum.md`, seção 4) |
+| Projeto, meta ou plano do ano | tese de projeto, meta de indicador para o ano, plano de ação, OKR | não sobe na carga: vai para o plano (`forma-comum.md`, seção 4: espera a estratégia ou vai para a conferência) |
 | Histórico | "decisões recentes", versões antigas, linha do tempo | sai do forte; a regra vigente diz "vale desde" |
 | Política, valores, regra de cálculo | benefício, elegibilidade, valores da empresa, classificação de verba | documento oficial pelo molde de `tipos-de-contexto.md` |
 

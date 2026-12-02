@@ -12,6 +12,8 @@ anterior, sem migrar | desconhecida (<versão n>), não publicar>
 - Quem responde: <nome> · Quem substitui: <nome> · Quem roda: <nome>
 - Já existe na área: <lista curta, ou "nada">
 - Aberta para a empresa hoje: <sim / não / não sei>
+- Estratégia 2027: <publicada, preliminar | validada | não publicada> · Versão oficial: <sim | não> (a linha `> Fonte:`
+  de `<area>/estrategia/2027` tem "saída do retreat"; `SKILL.md`, etapa 1, item 5)
 - Fora da raiz fixa (só na forma anterior, para a migração; a carga não move): <pastas da raiz que não são da raiz
   fixa nem da plataforma, ou "nada">
 
@@ -71,10 +73,13 @@ Para a área de dentro (fica para a carga dela, não entra aqui): <assuntos, com
 
 (Dado de pessoa não se descreve aqui: só "material com dado de pessoa, não lido".)
 
-## 7. Espera a estratégia (para o retreat)
+## 7. Espera a estratégia (para o retreat) ou vai para a conferência
 
-| O quê | Tipo (meta / projeto / plano) | De onde veio |
-|---|---|---|
+Antes da versão oficial, o achado espera a estratégia, para o retreat; depois dela, só o que difere da estratégia
+publicada entra, para a conferência da área (`references/forma-comum.md`, seção 4).
+
+| O quê | Tipo (meta / projeto / plano) | De onde veio | Destino (retreat / conferência) |
+|---|---|---|---|
 
 ## 8. O que falta fora da área
 

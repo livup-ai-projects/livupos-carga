@@ -20,7 +20,7 @@ assim, por tipo (`geral/politicas/`); nunca com nome reservado (`forma-comum.md`
 | Termo | falta justificada, desistente, new hire | Glossário da área (`moldes.md`) | `glossario` |
 | Sistema da área | o que a área administra e de que um processo dela depende: app da plataforma do time em que ele registra ou opera, planilha que é fonte de verdade de um processo, SaaS, ERP ou sistema externo que a área contrata (sistema de outra área, inclusive de tech, ferramenta geral, planilha de análise e dashboard não; ver a ordem em `moldes.md`) | Sistema da área (`moldes.md`), a ficha em `<area>/sistemas/` | `referencia` |
 | Ritual | daily, semanal, comitê | Uma linha na visão geral da área (`moldes.md`); documento em `geral/` (na frente dele) só se tem regra própria | `referencia` |
-| Meta, projeto, plano do ano | meta de turnover de 2027, projeto de nova trilha, plano de ação do ano | Não sobe na carga: vai para o plano como "espera a estratégia" (`forma-comum.md`, seção 4) | — |
+| Meta, projeto, plano do ano | meta de turnover de 2027, projeto de nova trilha, plano de ação do ano | Não sobe na carga: vai para o plano (`forma-comum.md`, seção 4: espera a estratégia ou vai para a conferência) | — |
 
 Material que não cabe em nenhum tipo: pergunte ao owner para que ele serve e quem consulta. Se ninguém consulta, não
 sobe.
@@ -161,7 +161,8 @@ pela área.
       valores?
    9. Que decisões do time dependem de outra área?
 
-   Na pergunta 4, se a pessoa disser a meta, anote no plano como "espera a estratégia": a meta entra depois do retreat.
+   Na pergunta 4, se a pessoa disser a meta, anote no plano como "espera a estratégia" (depois da versão oficial, vai
+   para a lista da conferência: `forma-comum.md`, seção 4).
 3. As respostas da pergunta 2 completam "O que este contexto responde" na visão geral, as da pergunta 1 confirmam as
    áreas de dentro e as frentes, as da pergunta 7 viram os sistemas da área (`moldes.md`, "Sistema da área"), e as
    demais definem a leva.

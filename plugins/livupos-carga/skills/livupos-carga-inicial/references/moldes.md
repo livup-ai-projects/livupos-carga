@@ -85,7 +85,8 @@ Opcional, depois do mínimo (`SKILL.md`, etapa 5). Um documento por indicador, e
 (nunca dentro de `geral/`), `tipo: referencia`. **Aponta, não copia:** a conta e a definição técnica moram no catálogo do
 time de Dados (o glossário de negócio do BigQuery, que o Claude lê por `get_business_metrics`) ou numa tabela; o
 documento guarda a definição nas palavras da área e de onde vem o número. **Não traz meta** (a meta mora na estratégia
-do ano; a achada no material vai para o plano como "espera a estratégia") e **não traz a fórmula**.
+do ano; a achada no material vai para o plano como "espera a estratégia" ou, depois da versão oficial, para a lista da
+conferência) e **não traz a fórmula**.
 
 `definicao` e `fonte` são obrigatórios no cabeçalho (D148; o resumo da estratégia no LivupOS avisa "indicador sem fonte" e "indicador sem
 definição"); `catalogo` e `tipo_indicador` são opcionais:
@@ -201,7 +202,8 @@ nunca viram pergunta só para preencher (exceto Rituais e Sistemas, perguntados 
    Recrutamento"). Pergunta sem resposta publicada aponta "Em aberto". Se as perguntas foram deduzidas, diga isso ao
    mostrar e marque-as como sugestão para o diretor trocar.
 
-A estratégia e os projetos não têm seção até chegarem (depois do retreat): link para pasta que não existe não entra.
+A estratégia e os projetos não têm seção: chegam publicados pelo time central (preliminares) e são conferidos na
+conferência da área; link para pasta que não existe não entra.
 Se passar de 3 mil tokens, encurte o "decide" dos rituais (sem tirar o formato da linha) e os apps antes de cortar
 perguntas.
 

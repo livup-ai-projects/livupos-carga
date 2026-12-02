@@ -525,7 +525,9 @@ Contexto antes da primeira pergunta:
      se segue (sem a marca) ou sai (arquivar, com o ok).
    - **De uma área de dentro** (`owner_area` dela): a ficha mora na área de dentro (`<area-de-dentro>/sistemas/<id>`);
      quem responde pela área de cima também publica lá.
-3. **Os sistemas fora da plataforma.** Uma pergunta: de que outros sistemas os processos da área dependem? SaaS ou
+3. **Os sistemas fora da plataforma.** Antes, `contexto_liv_up_listar` de `<area>/sistemas`: as fichas que já existem
+   em `<area>/sistemas` (da carga ou do item 2) não se perguntam de novo; mostre-as ("já temos a ficha de <A> e <B>") e pergunte só o que falta.
+   Uma pergunta: de que outros sistemas os processos da área dependem? SaaS ou
    sistema externo que a área contrata, ERP, planilha que é fonte de verdade (o time registra nela e o processo
    depende dela). Para cada um, a ordem "Quem ganha a ficha" do molde: ferramenta de uso geral não entra; planilha de
    trabalho não é sistema; **o de outra área, inclusive de Tech, vira link** para a ficha da área dona (ou o nome e a
