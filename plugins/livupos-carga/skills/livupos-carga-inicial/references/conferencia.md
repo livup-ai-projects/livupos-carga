@@ -491,10 +491,12 @@ datas da tabela "Datas combinadas no retreat" (data final e marcos, como estão)
 
 A plataforma de apps internos tem mais de 900 apps, e ninguém sabe quais importam. Este pedaço pergunta a quem conhece
 o dia a dia **quais apps são core** para a área e **de que sistemas ela depende**, internos e externos. Com isso o
-mapa de sistemas da área começa já, e a evolução dos apps core passa a ser acompanhada no LivupOS: ao lado da ficha,
-a plataforma mantém **o documento de pedidos** do app, `<area>/sistemas/<id-do-app>/pedidos` (um documento por app,
-uma linha por pedido, com o link do Slack), e grava uma nota a cada deploy em `<area>/notas/apps/<id-do-app>/<commit>`.
-A skill nunca cria nem altera esses dois.
+mapa de sistemas da área começa já, e a lista dos apps core é a base para acompanhar a evolução deles no LivupOS.
+Esse acompanhamento ainda é piloto: a nota de contexto do deploy (`<area>/notas/apps/<id-do-app>/<commit>`) só sai em
+alguns apps, e só quando a mudança é grande e quem mexeu no app a registra; o documento de pedidos do app
+(`<area>/sistemas/<id-do-app>/pedidos`, uma linha por pedido, com o link do Slack) vem dessas notas. Os apps core que a
+área marcar agora são os próximos a entrar. **Não prometa à pessoa** que as mudanças e os pedidos aparecem: na maioria
+das fichas, `pedidos` e `mudancas` vêm zerados, e isso é o esperado. A skill nunca cria nem altera esses dois.
 Não há formato novo: valem a etapa 5 do `SKILL.md`, a seção 1 de `references/fontes.md` e o molde "Sistema da área"
 de `references/moldes.md`.
 
@@ -544,8 +546,8 @@ Contexto antes da primeira pergunta:
 
 A marca `core` é uma tag: `contexto_liv_up_listar` com `tag: "core"` lista as fichas core de uma área (ou de todas,
 com caminho vazio), com o app da plataforma de mesmo id, os `pedidos` (os links distintos, com o dia do mais
-recente) e as `mudancas` (as notas de deploy, com a mais recente). É a base para acompanhar a evolução dos
-apps core no LivupOS e para o mapeamento de sistemas que vem depois.
+recente) e as `mudancas` (as notas de deploy, com a mais recente; zeradas fora do piloto, como dito no início desta
+seção). É a base para acompanhar a evolução dos apps core no LivupOS e para o mapeamento de sistemas que vem depois.
 
 ## 6. C5. O start dos projetos
 
