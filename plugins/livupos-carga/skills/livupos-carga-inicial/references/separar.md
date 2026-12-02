@@ -102,7 +102,7 @@ o motorista no local; suspeita vai para <papel>", sem o caso.
 ## 7. Nomes de transcrição
 
 Atas e fichas tiradas de transcrição trazem nomes errados. Junte os que têm grafia ou som parecido com um sistema,
-parceiro, termo ou pessoa já conhecidos ("Biamo", "Bia", "Aviamo" → Abbiamo; "Proteus" → Protheus; "Maiara" → Mayara).
+parceiro, termo ou pessoa já conhecidos ("Rotafax", "Rota Fax" → Rotafácil; "Jessika" → Jéssica).
 
 - certo e de termo ou sistema: sinônimo no glossário, para as atas resolverem o termo;
 - certo e de pessoa: só na tabela pessoa → papel do plano (pessoa não vai para o glossário);

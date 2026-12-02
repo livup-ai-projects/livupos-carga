@@ -9,7 +9,7 @@ há espaço `ontologia` nem ontologia de área.
 |---|---|
 | entidades: entrega, rota, pedido, palete, parceiro, lote | regras: escada de chamadas, critério de quebra de rota |
 | dimensões: canal, modal, motivo de contato (a lista de valores) | o que a área decide sobre uma métrica: que unidades entram no CPO, o que conta como atraso (a meta do ano vai para `estrategia/`, não para a carga) |
-| sistemas de tech e tabelas: Abbiamo, Protheus, `delivery_lastmile_points` | processos: fechamento, carregamento, gestão de parceiros; o uso dos sistemas da área (para que serve, quem usa, quem cuida) |
+| sistemas de tech e tabelas: o sistema de entregas, o ERP, a tabela de pontos de entrega | processos: fechamento, carregamento, gestão de parceiros; o uso dos sistemas da área (para que serve, quem usa, quem cuida) |
 | fluxos entre sistemas | vocabulário e referências do time |
 | a conta das métricas: fica na camada semântica do BigQuery, não na ontologia nem na área | |
 
@@ -37,7 +37,7 @@ pasta do Drive).
    geral** não entra. Para o resto (sistema de tech, tabela, entidade), procure o documento que já existe
    (`tech/sistemas/*`, com `contexto_liv_up_buscar`).
 2. **Existe:** no documento da área, só link. No glossário, definição curta, onde mora e o link.
-   **Existe só em parte** (há documento da integração com o sistema, como o envio de pedidos à Abbiamo, mas não do
+   **Existe só em parte** (há documento da integração com o sistema, como o envio de pedidos ao sistema de entregas, mas não do
    sistema em si): link para o que existe e o sistema vai para a lista do item 3.
 3. **Não existe:** vai para a lista "o que falta fora da área": nome, definição curta, onde mora (sistema,
    tabela ou planilha), de que documento da área veio, quem conhece (papel). Métrica que não está na camada semântica

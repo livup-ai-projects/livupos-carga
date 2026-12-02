@@ -29,7 +29,7 @@ menos os nomes reservados (`forma-comum.md`, seções 1 e 3).
 - Primeira linha depois do título: `> Fonte: ...` com as fontes do documento (ficha do app e data, documento oficial,
   respostas de quem responde pela área, com data, atas). Cada afirmação que não é óbvia tem a fonte no fim da frase ou da seção.
 - Sistema de tech, tabela e entidade: link para o documento de `tech/sistemas` ou da ontologia, com o nome que as pessoas usam
-  (`[Abbiamo](../../tech/sistemas/abbiamo.md)`, link relativo com `.md`, como os documentos publicados fazem; conte os
+  (`[Sistema de entregas](../../tech/sistemas/sistema-de-entregas.md)`, link relativo com `.md`, como os documentos publicados fazem; conte os
   `../` pela profundidade real do documento, um por pasta acima dele: `logistica/visao-geral` usa um;
   `logistica/glossario/rotas`, `logistica/sistemas/x` e `logistica/geral/x` usam dois; `logistica/geral/expedicao/x`
   usa três; `logistica/geral/expedicao/carregamento/x` usa quatro). Nunca descreva o sistema de outra área. Sistema
@@ -254,7 +254,7 @@ plataforma de apps internos, SaaS ou sistema externo, ERP, ou planilha que é fo
      mantém): só link para a ficha do dono, ou o nome e a área em texto. Não ganha ficha aqui. Se a área dona é tech e
      não tem ficha (ou só a da integração), o sistema vai para "o que falta fora da área" (`area-e-ontologia.md`). Se o
      time tem regra própria de uso (o que registrar, quando, quem pode), ela vira documento de uso em `geral/`, com o
-     link para a ficha. Exemplo: a Abbiamo, que o Last Mile opera todo dia, é de tech; o jeito de o Last Mile usá-la
+     link para a ficha. Exemplo: o sistema de entregas, que o Last Mile opera todo dia, é de tech; o jeito de o Last Mile usá-lo
      fica no `geral/` do Last Mile;
    - **uma área de dentro desta área** (o sistema que só ela administra): a ficha mora na área de dentro e entra pela
      carga dela; aqui, uma linha na visão geral;

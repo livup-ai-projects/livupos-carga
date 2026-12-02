@@ -27,7 +27,7 @@ que ela apontar. Todas as chamadas abaixo são de leitura.
    manual. Dashboard e relatório só entram na lista de apps da visão geral.
 
    `list_files` em cada app que parece ter texto. Leia com `get_file`:
-   - `content/**/*.md` (fichas de processo, como a aba Processos do Last Mile One), quando o app tem;
+   - `content/**/*.md` (fichas de processo, como a aba Processos de um app de operação), quando o app tem;
    - `AGENTS.md` e `README.md` (o que o app faz, regras de negócio declaradas);
    - `lib/processos*.ts`, `lib/metas*.ts` ou equivalentes, quando listam fichas, responsáveis ou metas, e os arquivos
      de `lib/` que guardam texto oficial (guias, réguas, critérios) como constantes. Leia o texto, não a lógica, e
@@ -46,7 +46,7 @@ que ela apontar. Todas as chamadas abaixo são de leitura.
 7. **O id do time na plataforma pode não existir,** e a divisão da plataforma pode não bater com a do LivupOS (uma
    subárea no LivupOS sem área na plataforma, ou o contrário). Ache pelo nome e pergunte.
 8. **Ficha de app é fonte citável.** Ficha ou documento dentro de um app que o time abre se cita pelo nome e pela data
-   de leitura ("ficha de Roteirização do Last Mile One, lida em 16/11/2026"). As fontes que a própria ficha cita e
+   de leitura ("ficha de Roteirização do app de operação, lida em 16/11/2026"). As fontes que a própria ficha cita e
    ninguém abre (vault, log, 1:1, ata fora do LivupOS) não se repetem no documento; as datas que a ficha dá servem de
    "vale desde".
 
