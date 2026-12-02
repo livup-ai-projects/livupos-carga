@@ -101,6 +101,9 @@ Depois do "está certo?" da árvore (parada 2), para as áreas de dentro **novas
    O e-mail não aparece; se a busca achou mais de uma pessoa ou o diretor pedir, mostre o e-mail só daquela. Corrigiu
    algo: refaça só aquela área. "Essa não": ela sai da criação e, se for pedaço de `<Área>`, vira frente.
 3. **O efeito e o ok** (seção 2, "Efeito, para dizer antes de criar"), numa mensagem só, depois da última conferência.
+   Com **uma área de dentro nova só**, a conferência dela e o efeito vão na mesma mensagem, com uma pergunta: "Está
+   tudo certo para eu criar `<nome>` agora?", e o porquê da conferência (é exatamente isto que vai ser gravado, e é com
+   essas pessoas que o contexto de `<nome>` vai ser aprovado).
    Só um sim claro vale ("pode", "cria", "sim"); resposta sem ter entendido o efeito: explique de novo (regra 10).
    Se quem roda é quem substitui, a pergunta do acordo de quem responde vem antes da primeira conferência (seção 2).
 4. **Criar.** Com o ok, `contexto_liv_up_criar_area` uma vez por área, na ordem da árvore (a de cima antes da de dentro

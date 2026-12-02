@@ -90,6 +90,10 @@ inventário e o documento da área só aponta para ele. Drive: `search_files` e 
 - Documento oficial do time (por exemplo, o Google Doc da escada de chamadas) é fonte citável e pode ser **a fonte que
   vale** de um valor: o documento do LivupOS aponta para ele em vez de copiar a tabela inteira, se a tabela muda muito.
 - Planilha: anote qual aba é a fonte de qual número; não copie a planilha.
+- **Documento com dado sensível não vira fonte citada nem link**, mesmo que traga também uma regra útil (o manual do
+  time com comissão por pessoa, margem por cliente, contato de cliente ou avaliação): a regra entra com "confirmado por
+  quem responde por `<Área>` em `<data>`", e o documento fica no plano como "não citado: tem dado sensível". Citar
+  mandaria o leitor ao dado que o texto cortou.
 
 **Anotação ou transcrição de reunião** (Gemini, Granola, ata que o time guarda no Notion), no Drive ou noutro lugar,
 não é documento do time: é pista, e reunião só se cita pela ata publicada no LivupOS. Isso empurra parte do conteúdo

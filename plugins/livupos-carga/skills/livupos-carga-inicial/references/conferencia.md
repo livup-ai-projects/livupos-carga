@@ -189,6 +189,14 @@ versão oficial cita o "documento oficial da estratégia 2027, saída do retreat
 > no meio: o que você conferir fica guardado no LivupOS, e quem continuar não vai ouvir a mesma pergunta. Posso
 > começar?
 
+**Se o pedido já disse o que a pessoa quer** (que outros já conferiram, que quer validar hoje, que é só uma parte),
+a abertura usa isso no lugar do roteiro genérico, ainda sem chamar ferramenta:
+
+> **Conferência da estratégia 2027 de `<Área>`.** Você disse que `<o que a pessoa disse: "o Caio e o Teodoro já
+> conferiram quase tudo">`. Então eu começo pelo que já está registrado no LivupOS e não pergunto de novo o que já foi
+> conferido: te mostro o que falta e o que espera você. Posso ler agora? Por que pergunto: é com isso que eu sei de
+> onde seguir.
+
 ### C1b. Quem está rodando e o efeito (depois de ler as permissões)
 
 Uma mensagem, conforme o papel:
@@ -336,7 +344,7 @@ Uma pergunta, com as opções que o mapa mostrou:
 **A mensagem de passagem** (para quem roda copiar e mandar; a skill não manda):
 
 > Oi, `<nome>`. Estou conferindo a estratégia 2027 de `<Área>` no LivupOS e queria que você conferisse
-> `<o pedaço: o objetivo "<nome>", com <N> metas e <M> projetos>`, que são seus. É rápido: no Claude, com o conector do
+> `<o pedaço: o objetivo "<nome>", com <N> metas e <M> projetos>`, que são seus. No Claude, com o conector do
 > LivupOS, peça "quero conferir `<o pedaço>` da estratégia de `<Área>`". A skill explica cada item antes de perguntar,
 > e o que você conferir fica guardado. Até `<data-limite>`, por favor.
 > `<Estratégia interna: "Antes, eu te dou o acesso de propor em <Área>" | Estratégia restrita: "Antes, eu te dou o
@@ -392,9 +400,10 @@ simples, e de onde veio ("veio do documento final da área para o retreat e do q
 pergunte o que outra pessoa já conferiu (C2) nem o que está escrito e a pessoa só precisa confirmar: mostre e
 pergunte "segue, muda ou sai?".
 
-**"Segue tudo deste bloco."** Para andar rápido, ofereça o bloco inteiro de uma vez (as metas de um objetivo, os
-projetos de um objetivo, os indicadores dessas metas): uma tabela com cada item e o essencial dele, o contexto do bloco
-num parágrafo e uma pergunta só:
+**"Segue tudo deste bloco."** Para quem já conhece o bloco e quer conferir de uma vez, com a mesma atenção, ofereça o
+bloco inteiro (as metas de um objetivo, os projetos de um objetivo, os indicadores dessas metas): uma tabela com cada
+item e o essencial dele, o contexto do bloco num parágrafo e uma pergunta só. É oferta, não pressa (`SKILL.md`,
+regra 15): quem prefere item a item vai item a item.
 > Estas são as `<N>` metas do objetivo "<nome>". Me diga só as que mudam ou saem; o resto segue.
 Depois, pergunte uma por vez só sobre as que a pessoa apontou. O que ficou sem resposta não "segue" por omissão
 quando o item tem falta conhecida (dono provisório, fonte a confirmar, data a definir): essas perguntas continuam, uma
@@ -723,7 +732,12 @@ Validar é tirar a marca `preliminar` da estratégia do ano. Quem não é dono n
    conferido. Responde: <nome>. Até: <data>.").
 2. **As mudanças da conferência esperando aprovação** (projetos e indicadores que outras pessoas mandaram): para cada
    uma, `contexto_liv_up_ver_proposta`, o resumo do que muda e a pergunta literal "Aprovo a mudança de `<nome>` em
-   `<documento>`, como está?". Só o "sim" a essa pergunta, dentro de 30 minutos do que você mostrou, decide
+   `<documento>`, como está?". **As da própria área vão juntas:** se há mais de uma mudança esperando por quem roda
+   nesta área (não como reserva), mostre o resumo de cada uma na mesma mensagem e pergunte uma vez: "Aprovo as mudanças
+   de `<nome>` em `<documento>` e de `<nome>` em `<documento>`, como estão?". O "sim" decide todas, cada uma com o
+   `diff_hash` dela. A que a pessoa apontar sai do grupo e segue sozinha, com as perguntas de sempre ("Aprovo...?" e,
+   no "não", "Recuso, com o comentário...?"). A de uma área de dentro com dono próprio vai à parte, com o "Aprovo a
+   mudança de...?" de sempre; a pergunta da reserva só vem se a chamada voltar `confirmacao_necessaria` (abaixo). Só o "sim" a essa pergunta, dentro de 30 minutos do que você mostrou, decide
    (`contexto_liv_up_decidir_proposta` com `aprovar` e o `diff_hash` mostrado). "Não": a pergunta literal "Recuso, com
    o comentário '<o que a pessoa disse>'?" e, com o sim, `rejeitar`. Mudança aberta em `<area>/estrategia/2027`
    (alguém mandou antes): mostre, peça para decidir primeiro (aprovar ou recusar, com as mesmas perguntas) e só depois
@@ -855,8 +869,8 @@ efeito:
 
 > Validar a estratégia 2027 de `<Área>`: tira a marca de preliminar, `<N>` metas mudam, `<K>` pendências ficam no "Em
 > aberto" com quem responde e até quando, e a linha de fonte diz que a estratégia foi conferida com `<nomes>` em
-> `<data>`. Essa mudança precisa de duas aprovações: a sua, pela área, que eu peço logo depois de mandar, e a da Liv
-> Up (`<nome>`). Quando a Liv Up aprovar, ela é publicada, sem você precisar voltar. Até as duas, a estratégia
+> `<data>`. Essa mudança precisa de duas aprovações: a sua, pela área, que eu peço logo depois de mandar, quando você
+> vir a mudança registrada (o LivupOS só aceita a aprovação depois disso), e a da Liv Up (`<nome>`). Quando a Liv Up aprovar, ela é publicada, sem você precisar voltar. Até as duas, a estratégia
 > continua preliminar. Depois de validada, mudar o número de uma meta
 > pede o registro do porquê, ao lado do número de partida. A estratégia segue restrita até o admin abrir o que você
 > decidiu que abre (o manifesto, que eu deixo pronto). Posso mandar?
@@ -872,7 +886,9 @@ Com o "pode mandar":
    > Aprovo, pela `<Área>`, a validação da estratégia 2027 (nº `<N>`)? Com isso, falta só a Liv Up (`<nome>`): quando
    > ela aprovar, a estratégia é publicada e deixa de ser preliminar.
    Só o "sim" a essa pergunta, dentro de 30 minutos do que você mostrou, decide: `contexto_liv_up_decidir_proposta`
-   com `aprovar` e o `diff_hash` mostrado. A resposta traz `aprovacoes_pendentes: ["liv-up"]`; se vier
+   com `aprovar` e o `diff_hash` mostrado. São dois passos porque o LivupOS só aceita a decisão depois de a pessoa ver a
+   mudança registrada; o motivo já vai no texto do efeito, acima, para a segunda pergunta não soar como repetição. Um
+   "eu aprovo" dito antes de mandar não decide: a pergunta vem, uma vez. A resposta traz `aprovacoes_pendentes: ["liv-up"]`; se vier
    `publicado: true` (a Liv Up já tinha aprovado), diga que a estratégia está validada e siga para 8.5. Se a pessoa
    disser "depois", a validação fica esperando o ok dela e o da Liv Up; a retomada (C2, item 6) pede o ok de novo.
    **Área de dentro com dono próprio (D181):** quem responde por uma área acima decide ali só como reserva. A primeira
@@ -948,6 +964,12 @@ Monte a saída a partir de `contexto_liv_up_conferencia` com `ver` e a `area` (o
 `pendente` com quem responde), mais as mudanças esperando aprovação e o registro dos projetos. Depois da validação, o
 mesmo `ver` mostra quem validou, quando, quem aprovou e as linhas do "Em aberto": é o que a Liv Up consulta para
 auditar a área.
+
+**Diga o que foi conferido pelo nome** (a estratégia, as metas, os indicadores, os projetos, os apps e sistemas), nunca
+"tudo da área está conferido": a conferência é da estratégia, não do contexto inteiro. Se a área ainda não tem visão
+geral ou glossário (`contexto_liv_up_listar` da área) ou se a visão geral não tem reuniões em "Rituais"
+(`contexto_liv_up_ler` da visão geral), uma linha: "`<Área>` ainda não tem
+`<o que falta>`: isso é a carga inicial, noutra conversa ('quero montar o contexto de `<Área>` no LivupOS')."
 
 No fim de cada conversa (não só na validação), entregue, prontas para copiar:
 

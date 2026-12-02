@@ -150,6 +150,9 @@ Formato que o extrator lê, um item por termo:
   `area-e-ontologia.md`.
 - Termo que é **regra ou indicador**: definição curta e link para o documento.
 - **Homônimo:** um termo para cada sentido, cada um com "não confundir com".
+- **Sigla:** sempre aberta, no glossário e na primeira vez que aparece em qualquer documento da carga ("SLA (prazo
+  combinado de serviço)", "NPS (nota de recomendação)"); na conversa também. Nome de produto que é sigla (um CRM
+  contratado) leva o que ele é na primeira vez ("o CRM, o sistema onde fica o funil de vendas").
 - **Erro de transcrição** confirmado: sinônimo do termo certo.
 - **Termo de outra área:** na seção de título fixo `## Termos de outras áreas`, com a versão local e a última frase
   `Área dona: <id da área>`.
@@ -168,8 +171,10 @@ estrutura: 4
 ---
 ```
 
-Seções, nesta ordem. **No mínimo** entram 1, 2, 3, 6 e 9; as outras entram se o material ou o diretor trouxeram, e
-nunca viram pergunta só para preencher (exceto Rituais e Sistemas, perguntados na etapa 5):
+Seções, nesta ordem. **No mínimo** entram 1, 2, 3, 6 e 9, e a 5 (Rituais) sempre que já se sabe de alguma reunião:
+as que o material cita e as que já geram ata (`<area>/foruns`, pelo documento `<area>/foruns/<forum>/sobre`). As outras entram se o
+material ou o diretor trouxeram, e nunca viram pergunta só para preencher (exceto Rituais e Sistemas, perguntados na
+etapa 5, só pelo que ainda faltar):
 
 1. **O que a área faz:** escopo, onde o trabalho começa e termina, o que é de outra área. Numa área de dentro, a
    primeira frase diz de qual área ela é ("O Departamento Pessoal é uma área de dentro de People & Culture"), com o

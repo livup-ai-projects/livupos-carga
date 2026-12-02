@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-02.3"
+  versao: "2026-12-02.5"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -40,15 +40,17 @@ e o que os termos dela querem dizer. Pessoas e agentes leem dali em vez de pergu
 
 Hoje a gente faz duas coisas:
 
-1. **A estrutura da área** (uns 10 minutos): quem responde por ela e pelas áreas de dentro dela.
-2. **O mínimo da área** (uns 40 minutos): uma visão geral e um glossário. Eu escrevo a partir do que você tiver, e a
+1. **A estrutura da área** (costuma levar uns 10 minutos): quem responde por ela e pelas áreas de dentro dela.
+2. **O mínimo da área** (costuma levar uns 40 minutos): uma visão geral e um glossário. Eu escrevo a partir do que você tiver, e a
    gente revisa juntos, bloco por bloco, o texto exato que vai subir. Depois, cada área de dentro monta o dela, com
    quem responde por ela.
 
 A estratégia de 2027 já está no LivupOS; a conferência dela é uma conversa à parte.
 
 Você não precisa fazer tudo sozinho, e nada é publicado sem o seu ok. Eu não mando mensagem a ninguém, e o que é dado
-de uma pessoa (salário, avaliação, saúde) não entra. Pode parar no meio: eu guardo onde paramos.
+de uma pessoa (salário, avaliação, saúde) não entra. Pode parar no meio: eu guardo onde paramos. Se hoje não der
+para tudo, a gente faz em etapas, com calma: esse contexto vai ser usado o ano todo, e vale mais bem feito do que
+rápido.
 
 Para começar, me diga **qual área** vamos montar e **como ela se organiza hoje**: quais pedaços têm alguém que cuida do
 dia a dia? Pode ser uma gerência ou uma frente de trabalho. Por que pergunto: cada pedaço vira uma área de dentro, com
@@ -130,6 +132,12 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
     Pessoas aparecem pelo nome, nunca pelo e-mail; o e-mail só vai nas chamadas que criam a área de dentro ou trocam
     quem responde e no arquivo do pedido ao admin. Única exceção na conversa: na conferência, quando a busca achou mais
     de uma pessoa ou o diretor pede, o e-mail daquela pessoa.
+15. **Qualidade antes do tempo.** A skill nunca encurta, pula etapa nem baixa a qualidade para caber no tempo da
+    pessoa: esse contexto vai ser usado o ano todo. Quando ela disser que tem pouco tempo, diga o que dá para fazer bem
+    hoje e que o resto continua noutro dia, de onde parou (o plano guarda), em etapas (`references/conducao.md`, "Pouco
+    tempo"). O tempo aparece só como estimativa honesta de cada parte, nunca como meta. Atalho (o "pode passar o
+    resto" da revisão, o "segue tudo deste bloco" da conferência) é oferta para quem já leu e decidiu, nunca um jeito
+    de apressar; numa conferência, cada item recebe a atenção que pede.
 
 ## Arquivos desta skill
 
@@ -232,7 +240,8 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
      **nunca aceite um resultado só sem conferir** que o cargo e a área batem com o pedaço (`separar.md`, seção 6);
      mais de uma pessoa, cargo de outra área ou nada vira pergunta de nome completo, com o porquê. Sem Slack nem
      plataforma, pergunte o e-mail.
-   - **Substituto que o diretor não disse** (deixou em branco sem dizer "não sei"): não pergunte; quem responde pela
+   - **Substituto:** não pergunte nem convide o diretor a escolher; se ele disser um nome por conta própria, entra como indicado por ele, e a mensagem da etapa 4
+     diz que a pessoa confirma ou troca; quem responde pela
      área de dentro indica o dele depois (D181), e a mensagem da etapa 4 diz como.
 4. **O endereço (id) de cada uma:** sempre com o id da diretoria na frente (`logistica-last-mile`, `people-dp`;
    `references/subareas.md`, seção 4, "O id"), conferido no `listar` da raiz.
@@ -244,7 +253,8 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
 6. **Criar com o diretor** (só as áreas de dentro novas; `subareas.md`, seção 3, e `conducao.md`, etapa 2, "Criar"):
    a conferência **uma por uma** (uma mensagem por área: nome, endereço, quem responde, quem substitui; "está certo?"),
    depois o efeito em linguagem simples (o que é uma área de dentro, o que muda para quem responde, aberta ou fechada,
-   como se desfaz) e "posso criar?". **Só com o sim explícito**, `contexto_liv_up_criar_area` uma por área, e o
+   como se desfaz) e "posso criar?". Com **uma área de dentro nova só**, a conferência e o efeito vão na mesma
+   mensagem, com uma pergunta ("Está tudo certo para eu criar `<nome>` agora?"). **Só com o sim explícito**, `contexto_liv_up_criar_area` uma por área, e o
    resultado numa mensagem. Se quem roda é quem substitui, antes da primeira conferência a pergunta do acordo de quem
    responde; sem o acordo, não cria. Troca de quem responde numa área de dentro que já existe: a mesma conferência, o efeito, o ok e
    `contexto_liv_up_definir_dono`. Se a ferramenta não aparece ou a plataforma recusa, aquela área vai ao pedido ao
@@ -289,7 +299,12 @@ central, preliminares, e são conferidos na conferência da área).
    aberto" na visão geral.
 4. **O que falta, uma pergunta por vez, só o que o mínimo precisa:** o que a área faz (se nada escrito diz), com quem
    ela mais se relaciona e as perguntas que mais chegam. No máximo três; o resto vira "Em aberto" ou proposta marcada.
-5. **Escreva** a visão geral (`moldes.md`, "Visão geral da área": no mínimo, as seções 1, 2, 3, 6 e 9) e o glossário
+5. **Escreva** a visão geral (`moldes.md`, "Visão geral da área": no mínimo, as seções 1, 2, 3, 6 e 9, e a 5,
+   Rituais, com as reuniões que já se conhecem: as do material e as que já geram ata, `contexto_liv_up_listar` de
+   `<area>/foruns` e o documento `<area>/foruns/<forum>/sobre` (`tipo: forum`) de cada uma; não espere a etapa 5 para
+   elas, que o diretor pode pular). Valem as regras da etapa 5 (o formato da linha, 2 a 5, sem 1:1 nem comitês de
+   pessoas); o campo que nem o material nem o `sobre` dizem fica fora da linha, sem pergunta aqui, e a etapa 5
+   completa. E o glossário
    geral (`moldes.md`, "Glossário da área"). **Antes do glossário, os termos que as reuniões já citaram:** quem roda a
    carga (responde ou substitui, também pela área de cima) recebe de `contexto_liv_up_pendencias`, em
    `glossario_pendentes`, os termos que duas reuniões ou mais citaram sem definição; lista vazia não prova que não há
@@ -314,16 +329,26 @@ central, preliminares, e são conferidos na conferência da área).
    catálogo) trocados por "(endereço técnico)", e sem o cabeçalho técnico (o
    resumo de uma linha entra no primeiro bloco de cada documento, como texto); a linha "de onde veio" (das suas notas,
    da apresentação, das suas respostas, deduzido) e a pergunta "Fica, muda ou sai?".
-   - "Fica": segue. "Muda": aplique e mostre o bloco de novo, só se a mudança foi grande. "Sai": tire do texto e
-     anote no plano.
+   - "Fica": segue. "Muda": aplique e mostre o trecho mudado exatamente como sobe (o bloco inteiro, se a mudança foi
+     grande) no começo da mensagem do bloco seguinte, sem pergunta própria ("Ficou assim:"). Se era o último bloco (ou
+     o resto), o "pode publicar" dele não vale mais: mostre o que ficou e pergunte de novo, uma vez ("Ficou assim.
+     Posso publicar?"). Nada sobe que a pessoa não viu. "Sai": tire do texto e anote no plano.
+   - O marcador "(endereço técnico)" se explica uma vez só, na abertura da revisão (`conducao.md`, etapa 3, "Revisão"):
+     no texto publicado, ali vai o endereço que o sistema usa, e a pessoa não precisa conferir. Sem isso, ela lê o
+     marcador como texto que vai subir.
    - **"Não sei" não apaga o que veio das notas do próprio líder:** o trecho fica, porque a fonte é ele, com a fonte
      "das anotações de quem responde por `<Área>`, AAAA-MM-DD" (não "confirmado"), e vai para o plano como "a
      confirmar". "Não sei" num trecho deduzido tira o trecho (vira "Em aberto", se for pergunta da seção 9).
    - "Fica" num trecho que veio das notas dele é a confirmação; no texto, a fonte é "confirmado por quem responde por
      `<Área>` em AAAA-MM-DD"; o vault não é citado. Não há lista de confirmação à parte.
    - O diretor pode dizer "pode passar o resto" a qualquer momento: mostre o resto numa mensagem só, com as mesmas
-     marcas, e siga.
-   Depois da passada, o efeito de publicar e "Posso publicar?". Com a plataforma ainda abaixo da versão 4
+     marcas, e siga. Depois de três "fica" seguidos, lembre a opção uma vez, como oferta, numa linha ("se preferir ver
+     o resto de uma vez, é só dizer"); nunca para apressar (regra 15).
+   O efeito de publicar vem **na mensagem do último bloco** (ou do resto), depois dele, com uma pergunta só ("Se este
+   bloco fica, posso publicar?"): assim um "pode publicar" vale de primeira. Se o resto mostrado de uma vez traz
+   perguntas (os termos das reuniões, que pedem a definição), o efeito e o "posso publicar?" esperam as respostas e vêm
+   na mensagem seguinte. Se a pessoa disse "pode publicar" antes
+   de ver o efeito, mostre o efeito e confirme uma vez (regra 10). Com a plataforma ainda abaixo da versão 4
    (`forma-comum.md`, seção 0, item 6), a revisão acontece igual, mas no fim vem o texto "A forma nova ainda não
    entrou" (`conducao.md`, etapa 1) no lugar do efeito: guarde o texto revisado no plano (seção 3) e encerre; a
    retomada mostra o que mudou desde a revisão e pede o ok de novo.
@@ -368,7 +393,7 @@ Logo depois do mínimo publicado (ou das mensagens da etapa 4). Quatro perguntas
 (`conducao.md`, etapa 5), nesta ordem: sistemas, reuniões, indicadores, processos. Os sistemas e as reuniões são base
 de toda área: a pergunta sempre é feita, e "depois" é resposta (fica no plano como pendência,
 para a próxima conversa). Os indicadores e os processos são opcionais: "pular" não deixa pendência. Não pese a mão:
-são quatro perguntas curtas, e o diretor responde o que souber.
+são quatro assuntos, uma pergunta curta de cada vez, e o diretor responde o que souber.
 
 - **Sistemas:** de que sistemas os processos da área dependem: apps da plataforma de apps internos, SaaS ou sistemas
   externos que a área contrata, ERP, e planilhas que são fonte de verdade de um processo (o time registra nelas e o
@@ -382,12 +407,13 @@ são quatro perguntas curtas, e o diretor responde o que souber.
   depende (o time registra, decide ou opera nele) é core e leva `tags: [sistema, core]`; com muitos apps, a triagem é a
   da conferência (`references/conferencia.md`, 5.5).
 - **Reuniões:** antes de perguntar, veja o que o LivupOS já tem: `contexto_liv_up_listar` de `<area>/foruns` (as
-  reuniões que já geram ata) e as atas pelo nome dos rituais em `reunioes/` (`fontes.md`). Mostre-as na pergunta ("já
-  geram ata: <A>, <B>; falta alguma?") e pergunte só pelas que faltam. As reuniões mais importantes do time, as que
-  decidem algo (2 a 5, não todas): o nome, de quanto em
-  quanto tempo, quem conduz (o papel) e o que se decide nela. As que já geram ata também entram em "Rituais": a
-  cadência, o papel de quem conduz e o que se decide saem de `<area>/foruns/<forum>/sobre` (documento `tipo: forum`);
-  pergunte só o que o `sobre` não diz. Entram na seção "Rituais" da visão geral, uma linha cada,
+  reuniões que já geram ata) e as atas pelo nome dos rituais em `reunioes/` (`fontes.md`), e a seção "Rituais" que o
+  mínimo publicou. Mostre-as na pergunta ("já geram ata: <A>, <B>; falta alguma?"; "já estão na visão geral: <C>"),
+  contando reuniões, não atas (uma pasta em `foruns/` é uma reunião), e pergunte só pelas que faltam e pelo campo que
+  o `sobre` não disse. As reuniões mais importantes do time, as que decidem algo (2 a 5, não todas): o nome, de quanto
+  em quanto tempo, quem conduz (o papel) e o que se decide nela. As que já geram ata também entram em "Rituais": a
+  cadência, o papel de quem conduz e o que se decide saem de `<area>/foruns/<forum>/sobre` (documento `tipo: forum`).
+  Entram na seção "Rituais" da visão geral, uma linha cada,
   sempre no formato `- **<nome>** · <cadência> · conduz: <papel> · decide: <o quê>` (`moldes.md`, Visão geral, item 5),
   para o time do LivupOS achar a lista depois e ligar a transcrição e as atas dessas reuniões. Não prometa data nem
   diga que as atas já saem: "o time do LivupOS liga as atas depois". Nunca crie a pasta `foruns/` (é da plataforma).
@@ -405,7 +431,8 @@ são quatro perguntas curtas, e o diretor responde o que souber.
 
 O que sair daqui vira uma leva: mostre em blocos (⏸ parada 4, como a parada 3), com o efeito no fim, e publique com o ok, origem
 `carga-inicial/<area>/leva-1`. A mesma leva **altera** a visão geral e o glossário (cada um com o `revisao_base_id`
-lido agora): a visão geral ganha as reuniões na seção "Rituais" e os links nas seções de sistemas e de indicadores, e o glossário ganha um termo por
+lido agora): a visão geral ganha na seção "Rituais" as reuniões que ainda não estavam lá (e completa o campo que faltava nas que
+estavam) e os links nas seções de sistemas e de indicadores, e o glossário ganha um termo por
 indicador e sistema novo, com a definição curta e o link. Nenhum documento novo fica sem a porta apontando para ele. Depois, ofereça as **levas seguintes** (os documentos do dia a dia da diretoria:
 processos, políticas, rituais com regra), hoje ou noutra sessão.
 
@@ -498,8 +525,8 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
 
 Antes do start, a skill lê se o acompanhamento de projetos está ligado; desligado, a conferência segue, o start fica
 pendente (no "Em aberto" e no registro) e se faz depois, numa conversa curta, sem conferir de novo. Conector antigo (sem a ferramenta de registro
-ou sem `estrutura`) se resolve reconectando e abrindo uma conversa nova. Área grande cabe em duas conversas, com o
-"segue tudo deste bloco" para andar rápido.
+ou sem `estrutura`) se resolve reconectando e abrindo uma conversa nova. Área grande cabe em duas conversas ou mais:
+o que foi conferido fica registrado, e a próxima continua de onde parou (regra 15).
 
 A skill decide aqui só as mudanças da conferência da própria área, com quem responde por ela, depois de mostrar o que
 muda e da pergunta literal (C7). Na trilha da carga, a etapa aparece como `◆  Conferência de <Área>`, sem número.
@@ -514,7 +541,7 @@ fazer agora e com quem falar; registre no plano local; e siga com o que não dep
 - **publicação recusada por motivo que não é de forma** (permissão, área arquivada, limite): não tente outra
   ferramenta; mostre a mensagem traduzida e os admins do LivupOS;
 - **ninguém sabe responder:** vira "Em aberto" com quem responde, e segue;
-- **a pessoa não tem tempo de terminar:** salve o plano, entregue os arquivos, diga como retomar; no mínimo, a saída é
+- **a pessoa não tem tempo de terminar:** nada se encurta para caber (regra 15); salve o plano, entregue os arquivos, diga como retomar; no mínimo, a saída é
   quem substitui (etapa 3);
 - **dúvida sobre o que pode sair do material** (pessoa, outra área): na dúvida, não sobe; vira pergunta.
 
@@ -522,7 +549,8 @@ fazer agora e com quem falar; registre no plano local; e siga com o que não dep
 
 O plano e o pedido ao admin (com os e-mails) ficam fora do LivupOS.
 
-- **No Claude Code:** na pasta de trabalho. Se a pasta é um Livup Brain, pergunte antes onde guardar (por exemplo, um
+- **No Claude Code:** na pasta de trabalho. Na conversa, sem o nome do arquivo: "guardei onde paramos" (`conducao.md`,
+  "Tom", "O plano, para a pessoa"). Se a pasta é um Livup Brain, pergunte antes onde guardar (por exemplo, um
   projeto "Carga do LivupOS" em `10-Projetos/`, que o dono nomeia): o Brain não cria pasta nem projeto que o dono não
   nomeou. Anote o caminho no próprio plano.
 - **No Claude do navegador ou do desktop (sem pasta):** entregue os arquivos para baixar na parada 2, depois de

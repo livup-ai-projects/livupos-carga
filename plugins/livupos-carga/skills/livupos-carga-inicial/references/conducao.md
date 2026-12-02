@@ -9,6 +9,10 @@ que cada pergunta é feita, o que vai ficar publicado e o que fazer se travar.
 - Frase curta, segunda pessoa, sem jargão. Nada de "subárea", "owner", "camada forte", "revisao_id", "proposta",
   "D138", "frontmatter", "estrutura 4", "raiz fixa" na conversa: diga "área de dentro", "quem responde", "documento oficial",
   "publicar". Caminho de documento só no plano e no arquivo do pedido.
+- **O plano, para a pessoa.** No Claude Code (com pasta), não diga o nome do arquivo do plano: "guardei onde paramos";
+  para retomar, "abra uma conversa nesta mesma pasta e chame a carga: eu acho o plano". O nome só aparece sem pasta
+  (navegador ou desktop: "baixe `<arquivo>` e anexe ao retomar") e no pedido ao admin, que a pessoa manda. Onde os
+  textos abaixo dizem `<arquivo>`, "anexe o plano" ou "anexe o arquivo", siga esta regra.
 - **Uma pergunta por mensagem, e o porquê antes dela.** "Por que pergunto: ..." numa frase. A exceção é a confirmação
   (o que o LivupOS já diz, para corrigir se estiver errado), que vem junto, sem ser pergunta.
 - **Nomes, não e-mails.** O e-mail só vai nas chamadas que criam a área de dentro ou trocam quem responde e no
@@ -16,6 +20,11 @@ que cada pergunta é feita, o que vai ficar publicado e o que fazer se travar.
   pede.
 - Checagem que passou não aparece. Só fala quando algo falha, e aí diz o que a pessoa precisa fazer.
 - Nada de "incrível", "poderoso", "vamos lá".
+- **Pouco tempo** (a pessoa diz que tem meia hora, que está entre reuniões): nada se encurta para caber
+  (`SKILL.md`, regra 15). Uma vez, sem pergunta:
+  > Dá para fazer bem `<o que cabe: a estrutura | a estrutura e começar o mínimo>` hoje. O resto a gente continua
+  > outro dia, de onde parar: eu guardo tudo. Vale fazer em etapas, porque esse contexto vai ser usado o ano todo.
+  E siga no ritmo de sempre; quando o tempo dela acabar, "Quando travar", "sem tempo".
 
 ## Trilha de progresso
 
@@ -43,7 +52,8 @@ mensagem só (trilha com `◇ 1 de 6 · A área` feita e `◆ 2 de 6 · As área
 > contexto da área e é a quem os outros perguntam; quem substitui fala em seu nome na área (aprova, publica, mexe na
 > estratégia) a qualquer hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis: quem
 > responde vem primeiro.
-> `<A área ainda não tem nenhum documento. | Hoje a área tem <o que existe>.>` Se algo aqui estiver errado, me diga.
+> `<A área ainda não tem nenhum documento. | Hoje a área tem <o que existe, contado por coisa: uma reunião por pasta
+> de foruns/, não por ata>.>` Se algo aqui estiver errado, me diga.
 >
 > **2 de 6 · As áreas de dentro.** `<a primeira pergunta da etapa 2 que faltar, abaixo: a diferença com a plataforma,
 > ou já a tabela de quem responde>`
@@ -145,20 +155,19 @@ a ela lê; isso não muda com a carga". Nada a perguntar: vá direto à tabela.
 > Então ficam `<N>` áreas de dentro: `<nomes>`. `<Se há frente: "<Pedaço> fica como um assunto de <Área> mesmo, sem
 > área própria, <com você | porque ninguém cuida dele no dia a dia>.">`
 >
-> Para cada uma: quem responde e quem substitui? Preenchi o que eu já sei (da plataforma de apps e do que você disse);
-> corrija o que estiver errado e complete o resto.
+> Para cada uma: quem responde? Preenchi o que eu já sei (da plataforma de apps e do que você disse); corrija o que
+> estiver errado e complete o resto.
 > - **Quem responde** mantém o contexto daquela área em dia e aprova o que alguém propõe mudar ali. Quando alguém da
 >   empresa, ou um agente, pergunta sobre aquela área, a resposta sai do que essa pessoa aprovou.
 > - **Quem substitui** fala em nome de quem responde naquela área: aprova, publica e mexe na estratégia a qualquer
->   hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis. **Quem indica é quem responde pela área de dentro:**
->   se você não souber, deixe em branco, que a pessoa indica o dela.
+>   hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis. **Quem indica é quem responde
+>   pela área de dentro**, depois, pelo Claude; por isso a coluna mostra só quem já substitui no LivupOS.
 >
-> "Não sei" vale: sem substituto, fica em branco e quem responde indica depois; sem quem responde, a área fica com
-> você até alguém assumir.
+> "Não sei" vale: sem quem responde, a área fica com você até alguém assumir.
 >
 > | Área de dentro | Quem responde | Quem substitui |
 > |---|---|---|
-> | `<nome>` | `<nome> (gestor na plataforma)` ou vazio | |
+> | `<nome>` | `<nome> (gestor na plataforma)` ou vazio | `<o que o LivupOS já tem>` ou "quem responde indica" |
 
 **Na dúvida** se um pedaço é área de dentro (alguém executa, mas não fica claro se responde por ele), uma pergunta:
 
@@ -185,9 +194,10 @@ pergunta:
 > conferir vão juntos, numa pergunta só.) Por que pergunto: a área de dentro
 > vai ser criada com a pessoa certa, e `<"<apelido>">` `<trouxe mais de uma pessoa | trouxe alguém de outra área>`.
 
-**Substituto que ele não disse** (em branco sem "não sei"): não pergunte. Diga numa linha, antes da parada 2: "Em
-`<áreas sem substituto>`, quem responde indica o substituto dele depois, pelo Claude." Quem indica o substituto é o
-próprio dono da área (D181).
+**Substituto** da área de dentro: não pergunte, nem convide o diretor a escolher ("se você já souber, me diga" não:
+quem escolhe é quem responde pela área de dentro, D181). Diga numa linha, antes da parada 2: "Em `<áreas sem
+substituto>`, quem responde indica o substituto dele depois, pelo Claude." Se o diretor disser um nome por conta
+própria, ele entra como indicado pelo diretor, e a mensagem da etapa 4 diz que a pessoa confirma ou troca.
 
 **Parada 2** (a árvore e o "está certo?"; não é o ok de criar):
 
@@ -227,7 +237,9 @@ Depois, a conferência, **uma mensagem por área**:
 > Está certo? Por que pergunto: é exatamente isto que vai ser criado no LivupOS, e é com essas pessoas que o contexto
 > de `<nome>` vai ser aprovado.
 
-Depois da última conferência, **o efeito e o ok**, numa mensagem (o texto de `subareas.md`, seção 2, "Efeito, para
+Com **uma área de dentro nova só**, a conferência acima e o efeito vão juntos, numa mensagem, terminando em "Está tudo
+certo para eu criar `<nome>` agora?" (com o porquê da conferência). Com mais de uma, depois da última conferência,
+**o efeito e o ok**, numa mensagem (o texto de `subareas.md`, seção 2, "Efeito, para
 dizer antes de criar"), que termina em "Posso criar as `<N>` áreas de dentro agora?". Só um sim claro cria. Antes da
 primeira chamada, uma linha: "Criando as `<N>` áreas de dentro."
 
@@ -304,7 +316,8 @@ bloco 1:
 > Escrevi o mínimo de `<Área>`: a visão geral e o glossário. Antes de publicar, a gente passa o texto juntos, em
 > `<N>` blocos: cada um com o texto exatamente como sobe e de onde ele veio. Para cada bloco, me diga se fica, muda ou
 > sai. Por que: é o texto que a empresa vai ler em seu nome, e só sobe o que você viu. Se em algum momento quiser ver
-> o resto de uma vez, diga "pode passar o resto".
+> o resto de uma vez, diga "pode passar o resto". `<Se algum bloco tem endereço técnico:>` Onde aparecer "(endereço
+> técnico)", o texto publicado leva o endereço que o sistema usa; esse você não precisa conferir.
 
 E então um bloco por mensagem:
 
@@ -320,7 +333,8 @@ E então um bloco por mensagem:
 > Fica, muda ou sai?
 
 O glossário em dois ou três blocos (termos da área; siglas; termos de outras áreas), do mesmo jeito. Nas respostas:
-"fica" segue; "muda", aplique (e mostre o bloco de novo só se a mudança foi grande); "sai", tire; "não sei" num trecho
+"fica" segue; "muda", aplique e mostre o trecho mudado no começo da mensagem seguinte ("Ficou assim:"), sem pergunta
+própria; "sai", tire; "não sei" num trecho
 das notas dele mantém o trecho (a fonte é ele), e num trecho deduzido tira o trecho.
 
 **Termos das reuniões** (`SKILL.md`, etapa 3, item 5: os de `glossario_pendentes` que são desta área e que a empresa
@@ -333,9 +347,12 @@ pode ler), no bloco dos termos da área, um termo por linha:
 Aqui o "não sei" **tira o termo** do glossário (não há trecho das notas dele a manter): a curadora propõe depois, só
 com o que as reuniões disseram.
 
-Depois do último bloco, o efeito e a pergunta:
+Na mensagem do último bloco (ou do resto, com "pode passar o resto"), depois dele, o efeito e uma pergunta só, que
+vale pelo "fica" do bloco e pelo ok de publicar. Se o resto traz perguntas (os termos das reuniões), o efeito vem na
+mensagem seguinte, depois das respostas. Se a resposta for "muda" ou "sai", aplique, mostre o que ficou ("Ficou
+assim:") e pergunte de novo, uma vez: "Posso publicar?".
 
-> Revisamos os `<N>` blocos`<; em <M> deles houve mudança (um termo que saiu conta como mudança)>`.
+> Revisamos os `<N>` blocos`<; nos anteriores, <M> mudaram (um termo que saiu conta como mudança)>`.
 >
 > **Se você disser "pode publicar":**
 > - a visão geral e o glossário viram o contexto oficial de `<Área>` na hora, em seu nome, sem passar por mais ninguém;
@@ -346,7 +363,7 @@ Depois do último bloco, o efeito e a pergunta:
 > `<Só na área na estrutura 3 que já cabe na forma nova (forma-comum.md, seção 6):>` - a visão geral passa a dizer
 >   que `<Área>` está na forma nova das áreas; nenhum documento muda de lugar.
 >
-> Posso publicar?
+> Se este bloco fica, posso publicar? Se algo nele muda ou sai, me diga.
 
 Depois de publicar, uma linha: "Publicado. `<Área>` já tem visão geral e glossário." e a etapa 4.
 
@@ -388,8 +405,10 @@ Uma por área de dentro com quem responde:
 > **Para `<nome>`** (responde por `<área de dentro>`):
 >
 > > `<Nome>`, montei com o Claude a estrutura de `<Área>` no LivupOS, o lugar onde fica o contexto oficial das áreas
-> > da Liv Up. `<Área de dentro>` agora é uma área dentro de `<Área>`, e você responde por ela. `<Com substituto:
-> > "<nome> é quem substitui você; você pode trocar quando quiser.">` `<Sem substituto: "Você mesmo escolhe quem te
+> > da Liv Up. `<Área de dentro>` agora é uma área dentro de `<Área>`, e você responde por ela. `<Com substituto que a
+> > própria pessoa indicou ou que já existia: "<nome> é quem substitui você; você pode trocar quando quiser.">` `<Com
+> > substituto que o diretor indicou: "Deixei <nome> como quem substitui você, por enquanto; quem escolhe é você:
+> > confirme ou troque pelo Claude, com 'quero indicar o meu substituto no LivupOS'.">` `<Sem substituto: "Você mesmo escolhe quem te
 > > substitui: no Claude, peça 'quero indicar o meu substituto no LivupOS'.">` Quem substitui fala em seu nome na
 > > área (aprova, publica, mexe na estratégia) a qualquer hora, e só recebe o aviso de uma pendência quando ela está
 > > parada há 5 dias úteis.
@@ -400,13 +419,15 @@ Uma por área de dentro com quem responde:
 > > decidir aí como reserva; quando eu fizer isso, você fica sabendo.
 > >
 > > Para começar:
-> > 1. Instale a carga inicial do LivupOS (se já tem, pule): no Claude Code (a aba Code do app do Claude serve), cole o
-> >    link https://github.com/livup-ai-projects/livupos-carga e peça "instala essa skill"; depois reinicie o app.
-> > 2. Confira que o conector do LivupOS está ligado, abra uma conversa nova e escreva "quero montar o contexto de
-> >    `<área de dentro>` no LivupOS".
+> > 1. Se o seu Claude ainda não tem a carga inicial do LivupOS: no app do Claude, abra a aba Code, escreva "instala a
+> >    carga inicial do LivupOS" e cole este endereço: https://github.com/livup-ai-projects/livupos-carga. Depois feche
+> >    e abra o app.
+> > 2. Confira que o LivupOS está ligado no Claude (em Conectores), abra uma conversa nova e escreva "quero montar o
+> >    contexto de `<área de dentro>` no LivupOS".
 > >
-> > O Claude começa pela estrutura e pelo mínimo (uma visão geral e um glossário), leva cerca de uma hora (com a revisão
-> > do texto, bloco por bloco) e não publica nada sem o seu ok. Dado de pessoa não entra.
+> > O Claude começa pela estrutura e pelo mínimo (uma visão geral e um glossário, revisados com você bloco por bloco).
+> > Costuma levar perto de uma hora e pode ser feito em mais de uma conversa: ele guarda onde parou. Nada é publicado
+> > sem o seu ok, e dado de pessoa não entra.
 
 O passo 1 é o da distribuição temporária (o repositório `livup-ai-projects/livupos-carga`, arquivado depois da carga
 com todos os diretores). Se a instalação falhar para a
@@ -419,31 +440,35 @@ troco quem responde (com o seu ok) e preparo a mensagem."
 ## Etapa 5 de 6: sistemas, reuniões, indicadores e processos
 
 Uma pergunta por mensagem; a seguinte só depois da resposta (ou do "depois" ou "pular") da anterior. São quatro
-perguntas curtas: sistemas, reuniões, indicadores e processos.
+assuntos (sistemas, reuniões, indicadores e processos), cada um com uma pergunta curta e, se precisar, a de detalhe.
 
-> **5 de 6 · Sistemas, reuniões, indicadores e processos.** O mínimo está publicado. Agora quatro perguntas curtas
-> sobre `<Área>`: os sistemas, as reuniões principais e, se você quiser, os indicadores e algum processo.
+> **5 de 6 · Sistemas, reuniões, indicadores e processos.** O mínimo está publicado. Agora quatro assuntos de
+> `<Área>`, uma pergunta de cada vez: os sistemas, as reuniões principais e, se você quiser, os indicadores e algum
+> processo.
 >
-> **Sistemas.** De que sistemas os processos de `<Área>` dependem hoje? Pode ser um app da plataforma de apps da Liv
-> Up, um sistema ou serviço que a área contrata (um SaaS, o ERP), ou uma planilha que é a fonte de verdade de um
-> processo, aquela em que o time registra e de que o processo depende. `<Se já sabe algum:>` Já achei `<app A>` e
-> `<app B>` na plataforma de apps`<, e o material cita <C>>`: falta algum? Para cada um, conte em poucas palavras quem
-> usa, para quê e quem cuida dele (quem administra o contrato, a configuração ou o acesso). Por que pergunto: quem
-> chega precisa saber onde cada processo acontece de fato. O sistema que `<Área>` administra ganha uma ficha curta
-> (para que serve, quem usa, quem cuida, o que não fazer); o que outra área administra, como os de tech, ganha só o
-> link para a ficha dela. Planilha de trabalho ou de análise não entra aqui. Se for melhor noutra conversa,
-> "depois".
+> **Sistemas.** `<Se já sabe algum:>` Já achei `<A>` e `<B>``<, e o material cita <C>>`. De que outro sistema os
+> processos de `<Área>` dependem hoje: um app interno, um serviço que a área contrata, ou uma planilha em que o time
+> registra o que o processo usa? Por que pergunto: quem chega precisa saber onde cada processo acontece de fato; o
+> sistema que `<Área>` administra ganha uma ficha curta, e o de outra área, só o link para a ficha dela. Se for melhor
+> noutra conversa, "depois".
 
-**Sistema compartilhado ou de dono incerto** (mais de uma área usa, ou o diretor não sabe quem administra), uma pergunta:
+**Para cada sistema sem ficha** (o que a skill achou e o que a pessoa citou), numa pergunta à parte, depois: "Quem usa
+`<sistema>`, para quê e quem cuida dele (o contrato, a configuração, o acesso)? Por que pergunto: é o que vai na
+ficha." Os que já têm ficha não ganham essa pergunta.
+
+**Sistema compartilhado ou de dono incerto** (mais de uma área usa, ou a resposta acima não disse quem administra),
+uma pergunta, só sobre o que ficou em aberto:
 
 > Quem administra `<sistema>`: o contrato, a configuração, quem dá o acesso? Por que pergunto: a ficha dele fica numa
 > área só, a que administra, e as outras leem dali; o jeito de `<Área>` usar fica num documento de `<Área>`.
 
 > **Reuniões.** Quais são as reuniões mais importantes de `<Área>`, as que decidem alguma coisa? Não precisa listar
 > todas: as 2 a 5 principais. Para cada uma: o nome, de quanto em quanto tempo acontece, quem conduz e o que se decide
-> nela. 1:1 e comitês de pessoas ficam de fora. `<Se o LivupOS já tem:>` `<Reunião A>` e `<reunião B>` já geram ata
-> no LivupOS e entram na visão geral também; o que a descrição delas no LivupOS não diz `<(a cadência de A, quem
-> conduz B)>`, me conte. `<Se o material cita outras:>` Também vi `<reunião C>` no material. Falta alguma? Por que pergunto: elas entram na visão geral de `<Área>`, e o time do LivupOS usa essa lista para
+> nela. 1:1 e comitês de pessoas ficam de fora. `<Se o mínimo já pôs reuniões em Rituais:>` Já estão na visão geral:
+> `<reunião A>` e `<reunião B>` (`<as que já geram ata:>` `<A>` já gera ata no LivupOS)`<; de <B> falta quem conduz>`.
+> `<Senão, se o LivupOS já tem:>` `<Reunião A>` já gera ata no LivupOS e entra na visão geral também; o que a
+> descrição dela no LivupOS não diz, me conte. `<Se o material cita outras:>` Também vi `<reunião C>` no material.
+> Falta alguma? Por que pergunto: elas entram na visão geral de `<Área>`, e o time do LivupOS usa essa lista para
 > juntar depois a gravação dessas reuniões e gerar as atas, que entram no contexto da área. Se for melhor noutra conversa, "depois".
 
 > **Indicadores.** `<Se <area>/indicadores já tem documentos:>` Os indicadores das suas metas já vieram com a
@@ -496,6 +521,13 @@ A leva para publicar, com o efeito:
 > **Se você disser "pode publicar":** os `<N>` documentos viram o contexto oficial de `<Área>` na hora, em seu nome;
 > quem lê `<Área>` passa a vê-los`<, e as <N> notas ficam como anotação, não como texto oficial>`. Para corrigir
 > depois, publica-se uma versão nova; para tirar do ar, arquiva-se; a versão anterior fica no histórico. Posso publicar?
+
+**Nota fora de uma leva** (`contexto_liv_up_depositar`: uma divergência, o que falta fora da área), o efeito antes,
+numa pergunta:
+
+> Vou deixar uma nota em `<Área>` sobre `<assunto>`. Ela fica com as notas da área, que quem lê `<Área>` vê, e quem
+> responde e a curadoria decidem o que fazer com ela; não muda nenhum documento oficial. Se precisar corrigir, eu
+> registro de novo com a mesma origem e vale a versão mais nova. Posso deixar?
 
 ## Conferência da área (a estratégia 2027 publicada)
 
@@ -599,7 +631,8 @@ Falhou um item: diga o que falta, registre no plano e combine quando fecha.
 Termine com duas mensagens, uma pergunta em cada:
 
 > Vou registrar no LivupOS um resumo desta conversa, sem nome de pessoa (quantos documentos, quantas áreas de dentro),
-> que o time do LivupOS usa para acompanhar as cargas. Só esse time vê. Posso registrar?
+> que o time do LivupOS usa para acompanhar as cargas. Só esse time vê, e não muda nenhum documento da área. Se eu
+> precisar corrigir nesta conversa, o registro novo substitui este. Posso registrar?
 
 > Quando a gente volta? Por que pergunto: eu anoto no plano, para a próxima conversa começar de onde paramos.
 
