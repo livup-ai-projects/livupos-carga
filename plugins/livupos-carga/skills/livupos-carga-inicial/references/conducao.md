@@ -27,7 +27,7 @@ fazer. Exemplo, ao abrir a etapa 3:
 ◇  4 áreas de dentro criadas, pedido ao admin entregue
 ◆  3 de 6 · O mínimo de Logística
 ○  Passar às áreas de dentro
-○  Sistemas e indicadores
+○  Sistemas, reuniões, indicadores e processos
 ○  Fechar
 ```
 
@@ -40,7 +40,9 @@ A abertura já perguntou a área e como ela se organiza. Parada 1, junto com a p
 mensagem só (trilha com `◇ 1 de 6 · A área` feita e `◆ 2 de 6 · As áreas de dentro`):
 
 > **`<Título da área>`.** `<linha de quem responde, abaixo>` Por que isso importa: quem responde aprova o que entra no
-> contexto da área e é a quem os outros perguntam; quem substitui aprova quando você não está, para nada ficar parado.
+> contexto da área e é a quem os outros perguntam; quem substitui fala em seu nome na área (aprova, publica, mexe na
+> estratégia) a qualquer hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis: quem
+> responde vem primeiro.
 > `<A área ainda não tem nenhum documento. | Hoje a área tem <o que existe>.>` Se algo aqui estiver errado, me diga.
 >
 > **2 de 6 · As áreas de dentro.** `<a primeira pergunta da etapa 2 que faltar, abaixo: a diferença com a plataforma,
@@ -56,11 +58,11 @@ mudar de lugar), acrescente antes da pergunta:
 um documento da área. Na área de dentro (`area_pai` preenchido), troque "a área toda" por "`<nome>`, dentro de
 `<área de cima>`":
 
-> - quem roda é quem responde: "Pelo LivupOS, você responde pela área toda, e **`<nome>`** substitui você na ausência."
-> - quem roda é quem substitui: "Pelo LivupOS, quem responde pela área toda é **`<nome>`**, e você substitui na
->   ausência."
+> - quem roda é quem responde: "Pelo LivupOS, você responde pela área toda, e **`<nome>`** é quem substitui você."
+> - quem roda é quem substitui: "Pelo LivupOS, quem responde pela área toda é **`<nome>`**, e você é quem substitui."
 > - quem roda responde pela área de cima: "Pelo LivupOS, quem responde por `<área de dentro>` é **`<nome>`**, e
->   **`<nome>`** substitui. Você responde por `<área de cima>` e também pode publicar aqui."
+>   **`<nome>`** substitui. Você responde por `<área de cima>` e também pode decidir e publicar aqui, como reserva;
+>   quem responde fica sabendo."
 
 **Como mostrar o nome.** Use o `nome` como veio, se ele é um nome. Se ele tem @, ou é igual ao `email`, ou é igual à
 parte do `email` antes do @ (quem ainda não entrou no LivupOS), mostre a parte antes do @ como nome: ponto, hífen ou
@@ -70,7 +72,8 @@ sublinhado viram espaço, e cada palavra começa com maiúscula, menos de, da, d
 **Casos que mudam a mensagem** (cada um vira a pergunta da mensagem, e a da etapa 2 vem na mensagem seguinte):
 - **Quem não está mais ativo** (`ativo: false`): "O LivupOS ainda tem `<nome>` como quem `<responde pela área |
   substitui>`, mas essa pessoa não está mais ativa. Quem assume esse papel agora? Por que pergunto: sem alguém ativo nele, o que
-  for proposto para a área fica parado." Se quem roda responde ou substitui pela área de cima, a troca é na etapa 2,
+  for proposto para a área fica parado." Se o inativo é quem substitui e quem roda é quem responde, ele mesmo indica o
+  novo (`subareas.md`, seção 3, item 7). Se quem roda responde ou substitui pela área de cima, a troca é na etapa 2,
   com a conferência e o ok (`subareas.md`, seção 3, item 6); senão (a diretoria, ou quem responde pela área de dentro
   rodando a carga dela), entra no pedido ao admin ou numa mensagem pronta para quem responde pela área de cima. Se é quem
   responde pela diretoria, o pedido sai com "quem responde não está mais ativo: decide o admin".
@@ -78,12 +81,14 @@ sublinhado viram espaço, e cada palavra começa com maiúscula, menos de, da, d
   por papel, sem pergunta: "`<área>` ainda não tem `<quem responda | quem substitua>` próprio; hoje é quem
   `<responde | substitui>` por `<área de cima>`: `<nome ou você>`." Se quem roda decide a área de cima e quer alguém
   próprio, a troca é na etapa 2, com a conferência e o ok (`subareas.md`, seção 3, item 6); senão, como no caso acima.
-- **A mesma pessoa nos dois papéis:** "Pelo LivupOS, você está nos dois papéis desta área. Quem pode te substituir na
-  ausência? Por que pergunto: quem substitui aprova quando você não está, para nada ficar parado."
+- **A mesma pessoa nos dois papéis:** "Pelo LivupOS, você está nos dois papéis desta área. Quem pode te substituir?
+  Por que pergunto: quem substitui fala em seu nome na área a qualquer hora, e é quem segura o que espera quando você
+  não está." Quem responde indica o próprio substituto (`subareas.md`, seção 3, item 7).
 - **Um papel nulo:** pergunte só esse papel, com o porquê.
 - **Sem `responsaveis` e a área vazia:** primeiro "Você é quem responde pela área toda? Por que pergunto: quem
   responde aprova o que entra no contexto da área e é a quem os outros perguntam." Na mensagem seguinte: "Na sua
-  ausência, quem te substitui? Por que pergunto: quem substitui aprova quando você não está, para nada ficar parado."
+  ausência, quem te substitui? Por que pergunto: quem substitui fala em seu nome na área a qualquer hora, e é quem
+  segura o que espera quando você não está."
 - **Quem roda é só admin:** "Você é admin do LivupOS, mas a carga é de quem responde pela área: em `<área>`, `<nome>`
   (e `<nome>` substitui)." E pare.
 - **Quem roda lê a área mas não publica nela:** "A carga é feita por quem responde pela área. Em `<área>`, hoje é
@@ -144,9 +149,12 @@ a ela lê; isso não muda com a carga". Nada a perguntar: vá direto à tabela.
 > corrija o que estiver errado e complete o resto.
 > - **Quem responde** mantém o contexto daquela área em dia e aprova o que alguém propõe mudar ali. Quando alguém da
 >   empresa, ou um agente, pergunta sobre aquela área, a resposta sai do que essa pessoa aprovou.
-> - **Quem substitui** aprova quando quem responde não está (férias, ausência), para nada ficar parado.
+> - **Quem substitui** fala em nome de quem responde naquela área: aprova, publica e mexe na estratégia a qualquer
+>   hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis. **Quem indica é quem responde pela área de dentro:**
+>   se você não souber, deixe em branco, que a pessoa indica o dela.
 >
-> "Não sei" vale: sem substituto, fica em branco; sem quem responde, a área fica com você até alguém assumir.
+> "Não sei" vale: sem substituto, fica em branco e quem responde indica depois; sem quem responde, a área fica com
+> você até alguém assumir.
 >
 > | Área de dentro | Quem responde | Quem substitui |
 > |---|---|---|
@@ -177,10 +185,9 @@ pergunta:
 > conferir vão juntos, numa pergunta só.) Por que pergunto: a área de dentro
 > vai ser criada com a pessoa certa, e `<"<apelido>">` `<trouxe mais de uma pessoa | trouxe alguém de outra área>`.
 
-**Substituto que ele não disse** (em branco sem "não sei"), uma pergunta antes da parada 2:
-
-> Ninguém substitui em `<áreas sem substituto>`? Por que pergunto: sem substituto, quando a pessoa sai de férias, o
-> que for proposto ali espera ela voltar. "Não sei" vale: fica em branco.
+**Substituto que ele não disse** (em branco sem "não sei"): não pergunte. Diga numa linha, antes da parada 2: "Em
+`<áreas sem substituto>`, quem responde indica o substituto dele depois, pelo Claude." Quem indica o substituto é o
+próprio dono da área (D181).
 
 **Parada 2** (a árvore e o "está certo?"; não é o ok de criar):
 
@@ -371,12 +378,16 @@ Uma por área de dentro com quem responde:
 > **Para `<nome>`** (responde por `<área de dentro>`):
 >
 > > `<Nome>`, montei com o Claude a estrutura de `<Área>` no LivupOS, o lugar onde fica o contexto oficial das áreas
-> > da Liv Up. `<Área de dentro>` agora é uma área dentro de `<Área>`, e você responde por ela; `<nome>` substitui você
-> > na ausência. `<Sem substituto: "Ainda não tem quem substitua; se tiver alguém em mente, me diga.">`
+> > da Liv Up. `<Área de dentro>` agora é uma área dentro de `<Área>`, e você responde por ela. `<Com substituto:
+> > "<nome> é quem substitui você; você pode trocar quando quiser.">` `<Sem substituto: "Você mesmo escolhe quem te
+> > substitui: no Claude, peça 'quero indicar o meu substituto no LivupOS'.">` Quem substitui fala em seu nome na
+> > área (aprova, publica, mexe na estratégia) a qualquer hora, e só recebe o aviso de uma pendência quando ela está
+> > parada há 5 dias úteis.
 > >
 > > Responder pela área é manter o contexto de `<área de dentro>` em dia (como o time trabalha, as regras que valem
 > > hoje, os termos) e aprovar o que alguém propõe mudar ali. Quando alguém da empresa, ou um agente, perguntar sobre
-> > `<área de dentro>`, a resposta sai do que você aprovou. Eu continuo respondendo por `<Área>` como um todo.
+> > `<área de dentro>`, a resposta sai do que você aprovou. Eu continuo respondendo por `<Área>` como um todo e posso
+> > decidir aí como reserva; quando eu fizer isso, você fica sabendo.
 > >
 > > Para começar:
 > > 1. Instale a carga inicial do LivupOS (se já tem, pule): no Claude Code (a aba Code do app do Claude serve), cole o
@@ -395,12 +406,13 @@ A mesma pessoa em mais de uma área de dentro: uma mensagem só, com as áreas j
 numa linha: "`<Área de dentro>` fica com você até alguém assumir; quando souber quem, me diga, que eu confiro com você,
 troco quem responde (com o seu ok) e preparo a mensagem."
 
-## Etapa 5 de 6: sistemas e indicadores
+## Etapa 5 de 6: sistemas, reuniões, indicadores e processos
 
-Uma pergunta por mensagem; a segunda só depois da resposta (ou do "depois" ou "pular") da primeira.
+Uma pergunta por mensagem; a seguinte só depois da resposta (ou do "depois" ou "pular") da anterior. São quatro
+perguntas curtas: sistemas, reuniões, indicadores e processos.
 
-> **5 de 6 · Sistemas e indicadores.** O mínimo está publicado. Agora os sistemas de `<Área>`, e depois, se você
-> quiser, os indicadores.
+> **5 de 6 · Sistemas, reuniões, indicadores e processos.** O mínimo está publicado. Agora quatro perguntas curtas
+> sobre `<Área>`: os sistemas, as reuniões principais e, se você quiser, os indicadores e algum processo.
 >
 > **Sistemas.** De que sistemas os processos de `<Área>` dependem hoje? Pode ser um app da plataforma de apps da Liv
 > Up, um sistema ou serviço que a área contrata (um SaaS, o ERP), ou uma planilha que é a fonte de verdade de um
@@ -417,6 +429,12 @@ Uma pergunta por mensagem; a segunda só depois da resposta (ou do "depois" ou "
 > Quem administra `<sistema>`: o contrato, a configuração, quem dá o acesso? Por que pergunto: a ficha dele fica numa
 > área só, a que administra, e as outras leem dali; o jeito de `<Área>` usar fica num documento de `<Área>`.
 
+> **Reuniões.** Quais são as reuniões mais importantes de `<Área>`, as que decidem alguma coisa? Não precisa listar
+> todas: as 2 a 5 principais. Para cada uma: o nome, de quanto em quanto tempo acontece, quem conduz e o que se decide
+> nela. 1:1 e comitês de pessoas ficam de fora. `<Se o material cita alguma:>` Já vi `<reunião A>` e `<reunião B>`:
+> falta alguma? Por que pergunto: elas entram na visão geral de `<Área>`, e o time do LivupOS usa essa lista para
+> juntar depois a gravação dessas reuniões e gerar as atas, que entram no contexto da área. Se for melhor noutra conversa, "depois".
+
 > **Indicadores.** Que números `<Área>` acompanha, e de onde vem cada um: do catálogo do time de Dados, de uma
 > consulta, de um app, de uma planilha, ou "eu informo"? A definição de cada um eu escrevo e você confere na revisão. Por que
 > pergunto: cada indicador vira um documento curto que aponta para onde o número mora, para ninguém refazer a conta nem
@@ -425,10 +443,14 @@ Uma pergunta por mensagem; a segunda só depois da resposta (ou do "depois" ou "
 Com o catálogo ligado, antes de mostrar: "`<N>` desses já estão no catálogo do time de Dados, com o mesmo nome; o
 `<nome>` não está: pus na lista para levar ao time de Dados."
 
+> **Processos (opcional).** Tem algum processo de `<Área>` que você queira detalhar? Não é obrigatório. Se tiver um
+> que muita gente pergunta como funciona, ou que costuma dar erro, vale escrever: me diga qual, que ele vira o
+> primeiro documento da próxima leva, hoje ou noutra conversa. Se não, "pular".
+
 A leva (parada 4) segue o modelo da parada 3, com o efeito igual. Depois:
 
 > Quer seguir com os documentos do dia a dia de `<Área>` (políticas, processos, rituais com regra), hoje ou noutra
-> conversa? Por que pergunto: são eles que respondem as perguntas que ficaram "Em aberto" na visão geral. `<Se a área tem áreas de dentro:>` O que for
+> conversa? `<Se citou um processo:>` Começo pelo `<processo>` que você citou? Por que pergunto: são eles que respondem as perguntas que ficaram "Em aberto" na visão geral. `<Se a área tem áreas de dentro:>` O que for
 > de uma área de dentro fica para a carga dela.
 
 ## Levas seguintes
@@ -550,6 +572,10 @@ Checklist (a skill confere sozinha e mostra só o que falhou):
 - [ ] Sistemas: a pergunta foi feita; nenhum sistema de outra área (inclusive tech) descrito (só link); cada sistema
       que a área administra e entrou tem a ficha em `<area>/sistemas/`, sem dado, credencial nem estrutura de tabela.
       "Depois" não é falha: fica no plano.
+- [ ] Reuniões: a pergunta foi feita; as que o diretor citou estão na seção "Rituais" da visão geral, no formato de
+      uma linha (nome, cadência, quem conduz, o que decide), sem 1:1 nem comitê de pessoas. "Depois" não é falha:
+      fica no plano.
+- [ ] Se citou um processo: ele está no plano como o primeiro documento da leva seguinte.
 - [ ] Se houve indicadores: cada indicador tem a definição e de onde vem o número; nenhum traz meta nem fórmula.
 - [ ] As áreas de dentro conferidas e com ok foram criadas (ou estão no pedido ao admin, com o motivo); o pedido ao
       admin, se houver, está entregue; as mensagens às áreas de dentro, se o mínimo saiu, também.

@@ -48,15 +48,17 @@ mostrado de novo e publicado com o ok dado ali.
 | Fonte | Quem abre | O que tem | Para quê (mínimo / leva seguinte / não sobe) |
 |---|---|---|---|
 
-## 5. Sistemas, opcionais e levas seguintes
+## 5. Sistemas, reuniões, opcionais e levas seguintes
 
-Sistemas (etapa 5): <perguntado em AAAA-MM-DD | "depois": perguntar na próxima conversa>. Os de outra área (link) e os
+Sistemas (etapa 5): <perguntado em AAAA-MM-DD | "depois": perguntar na próxima conversa>.
+Reuniões (etapa 5): <perguntado em AAAA-MM-DD | "depois": perguntar na próxima conversa>. Os de outra área (link) e os
 das áreas de dentro (ficam para a carga delas): <nomes, com a área que administra>.
 
 | Caminho | Tipo | De onde sai | Leva | Estado |
 |---|---|---|---|---|
 | `<area>/sistemas/<sistema>` | referencia (sistema; quem administra: <área>) | | | |
 | `<area>/indicadores/<indicador>` | referencia (definição + de onde vem) | | | |
+| `<area>/geral/<processo>` | processo (citado na etapa 5) | | 1º da leva seguinte | |
 | `<area>/geral/<documento>` | | | | |
 | `<area>/geral/<frente>/<documento>` | | | | |
 

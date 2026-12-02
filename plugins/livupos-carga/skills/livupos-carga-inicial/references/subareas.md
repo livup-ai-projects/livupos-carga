@@ -37,8 +37,10 @@ lugar nenhum (`tipos-de-contexto.md`, área sensível), e é esse corte que prot
   você segue respondendo pelo todo."
 - **Quem responde:** "É quem mantém o contexto daquela área em dia e aprova o que alguém propõe mudar ali. Quando
   alguém da empresa (ou um agente) pergunta sobre aquela área, a resposta sai do que essa pessoa aprovou."
-- **Quem substitui:** "Aprova quando quem responde não está (férias, ausência), para nada ficar parado."
-- **"Não sei" é resposta:** sem substituto, fica em branco; sem quem responde, a área de dentro nova não é criada
+- **Quem substitui:** "Fala em nome de quem responde naquela área: aprova, publica e mexe na estratégia a qualquer
+  hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis. Quem indica é quem responde
+  pela área de dentro."
+- **"Não sei" é resposta:** sem substituto, fica em branco (quem responde indica o dele depois); sem quem responde, a área de dentro nova não é criada
   agora: o pedaço fica como assunto de `<Área>`, com você, até alguém assumir (então, a conferência e o ok dela).
 
 **Efeito, para dizer antes de criar (regra 10),** uma vez para todas, depois da conferência uma por uma e antes do
@@ -46,8 +48,10 @@ ok (seção 3, item 3). É a explicação em linguagem simples do que é uma ár
 
 > Antes de eu criar, o que isso muda. Uma área de dentro é um pedaço de `<Área>` com alguém que responde por ele no
 > LivupOS. A partir de agora, cada pessoa que você confirmou como quem responde passa a aprovar o que entra na área
-> dela, recebe os pedidos de mudança e as perguntas daquele pedaço, e quem substitui aprova quando quem responde não
-> está. Você continua podendo aprovar lá e responde por `<Área>` como um todo. Elas `<abrem para a empresa toda, como <Área> | nascem fechadas, como toda área
+> dela, recebe os pedidos de mudança e as perguntas daquele pedaço; quem substitui fala em nome dela a qualquer hora,
+> e cada uma indica e troca o próprio substituto. Você responde por `<Área>` como um todo e continua podendo decidir
+> lá, como reserva: numa proposta, o LivupOS pergunta antes, porque aquela parte é de outra pessoa; o que você publicar
+> direto lá, ela vê depois. Elas `<abrem para a empresa toda, como <Área> | nascem fechadas, como toda área
 > de dentro de <Área>; o admin abre quando você pedir>`; dado de pessoa não entra em nenhuma delas. Desfazer é com o
 > admin: ele move os documentos e arquiva a área (arquivar desliga, não apaga).
 >
@@ -111,15 +115,21 @@ Depois do "está certo?" da árvore (parada 2), para as áreas de dentro **novas
      vai no pedido ao admin para abrir";
    - `provisorias` com a pessoa: "`<nome>` ainda não entrou no LivupOS: o papel vale no primeiro login dela";
    - recusada: o motivo em linguagem simples (tabela abaixo), e ela vai no pedido ao admin, em "Criar e abrir".
-6. **Troca de quem responde numa área de dentro que já existe** (pessoa que não está mais ativa, a mesma pessoa nos
-   dois papéis, responsável herdado que o diretor quer próprio), só quando quem roda responde ou substitui pela área
+6. **Troca de quem responde numa área de dentro que já existe** (pessoa que não está mais ativa, responsável herdado
+   que o diretor quer próprio; o substituto vazio, inativo ou igual a quem responde é do item 7), só quando quem roda responde ou substitui pela área
    de cima dela (por exemplo, o diretor rodando a carga da diretoria ou da área de dentro): a mesma conferência (só
    aquela área), o efeito ("a partir de agora, quem aprova em `<área de dentro>` é `<nome>`; `<nome de antes>` deixa
    de aprovar lá") e o ok; então `contexto_liv_up_definir_dono` com `area`, `owner`, `substituto` (repita o atual
    para mantê-lo: omitir deixa sem substituto), o `motivo` e a `intencao`, sem dado de pessoa. Quando quem roda é o
    próprio responsável ou substituto da área que está sendo montada, sem decidir a de cima (a diretoria, ou quem
-   responde por uma área de dentro rodando a carga dela), não troca daqui: vai ao pedido ao admin (seção 4) ou, numa
-   área de dentro, numa mensagem pronta para quem responde pela área de cima.
+   responde por uma área de dentro rodando a carga dela), a troca de **quem responde** não se faz daqui: vai ao pedido
+   ao admin (seção 4) ou, numa área de dentro, numa mensagem pronta para quem responde pela área de cima.
+7. **Quem responde troca o próprio substituto** (D181): quando quem roda é quem responde pela área (a diretoria ou a
+   área de dentro) e quer indicar, trocar ou tirar o substituto, `contexto_liv_up_definir_dono` na área dele, com
+   `owner` = ele mesmo (o atual), `substituto` = o novo (ou omitido, para tirar), `motivo` e `intencao`. Antes,
+   explique o que quem substitui pode (seção 2) e peça o ok. Quando quem roda é o substituto, ele não troca o
+   próprio papel: entregue uma mensagem pronta para quem responde. A área da Liv Up é exceção: o substituto dela é do
+   admin.
 
 **Quando a plataforma recusa** (a mensagem diz o que fazer; diga em linguagem simples e siga com as outras):
 
@@ -138,8 +148,8 @@ Depois do "está certo?" da árvore (parada 2), para as áreas de dentro **novas
 Entregue o arquivo `areas-de-dentro-<area>-AAAA-MM-DD.md` no fim da etapa 2 (depois de criar, se criou), no mesmo lugar
 do plano ou, no Claude sem pasta, como arquivo para baixar, sempre que sobrar pelo menos um destes: área de dentro que
 a plataforma recusou ou que não foi criada (quem substitui sem o acordo de quem responde, ferramenta ausente); área de
-dentro criada que nasceu fechada; a diretoria ainda não aberta para a empresa; troca de quem responde ou de quem
-substitui **na área que está sendo montada**, quando quem roda não decide a área de cima (item 6 da seção 3). Sem
+dentro criada que nasceu fechada; a diretoria ainda não aberta para a empresa; troca de quem responde **na área que está sendo montada**, quando quem roda não decide a área de cima (item 6 da
+seção 3; o substituto quem responde troca, pelo item 7). Sem
 nada disso, não há arquivo: diga numa linha que nada depende do admin. Se depois aparecer outra área de dentro, ela
 passa pela conferência, pelo efeito e pelo ok (seção 3) e é criada; só o que a plataforma recusar ou que nascer
 fechado entra no mesmo arquivo, na seção "Atualização de AAAA-MM-DD" com só o que mudou, entregue de novo ("é um
@@ -193,15 +203,15 @@ Ids conferidos no que <nome> lê no LivupOS; o admin confere as áreas que não 
 
 ## Troca de quem responde (só a que a carga não faz: na área que está sendo montada, sem decidir a de cima)
 
-| Área | Quem responde hoje | Quem passa a responder (e-mail) | Quem passa a substituir (e-mail) | Por quê (só: "não está mais ativo", "herdado da área de cima", "a mesma pessoa nos dois papéis", "pedido do diretor") |
-|---|---|---|---|---|
+| Área | Quem responde hoje | Quem passa a responder (e-mail) | Por quê (só: "não está mais ativo", "herdado da área de cima", "pedido do diretor") |
+|---|---|---|---|
 
 (vazio se nada muda)
 
 ## Confirmação
 
-<Nome> confirmou em <AAAA-MM-DD>, nesta carga, que entendeu: cada área de dentro passa a ter quem responde e quem
-substitui, que aprovam o que entra nela; que ele continua podendo aprovar lá; que tudo abre para a empresa (as que
+<Nome> confirmou em <AAAA-MM-DD>, nesta carga, que entendeu: cada área de dentro passa a ter quem responde (e quem
+substitui, que quem responde indica), que aprovam o que entra nela; que ele continua podendo decidir lá, como reserva; que tudo abre para a empresa (as que
 nasceram fechadas, com este pedido); e que desfazer é com o admin. As pessoas indicadas: <concordaram, segundo ele | ele ainda vai confirmar com elas>.
 <Se quem rodou é quem substitui e quem responde ainda não concordou: "Confirmação de quem responde por <area>: pendente.">
 ```

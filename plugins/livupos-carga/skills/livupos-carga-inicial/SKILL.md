@@ -4,14 +4,14 @@ description: |
   Guia quem responde por uma área da Liv Up (ou o substituto) a montar o contexto da área no LivupOS: a estrutura
   (quem responde e quem substitui, as áreas de dentro, criadas com o ok dele; abrir fica num pedido ao admin), o mínimo
   (visão geral e glossário), publicado só com o ok dele, e uma mensagem pronta para cada área de dentro rodar a dela.
-  Sistemas, indicadores e documentos do dia a dia vêm depois. Tudo abre para a empresa; dado de pessoa nunca entra.
+  Sistemas, reuniões, indicadores, um processo e documentos do dia a dia vêm depois. Tudo abre para a empresa; dado de pessoa nunca entra.
   Também conduz a conferência da estratégia 2027 publicada: qualquer pessoa da área, por partes, e quem responde pela
   área valida. Use para "quero subir o contexto da minha área", "carga inicial do LivupOS", "montar a estrutura da
   minha diretoria no LivupOS", "mensagens das áreas de dentro", "conferir a estratégia da minha área", "conferir as
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-01.7"
+  versao: "2026-12-02.2"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -77,7 +77,8 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    (`references/subareas.md`, seção 3). Nunca área na raiz, nunca `sigilosa`, nunca abaixo de uma área que a pessoa
    não responde nem substitui, mesmo se ela for admin e pedir. A troca de quem responde pela área em que quem roda é
    o próprio responsável ou substituto (sem decidir a área de cima) não se faz daqui: vai ao pedido ao admin, ou numa
-   mensagem pronta para quem responde pela área de cima. **A conferência da estratégia também não segue esta regra:**
+   mensagem pronta para quem responde pela área de cima. **O substituto é a exceção:** quem responde indica e troca o
+   próprio (`references/subareas.md`, seção 3, item 7). **A conferência da estratégia também não segue esta regra:**
    qualquer pessoa da área conduz, dentro do que o papel dela permite, e só quem responde pela área valida
    (`references/conferencia.md`, seção 1). Não chame `acesso`, `abrir_para_a_empresa`, `compartilhar`,
    `marcar_fora_da_empresa`, `arquivar_area` nem `mover`: o caminho é o pedido ao admin em arquivo. Para acesso, diga que isso fica fora da carga (numa conversa à parte, com a skill de curadoria, ou com o
@@ -227,8 +228,8 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
      **nunca aceite um resultado só sem conferir** que o cargo e a área batem com o pedaço (`separar.md`, seção 6);
      mais de uma pessoa, cargo de outra área ou nada vira pergunta de nome completo, com o porquê. Sem Slack nem
      plataforma, pergunte o e-mail.
-   - **Substituto que o diretor não disse** (deixou em branco sem dizer "não sei"): uma pergunta antes da parada 2,
-     com o porquê ("sem substituto, quando a pessoa sai de férias, o que for proposto ali espera").
+   - **Substituto que o diretor não disse** (deixou em branco sem dizer "não sei"): não pergunte; quem responde pela
+     área de dentro indica o dele depois (D181), e a mensagem da etapa 4 diz como.
 4. **O endereço (id) de cada uma:** sempre com o id da diretoria na frente (`logistica-last-mile`, `people-dp`;
    `references/subareas.md`, seção 4, "O id"), conferido no `listar` da raiz.
 5. ⏸ **Parada 2.** A **árvore indentada** debaixo da área (`conducao.md`, etapa 2): cada área de dentro como ramo de
@@ -316,8 +317,8 @@ indicadores, sem pastas de estratégia e projetos (entram depois do retreat).
 **Se o diretor travar no mínimo** (sem tempo, sem resposta, "depois eu vejo"): o plano guarda onde parou, e a saída é
 **quem substitui na diretoria**, não as áreas de dentro: entregue a mensagem pronta para ele mandar a quem substitui
 (`conducao.md`, etapa 3). Se quem roda é quem substitui, a saída é quem responde, com a mesma mensagem. Sem
-substituto (papel vazio, ou a mesma pessoa nos dois), não há outra saída: o plano guarda, e a troca de substituto vai
-no pedido ao admin. As mensagens às áreas de dentro esperam o mínimo publicado.
+substituto (papel vazio, ou a mesma pessoa nos dois), não há outra saída: o plano guarda, e quem responde indica um
+substituto (`references/subareas.md`, seção 3, item 7). As mensagens às áreas de dentro esperam o mínimo publicado.
 
 Recusa da publicação: "Quando travar", abaixo, e "Recusas na publicação".
 
@@ -340,12 +341,13 @@ Só depois do mínimo publicado. Quem manda as mensagens é o diretor; a skill s
 a etapa 1 (itens 1 e 2: quem roda responde ou substitui na diretoria) e vá direto a esta etapa, itens 1 a 4. Se o
 mínimo ainda não foi publicado, diga isso e ofereça seguir dele.
 
-## Etapa 5: sistemas e indicadores
+## Etapa 5: sistemas, reuniões, indicadores e processos
 
-Logo depois do mínimo publicado (ou das mensagens da etapa 4). Duas perguntas, uma por vez, cada uma com o porquê
-(`conducao.md`, etapa 5). Os sistemas são base de toda área (`forma-comum.md`, seção 3): a pergunta sempre é feita, e
-"depois" é resposta (fica no plano como pendência, para a próxima conversa). Os indicadores são opcionais: "pular" não
-deixa pendência.
+Logo depois do mínimo publicado (ou das mensagens da etapa 4). Quatro perguntas, uma por vez, cada uma com o porquê
+(`conducao.md`, etapa 5), nesta ordem: sistemas, reuniões, indicadores, processos. Os sistemas e as reuniões são base
+de toda área: a pergunta sempre é feita, e "depois" é resposta (fica no plano como pendência,
+para a próxima conversa). Os indicadores e os processos são opcionais: "pular" não deixa pendência. Não pese a mão:
+são quatro perguntas curtas, e o diretor responde o que souber.
 
 - **Sistemas:** de que sistemas os processos da área dependem: apps da plataforma de apps internos, SaaS ou sistemas
   externos que a área contrata, ERP, e planilhas que são fonte de verdade de um processo (o time registra nelas e o
@@ -358,12 +360,22 @@ deixa pendência.
   administra ganha a ficha em `<area>/sistemas/<sistema>`, uma por sistema. O app ou sistema de que o processo da área
   depende (o time registra, decide ou opera nele) é core e leva `tags: [sistema, core]`; com muitos apps, a triagem é a
   da conferência (`references/conferencia.md`, 5.5).
+- **Reuniões:** as reuniões mais importantes do time, as que decidem algo (2 a 5, não todas): o nome, de quanto em
+  quanto tempo, quem conduz (o papel) e o que se decide nela. Entram na seção "Rituais" da visão geral, uma linha cada,
+  sempre no formato `- **<nome>** · <cadência> · conduz: <papel> · decide: <o quê>` (`moldes.md`, Visão geral, item 5),
+  para o time do LivupOS achar a lista depois e ligar a transcrição e as atas dessas reuniões. Não prometa data nem
+  diga que as atas já saem: "o time do LivupOS liga as atas depois". Nunca crie a pasta `foruns/` (é da plataforma).
+  **1:1 e comitês de pessoas** (calibração, promoção, desempenho) não entram na lista: não ganham ata
+  (`fontes.md`).
 - **Indicadores:** os números que a área acompanha. Para cada um, a definição em uma ou duas linhas e de onde vem o
   número (`moldes.md`, Indicador), com a busca no catálogo de Dados. O id do termo do catálogo é opcional.
+- **Processos (opcional, leve):** se há algum processo do time que o diretor queira detalhar, de preferência o que
+  muita gente pergunta como funciona ou que costuma dar erro. Não é obrigatório. O que ele citar entra no plano como o
+  primeiro documento da leva seguinte (molde "Processo e regra"), feito hoje ou noutra conversa, como ele preferir.
 
 O que sair daqui vira uma leva: mostre em blocos (⏸ parada 4, como a parada 3), com o efeito no fim, e publique com o ok, origem
 `carga-inicial/<area>/leva-1`. A mesma leva **altera** a visão geral e o glossário (cada um com o `revisao_base_id`
-lido agora): a visão geral ganha os links nas seções de sistemas e de indicadores, e o glossário ganha um termo por
+lido agora): a visão geral ganha as reuniões na seção "Rituais" e os links nas seções de sistemas e de indicadores, e o glossário ganha um termo por
 indicador e sistema novo, com a definição curta e o link. Nenhum documento novo fica sem a porta apontando para ele. Depois, ofereça as **levas seguintes** (os documentos do dia a dia da diretoria:
 processos, políticas, rituais com regra), hoje ou noutra sessão.
 

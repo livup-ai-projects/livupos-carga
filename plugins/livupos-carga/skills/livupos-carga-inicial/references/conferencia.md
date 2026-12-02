@@ -61,7 +61,7 @@ levar na validação).
 
 | Papel | Como se reconhece | O que pode na conferência |
 |---|---|---|
-| **Quem responde pela área** (dono ou substituto, desta área ou de uma área acima) | A linha da área em `minhas_permissoes` traz `responde` (`papel`: dono ou substituto; `herdado_de`: a área acima de onde vem, ou nada). Se o campo não vier (serviço anterior), `publicar_direto` na área **e** a pessoa é o dono ou o substituto em `responsaveis` (de `contexto_liv_up_listar` da área com `estrutura: true`), nesta área ou herdado de uma área acima (a de cima também decide pelas de dentro) | Tudo: confere, publica direto projeto e indicador, dá o start em qualquer projeto da área e das áreas de dentro, decide as mudanças que os outros mandaram e **valida** (C7) |
+| **Quem responde pela área** (dono ou substituto, desta área ou de uma área acima; de uma área acima, numa área de dentro com dono próprio, decide como reserva, com confirmação) | A linha da área em `minhas_permissoes` traz `responde` (`papel`: dono ou substituto; `herdado_de`: a área acima de onde vem, ou nada). Se o campo não vier (serviço anterior), `publicar_direto` na área **e** a pessoa é o dono ou o substituto em `responsaveis` (de `contexto_liv_up_listar` da área com `estrutura: true`), nesta área ou herdado de uma área acima (a de cima também decide pelas de dentro) | Tudo: confere, publica direto projeto e indicador, dá o start em qualquer projeto da área e das áreas de dentro, decide as mudanças que os outros mandaram e **valida** (C7) |
 | **Quem propõe** | `propor` na área, sem `publicar_direto` | Confere; a mudança num projeto ou indicador vai para aprovação de quem responde pela área; dá o start só nos projetos em que é dono ou condutor (C5); não valida |
 | **Quem deposita** | `depositar`, sem `propor` | Confere e registra o que achou (C6); o pedido de mudança vai na observação do registro ou numa nota, o caminho oficial de pedir mudança sem propor. Não muda documento nem valida; dá o start só nos projetos em que é dono ou condutor |
 | **Só leitor** | só `ler` | Lê e entende a estratégia. **Não conduz a conferência:** nada do que ele conferir fica guardado. Se é dono ou condutor de um projeto da área, pode dar o start nele (C5), e só isso |
@@ -726,6 +726,11 @@ Validar é tirar a marca `preliminar` da estratégia do ano. Quem não é dono n
    o comentário '<o que a pessoa disse>'?" e, com o sim, `rejeitar`. Mudança aberta em `<area>/estrategia/2027`
    (alguém mandou antes): mostre, peça para decidir primeiro (aprovar ou recusar, com as mesmas perguntas) e só depois
    monte a validação, porque a validação muda o mesmo documento.
+   **Área de dentro com dono próprio (D181):** quem responde por uma área acima decide ali só como reserva. A primeira
+   chamada de `contexto_liv_up_decidir_proposta` vai sempre sem `decidir_como_reserva` nem `so_minhas_areas`; se voltar
+   `confirmacao_necessaria`, diga de quem é a parte, pelo nome, e pergunte literalmente: "Decido também a parte de
+   `<nome>`, como reserva? Ela fica sabendo." Só o "sim" a essa pergunta reenvia com `decidir_como_reserva: true`; um
+   "aprova" anterior não vale. "Não": deixe para quem responde pela área de dentro.
 3. **O que muda na estratégia:** junte o que a pessoa respondeu nesta conversa, o que o registro da conferência
    guarda como `muda` e `sai` (`contexto_liv_up_conferencia` com `ver`, o mais novo de cada item) e, sem o registro ou
    além dele, o que as notas guardaram em "Muda" e "Sai". Mostre a lista e confirme cada item que veio de outra pessoa ("<nome> conferiu que a
@@ -868,6 +873,11 @@ Com o "pode mandar":
    com `aprovar` e o `diff_hash` mostrado. A resposta traz `aprovacoes_pendentes: ["liv-up"]`; se vier
    `publicado: true` (a Liv Up já tinha aprovado), diga que a estratégia está validada e siga para 8.5. Se a pessoa
    disser "depois", a validação fica esperando o ok dela e o da Liv Up; a retomada (C2, item 6) pede o ok de novo.
+   **Área de dentro com dono próprio (D181):** quem responde por uma área acima decide ali só como reserva. A primeira
+   chamada de `contexto_liv_up_decidir_proposta` vai sempre sem `decidir_como_reserva` nem `so_minhas_areas`; se voltar
+   `confirmacao_necessaria`, diga de quem é a parte, pelo nome, e pergunte literalmente: "Decido também a parte de
+   `<nome>`, como reserva? Ela fica sabendo." Só o "sim" a essa pergunta reenvia com `decidir_como_reserva: true`; um
+   "aprova" anterior não vale. "Não": deixe para quem responde pela área de dentro.
    Com o ok dado, diga:
    > Mandei a validação (nº `<N>`) com a sua aprovação. Falta a da Liv Up (`<nome>`): quando ela aprovar, a
    > estratégia é publicada, sem você precisar voltar. Quer esperar aqui enquanto `<nome>` aprova, ou seguimos?

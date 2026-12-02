@@ -168,7 +168,7 @@ estrutura: 4
 ```
 
 Seções, nesta ordem. **No mínimo** entram 1, 2, 3, 6 e 9; as outras entram se o material ou o diretor trouxeram, e
-nunca viram pergunta só para preencher:
+nunca viram pergunta só para preencher (exceto Rituais e Sistemas, perguntados na etapa 5):
 
 1. **O que a área faz:** escopo, onde o trabalho começa e termina, o que é de outra área. Numa área de dentro, a
    primeira frase diz de qual área ela é ("O Departamento Pessoal é uma área de dentro de People & Culture"), com o
@@ -184,7 +184,9 @@ nunca viram pergunta só para preencher:
    (o que ela guarda). Link só para documento já publicado ou que sai na mesma leva; no mínimo, sem link. É o mapa
    de `geral/`: não liste os documentos, o LivupOS lista.
 4. **Quem é quem:** os papéis que decidem e respondem na área, além dos de cima.
-5. **Rituais:** uma linha por ritual: objetivo, quem participa (papéis), cadência, o que se decide nele.
+5. **Rituais:** uma linha por reunião, sempre no formato `- **<nome>** · <cadência> · conduz: <papel> · decide: <o quê>`
+   (as 2 a 5 principais, da etapa 5 ou do material). O formato fixo é o que deixa o time do LivupOS achar a lista para
+   ligar as atas.
 6. **Com quem a área se relaciona:** outras áreas, parceiros e fornecedores (a empresa, nunca a pessoa de contato), e
    o que fica combinado, sem valores.
 7. **Sistemas e apps:** os sistemas da área com link para a ficha em `<area>/sistemas/`, ou o nome sem link, "na
@@ -200,7 +202,8 @@ nunca viram pergunta só para preencher:
    mostrar e marque-as como sugestão para o diretor trocar.
 
 A estratégia e os projetos não têm seção até chegarem (depois do retreat): link para pasta que não existe não entra.
-Se passar de 3 mil tokens, encurte os rituais e os apps antes de cortar perguntas.
+Se passar de 3 mil tokens, encurte o "decide" dos rituais (sem tirar o formato da linha) e os apps antes de cortar
+perguntas.
 
 ## Visão geral da frente
 
