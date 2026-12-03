@@ -294,7 +294,8 @@ na parada 1 e siga assim:
   `glossario-<tema>`); criar uma SEÇÃO nova dentro de `<area>/glossario` pode, inclusive em área no formato antigo;
 - documento que já existe e trata do mesmo assunto é alterado no lugar dele, não duplicado, mesmo fora da raiz fixa;
 - a visão geral existente não ganha `estrutura: 4` (quem marca é a migração), salvo a da área na 3 que já cabe na 4
-  (abaixo);
+  (abaixo); se a área na forma anterior **não tem** visão geral na raiz, a carga cria `<area>/visao-geral` no mínimo,
+  sem o campo `estrutura` (pela mesma razão: quem marca é a migração), e anota isso no plano, seção 1;
 - anote no plano, seção 1, o que está fora da raiz fixa (as pastas da raiz que não são da seção 1), para a migração.
   É o que a migração vai olhar (não fale de "fora da forma" ao diretor).
 

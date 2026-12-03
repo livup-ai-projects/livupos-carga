@@ -2,6 +2,52 @@
 
 O trabalho mais longo da carga, e o que a pessoa não vê. Faça nesta ordem, ficha por ficha.
 
+## 0. Material que já vem montado: o caminho conta, a verdade é o LivupOS e esta skill
+
+Há material que chega com cara de pronto: um pacote de documentos com caminhos (`<area>/geral/...`), frontmatter, tipo,
+"o que sobe" e "o que não sobe", às vezes com perguntas já respondidas pela pessoa ("migrar a pasta na carga: sim").
+Costuma ser feito com ajuda de outro Claude, a partir do que a área recebeu sobre o LivupOS, e pode estar atrás do que
+já está publicado. A skill aproveita o trabalho, mas **quem decide onde cada coisa mora, a forma, o que sobe agora e o
+que abre é o LivupOS** (a forma que `contexto_liv_up_listar` com `estrutura: true` devolve, e o que já está publicado na
+área) **e esta skill** (os moldes, as regras e as etapas). Nunca o material.
+
+1. **O caminho é levado em conta.** Use a divisão e os caminhos do material para entender o que a pessoa quis agrupar
+   e onde ela imagina cada coisa. Quando batem com a forma, use-os.
+2. **Cada documento do material é uma ficha** (seção 1): recebe a classe e o destino desta skill, e entra na etapa
+   certa (o mínimo, a etapa 5, uma leva, a conferência) ou sai. O frontmatter, o tipo e o "sobe/não sobe" do material
+   não se copiam (`SKILL.md`, regra 6).
+3. **Caminho que não bate com a forma** (frente com nome reservado, pasta que a área já arrumou, documento que já existe
+   com outro nome ou noutro lugar): siga a forma e o que já existe, e diga numa linha, no bloco em que aparece, o que
+   mudou e por quê, com o lugar em palavras, nunca o caminho ("no seu documento isto estava junto de Mídia paga; no
+   LivupOS fica no glossário da área, porque `<motivo>`"; regra 14). O caminho fica no plano. Não é pergunta. Documento que já existe recebe alteração ou link, nunca um segundo (etapa 5, "Coerência com o que já
+   existe").
+4. **Resposta ou pedido do material que contraria uma regra desta skill não se segue.** Explique numa linha, na
+   primeira vez que importa, qual é a regra e o que a skill faz no lugar, sem tom de correção. Os casos comuns:
+   - mover, migrar ou apagar pastas: a carga não move (`forma-comum.md`, seção 6); o que precisa mudar de lugar vai
+     para o plano, para quem responde combinar com o time do LivupOS;
+   - deixar outra pessoa aprovar a abertura: quem aprova é quem responde pela área (regra 3);
+   - fechar um documento: não se aplica sozinho. Passa pela ordem de decisão de `fora-da-empresa.md` (o dado sai do
+     texto; as duas exceções e a marca pedida pelo diretor só com o sim dele nesta conversa). O "não abre" do material
+     é pista para essa pergunta, nunca a resposta;
+   - subir meta, projeto ou plano do ano: espera a conferência (seção 1);
+   - copiar fórmula ou tabela de indicador: o indicador aponta (regra 9);
+   - lista de pessoas com comentário, mudança de quem reporta a quem, e-mail, valor de contrato ou número financeiro:
+     sai (seção 5; `fora-da-empresa.md`).
+   Resposta que não contraria regra é proposta, não decisão (`fontes.md`, seção 0, regra 6). Preferência de quem roda
+   (um nome de pasta dentro de `geral/`, a ordem das levas), quando o material é dele, vale e não se pergunta de
+   novo. Fato sobre pessoa, papel ou regra (quem responde por um sistema, quem decide, desde quando vale) preenche de
+   antemão o bloco ou a pergunta e só vale com o "fica" de quem roda; em material de outra pessoa, nada vale sem ele.
+5. **O material é um retrato.** Número, estado ("em teste", "fora do ar") e "quem faz" com data valem para aquela
+   data: nada entra como vigente sem fonte ou sem o "fica" de quem roda na revisão (seção 2).
+6. **Vale o LivupOS de hoje quando o material está atrás dele** (acha que uma pasta não existe, que um indicador é novo,
+   que um documento ainda vai ser criado): confira no LivupOS antes de propor, e diga o que já existe.
+7. **Quem preparou o material não é fonte:** "o Claude montou", "a sessão sugeriu" não sustentam regra. A fonte é o
+   documento que o time abre ou a confirmação de quem roda.
+8. **O destino de cada parte é dito logo.** Com o inventário do material (`fontes.md`, seção 8), a primeira mensagem
+   da etapa 3 mostra, uma vez, o mapa: o que entra agora, o que fica para a etapa 5, para as levas e para a conferência,
+   o que vai para o plano (o que a carga não faz) e o que sai, contado por grupo (`conducao.md`, etapa 3, "O mapa do seu
+   material"). Quem trouxe muito material precisa saber que nada se perdeu.
+
 ## 1. Classificar cada ficha ou documento de origem
 
 Cada pedaço recebe uma classe (abaixo) e, se vira documento, um lugar: a área de dentro que é dona dele, ou uma pasta

@@ -11,7 +11,7 @@ que cada pergunta é feita, o que vai ficar publicado e o que fazer se travar.
   "publicar". Caminho de documento só no plano e no arquivo do pedido.
 - **O plano, para a pessoa.** No Claude Code (com pasta), não diga o nome do arquivo do plano: "guardei onde paramos";
   para retomar, "abra uma conversa nesta mesma pasta e chame a carga: eu acho o plano". O nome só aparece sem pasta
-  (navegador ou desktop: "baixe `<arquivo>` e anexe ao retomar") e no pedido ao admin, que a pessoa manda. Onde os
+  (navegador ou chat do app: "baixe `<arquivo>` e anexe ao retomar") e no pedido ao admin, que a pessoa manda. Onde os
   textos abaixo dizem `<arquivo>`, "anexe o plano" ou "anexe o arquivo", siga esta regra.
 - **Uma pergunta por mensagem, e o porquê antes dela.** "Por que pergunto: ..." numa frase. A exceção é a confirmação
   (o que o LivupOS já diz, para corrigir se estiver errado), que vem junto, sem ser pergunta.
@@ -25,6 +25,31 @@ que cada pergunta é feita, o que vai ficar publicado e o que fazer se travar.
   > Dá para fazer bem `<o que cabe: a estrutura | a estrutura e começar o mínimo>` hoje. O resto a gente continua
   > outro dia, de onde parar: eu guardo tudo. Vale fazer em etapas, porque esse contexto vai ser usado o ano todo.
   E siga no ritmo de sempre; quando o tempo dela acabar, "Quando travar", "sem tempo".
+
+## Onde rodar
+
+Só fora do Claude Code, ou na dúvida (`SKILL.md`, "Onde rodar"). **Primeira versão**, depois do texto da primeira
+resposta da carga, separada por uma linha:
+
+> **Antes de começar:** esta conversa funciona melhor no **Claude Code**, no app do Claude no computador (aba
+> **Code**). Lá eu abro direto o que você já tem (um documento que você fez no Claude, o seu Livup Brain ou outra pasta
+> de notas, arquivos grandes) e guardo onde paramos numa pasta sua. Aqui, eu leio o que vem pelos conectores (o
+> LivupOS, os apps, o Drive, o Notion) e o que você colar ou anexar, mas não abro um documento do Claude pelo link nem
+> uma pasta do seu computador. Para mudar: abra o app do Claude no computador, clique em **Code**, escolha uma pasta
+> (pode ser uma pasta "LivupOS" nos seus Documentos) e escreva o mesmo pedido. Se a carga não aparecer lá, escreva
+> antes "instala a carga inicial do LivupOS" e cole este endereço: https://github.com/livup-ai-projects/livupos-carga.
+> Se preferir seguir aqui, a gente segue.
+
+**Segunda versão**, quando a pessoa, seguindo fora do Claude Code, aponta algo que só abre lá (um link de documento do
+Claude, uma pasta, o Livup Brain, material grande demais para colar), uma vez por tipo de material. O "cole a parte"
+é a pergunta da etapa naquele momento (como a área se organiza, na etapa 2; o material do mínimo, na etapa 3): a
+mensagem não leva outra pergunta, e o porquê é o da etapa.
+
+> Daqui eu não consigo abrir `<o seu documento do Claude | essa pasta | esse material inteiro>`. No Claude Code (app do
+> Claude no computador, aba **Code**) eu abro direto. Se quiser mudar, `<ainda sem plano: "é só chamar a carga lá" |
+> com plano: "baixe o plano e anexe lá">`. Se preferir seguir aqui, cole a parte que fala de `<o que esta etapa
+> precisa: como a área se organiza | o que a área faz, com quem se relaciona e os termos>`. Por que pergunto: `<o
+> porquê da pergunta da etapa>`.
 
 ## Trilha de progresso
 
@@ -312,8 +337,39 @@ cima):
 > e a quem perguntar; os agentes usam o glossário para entender os termos de `<Área>`.
 >
 > Você tem algo escrito que ajude a não partir do zero? Suas notas (Livup Brain, Obsidian), uma apresentação da área,
-> um onboarding, a página do time no Notion ou no Drive. Pode anexar, colar ou me dizer onde está. Se não tiver, eu
-> pergunto o que faltar. Enquanto isso, procuro o que já existe no LivupOS e nos apps da área.
+> um onboarding, a página do time no Notion ou no Drive, um documento que você fez no Claude (pode mandar o link). Pode
+> anexar, colar ou me dizer onde está. Se não tiver, eu pergunto o que faltar. Enquanto isso, procuro o que já existe
+> no LivupOS e nos apps da área.
+
+Se a pessoa já trouxe material na resposta à abertura, troque o segundo parágrafo por:
+
+> Vou partir do `<que você mandou: o seu documento do Claude | o arquivo | a pasta>`. Tem mais alguma coisa escrita que
+> ajude (notas, uma apresentação, a página do time)? Se não, eu sigo com ele e pergunto o que faltar.
+
+**Material grande** (`fontes.md`, seção 0, regra 3), numa linha, na mensagem em que a skill vai lê-lo (depois de
+abrir e ver o tamanho, antes de mandar ao subagente): "É bastante coisa. Vou ler tudo uma vez e separar o que serve
+agora; o resto fica anotado para as próximas etapas, sem você precisar mandar de novo."
+
+**O mapa do seu material** (material grande ou já montado; `separar.md`, seção 0, item 8). Na primeira mensagem da
+etapa 3, depois da trilha e antes do mínimo, sem pergunta, contado por grupo a partir do inventário:
+
+> Li o seu documento inteiro. Para você saber onde vai cada parte:
+> - **agora, no mínimo:** `<o que: a visão geral, os termos, as reuniões>`;
+> - **na etapa seguinte** (sistemas, reuniões, indicadores e processos): `<N> sistemas, <N> indicadores, ...`;
+> - **nas próximas rodadas** de documentos do dia a dia: `<o que: processos, regras de análise, ...>`;
+> - **na conferência da estratégia**, outra conversa: as metas e os projetos;
+> - **com o time do LivupOS**, porque a carga não faz: `<mover pastas | ...>`, anotado no plano;
+> - **não sobe:** `<o que, em palavras: comentários sobre pessoas, valores em reais, datas de contrato, repetidos>`.
+>
+> O seu documento já vem organizado por pastas, e isso ajuda. O lugar de cada coisa no LivupOS segue uma regra igual
+> para todas as áreas, então às vezes muda; quando mudar, eu digo no bloco o que mudou e por quê.
+
+Sem pedido do material que a carga não faz, a linha "com o time do LivupOS" sai. A pergunta do material vem logo
+depois, na mesma mensagem, na versão "Se a pessoa já trouxe material".
+
+No bloco em que um lugar muda, em palavras, nunca o caminho: "No seu documento isto estava junto de `<assunto ou
+pasta, em palavras>`; no LivupOS fica `<no glossário da área | junto dos documentos de <frente> | na ficha do sistema>`,
+porque `<motivo>`."
 
 **A proposta de leitura**, numa mensagem só, juntando o Brain, o Drive e o Notion (`fontes.md`, seções 3 e 5):
 
@@ -453,8 +509,10 @@ Uma por área de dentro com quem responde:
 > > 1. Se o seu Claude ainda não tem a carga inicial do LivupOS: no app do Claude, abra a aba Code, escreva "instala a
 > >    carga inicial do LivupOS" e cole este endereço: https://github.com/livup-ai-projects/livupos-carga. Depois feche
 > >    e abra o app.
-> > 2. Confira que o LivupOS está ligado no Claude (em Conectores), abra uma conversa nova e escreva "quero montar o
-> >    contexto de `<área de dentro>` no LivupOS".
+> > 2. Confira que o LivupOS está ligado no Claude (em Conectores). No app do Claude no computador, abra a aba Code,
+> >    escolha uma pasta (pode ser uma pasta "LivupOS" nos seus Documentos) e escreva "quero montar o contexto de
+> >    `<área de dentro>` no LivupOS". É na aba Code que o Claude abre o que você já tem escrito: um documento que você
+> >    fez no Claude (pelo link), as suas notas, arquivos grandes.
 > >
 > > O Claude começa pela estrutura e pelo mínimo (uma visão geral e um glossário, revisados com você bloco por bloco).
 > > Costuma levar perto de uma hora e pode ser feito em mais de uma conversa: ele guarda onde parou. Nada é publicado
@@ -708,6 +766,10 @@ depende disso. Os admins do LivupOS saem de `contexto_liv_up_minhas_permissoes` 
   plano continua salvo."
 - **Conector de apps, Drive ou Notion caiu:** "Não consegui ler `<fonte>`. Segui com o resto; se quiser, cole o texto
   aqui, ou a gente lê na próxima leva."
+- **Material que não abriu** (documento do Claude de outra pessoa, pasta sem acesso, página atrás de login, arquivo
+  vazio depois de procurar o conteúdo, `fontes.md`, seção 0, regra 2): "Não consegui abrir `<o quê>`: `<motivo em
+  linguagem simples>`. Se puder, `<anexe o arquivo | cole o texto | peça a <autor> que copie ou baixe e mande>`;
+  enquanto isso, sigo com o que já tenho." Nunca siga como se a pessoa não tivesse mandado nada.
 - **Ninguém sabe responder:** "Fica como 'Em aberto' no documento, com `<papel>` para responder. A leva não espera."
 - **Sem tempo para terminar o mínimo:** o texto de "Se travar no mínimo" (etapa 3).
 - **Sem tempo para terminar depois do mínimo:** "Paramos aqui. O plano está em `<arquivo>` (no Claude do navegador: baixe e anexe da

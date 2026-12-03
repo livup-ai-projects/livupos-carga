@@ -54,6 +54,14 @@ mostrado de novo e publicado com o ok dado ali.
 | Fonte | Quem abre | O que tem | Para quê (mínimo / leva seguinte / não sobe) |
 |---|---|---|---|
 
+### 4a. Inventário do material (só com material grande ou já montado)
+
+Fonte como veio (link do documento do Claude, pasta, arquivo): <...>. Lido em <AAAA-MM-DD>, por inteiro, uma vez.
+Nenhum dado de pessoa aqui (`fontes.md`, seção 0, regra 3).
+
+| Pedaço (nome no material) | Classe | Destino (mínimo / etapa 5 / leva / conferência / plano / corte) | Motivo do corte |
+|---|---|---|---|
+
 ## 5. Sistemas, reuniões, opcionais e levas seguintes
 
 Sistemas (etapa 5): <perguntado em AAAA-MM-DD | "depois": perguntar na próxima conversa>.
