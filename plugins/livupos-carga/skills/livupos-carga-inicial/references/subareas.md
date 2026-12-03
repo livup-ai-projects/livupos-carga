@@ -119,20 +119,29 @@ Depois do "está certo?" da árvore (parada 2), para as áreas de dentro **novas
    - `provisorias` com a pessoa: "`<nome>` ainda não entrou no LivupOS: o papel vale no primeiro login dela";
    - recusada: o motivo em linguagem simples (tabela abaixo), e ela vai no pedido ao admin, em "Criar e abrir".
 6. **Troca de quem responde numa área de dentro que já existe** (pessoa que não está mais ativa, responsável herdado
-   que o diretor quer próprio; o substituto vazio, inativo ou igual a quem responde é do item 7), só quando quem roda responde ou substitui pela área
+   que o diretor quer próprio, ou a área de dentro que já existe com o próprio diretor como dono, que o admin criou
+   assim provisoriamente; o substituto vazio, inativo, igual a quem responde ou herdado da área de cima é do item 7),
+   só quando quem roda responde ou substitui pela área
    de cima dela (por exemplo, o diretor rodando a carga da diretoria ou da área de dentro): a mesma conferência (só
    aquela área), o efeito ("a partir de agora, quem aprova em `<área de dentro>` é `<nome>`; `<nome de antes>` deixa
    de aprovar lá") e o ok; então `contexto_liv_up_definir_dono` com `area`, `owner`, `substituto` (repita o atual
-   para mantê-lo: omitir deixa sem substituto), o `motivo` e a `intencao`, sem dado de pessoa. Quando quem roda é o
+   para mantê-lo: omitir deixa sem substituto; o herdado da área de cima não se repete, porque quem escolhe o
+   substituto da área de dentro é quem passa a responder, pelo item 7; nem a própria pessoa indicada, porque são
+   pessoas diferentes), o `motivo` e a `intencao`, sem dado de pessoa. Com o diretor como dono, a skill pede o nome
+   (`conducao.md`, etapa 2, "Já existe, com você respondendo"); "não sei" ou "depois" é resposta: a área segue com
+   ele, vira pendência no plano e nunca trava a carga. Quando quem roda é o
    próprio responsável ou substituto da área que está sendo montada, sem decidir a de cima (a diretoria, ou quem
    responde por uma área de dentro rodando a carga dela), a troca de **quem responde** não se faz daqui: vai ao pedido
    ao admin (seção 4) ou, numa área de dentro, numa mensagem pronta para quem responde pela área de cima.
 7. **Quem responde troca o próprio substituto** (D181): quando quem roda é quem responde pela área (a diretoria ou a
    área de dentro) e quer indicar, trocar ou tirar o substituto, `contexto_liv_up_definir_dono` na área dele, com
    `owner` = ele mesmo (o atual), `substituto` = o novo (ou omitido, para tirar), `motivo` e `intencao`. Antes,
-   explique o que quem substitui pode (seção 2) e peça o ok. Quando quem roda é o substituto, ele não troca o
-   próprio papel: entregue uma mensagem pronta para quem responde. A área da Liv Up é exceção: o substituto dela é do
-   admin.
+   explique o que quem substitui pode (seção 2) e peça o ok. Vale para o substituto vazio, inativo, igual a quem
+   responde ou **herdado da área de cima** (`herdado_de` preenchido): neste, quando quem roda é quem responde pela
+   área de dentro, a skill pede que ele indique o próprio substituto (`conducao.md`, etapa 1, "Responsável
+   herdado"); "não sei" ou "depois" é resposta: o herdado segue e vira pendência no plano. Quando quem roda é o
+   substituto, ele não troca o próprio papel: entregue uma mensagem pronta para quem responde. A área da Liv Up é
+   exceção: o substituto dela é do admin.
 
 **Quando a plataforma recusa** (a mensagem diz o que fazer; diga em linguagem simples e siga com as outras):
 

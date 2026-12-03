@@ -87,10 +87,22 @@ sublinhado viram espaço, e cada palavra começa com maiúscula, menos de, da, d
   com a conferência e o ok (`subareas.md`, seção 3, item 6); senão (a diretoria, ou quem responde pela área de dentro
   rodando a carga dela), entra no pedido ao admin ou numa mensagem pronta para quem responde pela área de cima. Se é quem
   responde pela diretoria, o pedido sai com "quem responde não está mais ativo: decide o admin".
-- **Responsável herdado** (`herdado_de` preenchido; cada papel herda por conta própria; só numa área de dentro): diga
-  por papel, sem pergunta: "`<área>` ainda não tem `<quem responda | quem substitua>` próprio; hoje é quem
-  `<responde | substitui>` por `<área de cima>`: `<nome ou você>`." Se quem roda decide a área de cima e quer alguém
-  próprio, a troca é na etapa 2, com a conferência e o ok (`subareas.md`, seção 3, item 6); senão, como no caso acima.
+- **Responsável herdado** (`herdado_de` preenchido; cada papel herda por conta própria; só numa área de dentro), por
+  papel:
+  - **Quem responde herdado:** diga, sem pergunta: "`<área>` ainda não tem quem responda próprio; hoje é quem responde
+    por `<área de cima>`: `<nome ou você>`." Se quem roda decide a área de cima e quer alguém próprio, a troca é na
+    etapa 2, com a conferência e o ok (`subareas.md`, seção 3, item 6); senão, como no caso acima.
+  - **Quem substitui herdado, e quem roda é quem responde pela área de dentro** (o `dono` dela, sem `herdado_de`):
+    peça que ele indique o próprio substituto: "`<área>` ainda não tem quem substitua próprio; hoje quem substitui é
+    quem substitui por `<área de cima>`: `<nome>`. Quem você indica para te substituir aqui? Por que pergunto: quem
+    substitui fala em seu nome na área a qualquer hora, e é quem segura o que espera quando você não está; quem
+    escolhe essa pessoa é você." Com um nome, o caminho é o de quem responde troca o próprio substituto (`subareas.md`,
+    seção 3, item 7: o que quem substitui pode, e o ok). "Não sei" ou "depois" é resposta: o herdado segue, vira
+    pendência no plano (seção 1) e a carga continua, sem perguntar de novo nesta conversa. Se o herdado é ele mesmo,
+    é o caso da mesma pessoa nos dois papéis, abaixo.
+  - **Quem substitui herdado, e quem roda é outra pessoa** (quem substitui, ou quem decide a área de cima): diga, sem
+    pergunta: "`<área>` ainda não tem quem substitua próprio; hoje é quem substitui por `<área de cima>`: `<nome ou
+    você>`. Quem escolhe é quem responde por `<área>`."
 - **A mesma pessoa nos dois papéis:** "Pelo LivupOS, você está nos dois papéis desta área. Quem pode te substituir?
   Por que pergunto: quem substitui fala em seu nome na área a qualquer hora, e é quem segura o que espera quando você
   não está." Quem responde indica o próprio substituto (`subareas.md`, seção 3, item 7).
@@ -150,6 +162,21 @@ Se a área já tem áreas de dentro no LivupOS, sem perguntar: "No LivupOS, `<Á
 substitui `<nome>`); se algo aqui estiver errado, me diga." Área de dentro sigilosa que já existe: "só quem tem acesso
 a ela lê; isso não muda com a carga". Nada a perguntar: vá direto à tabela.
 
+**Já existe, com você respondendo** (área de dentro que já existe e cujo `dono` é quem roda, gravado nela ou herdado; o
+admin às vezes cria assim, provisoriamente): não está resolvida. Na pergunta da tabela, antes dela, diga e peça:
+
+> No LivupOS, `<áreas de dentro>` já `<existe | existem>`, mas hoje quem responde por `<ela | elas>` é você mesmo.
+> Quem vai liderar `<ela | cada uma>` no seu lugar? Por que pergunto: quem responde por uma área de dentro aprova o
+> que muda nela e é avisado do que está esperando; com você ali, tudo de `<ela | elas>` cai na sua mesa, junto com o
+> de `<Área>`.
+
+A linha dela na tabela vem com "você, por enquanto" (e o gestor da plataforma, se houver um além de você, como
+sugestão). Com um nome, ele aparece na árvore da parada 2 como "responde: `<nome>` (hoje: você)", e a troca vem depois
+da árvore: a conferência daquela área, o efeito e o ok, e então `contexto_liv_up_definir_dono` repetindo o substituto
+(`subareas.md`, seção 3, item 6). "Não sei" ou "depois" é resposta: ela segue com você, vira pendência no plano
+(seção 2: "falta quem responde no lugar de `<nome>`"), e a carga continua, sem perguntar de novo nesta conversa; na
+etapa 4 ela fica sem mensagem, como a área de dentro sem quem responde.
+
 **Quem responde e quem substitui** (uma pergunta só, com a tabela já preenchida com o que se sabe):
 
 > Então ficam `<N>` áreas de dentro: `<nomes>`. `<Se há frente: "<Pedaço> fica como um assunto de <Área> mesmo, sem
@@ -168,6 +195,7 @@ a ela lê; isso não muda com a carga". Nada a perguntar: vá direto à tabela.
 > | Área de dentro | Quem responde | Quem substitui |
 > |---|---|---|
 > | `<nome>` | `<nome> (gestor na plataforma)` ou vazio | `<o que o LivupOS já tem>` ou "quem responde indica" |
+> | `<nome>` (já existe) | "você, por enquanto: quem lidera?" | `<o que o LivupOS já tem>` |
 
 **Na dúvida** se um pedaço é área de dentro (alguém executa, mas não fica claro se responde por ele), uma pergunta:
 

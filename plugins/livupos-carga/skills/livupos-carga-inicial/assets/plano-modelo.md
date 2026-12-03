@@ -10,6 +10,7 @@ anterior, sem migrar | desconhecida (<versão n>), não publicar>
 ## 1. Área
 
 - Quem responde: <nome> · Quem substitui: <nome> · Quem roda: <nome>
+- Pendência de quem roda (só se houver): <"indicar o próprio substituto (hoje herdado de <área de cima>)">
 - Já existe na área: <lista curta, ou "nada">
 - Aberta para a empresa hoje: <sim / não / não sei>
 - Estratégia 2027: <publicada, preliminar | validada | não publicada> · Versão oficial: <sim | não> (a linha `> Fonte:`
@@ -32,6 +33,9 @@ Pedido ao admin, só do que sobra (`references/subareas.md`, seção 4): `areas-
 Estado: <não há | entregue em AAAA-MM-DD>
 
 Mensagens às áreas de dentro: <entregues em AAAA-MM-DD | esperam o mínimo>
+
+Pendências (só se houver): <"<área de dentro>: falta quem responde no lugar de <nome>" (já existia com quem roda
+como dono)>
 
 ## 3. O mínimo
 

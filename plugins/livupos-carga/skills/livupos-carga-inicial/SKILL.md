@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-02.7"
+  versao: "2026-12-03.1"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -217,7 +217,8 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
 etapa 1) confirma a área, quem responde e quem substitui (o que o LivupOS diz, com o porquê dos dois papéis, sem ser
 pergunta: "se algo estiver errado, me diga"), o que já existe, se for o caso, e traz a primeira pergunta da etapa 2
 que ainda faltar (item 2 abaixo). Quando falta um dos dois papéis (nulo, inativo, a mesma pessoa nos dois, área vazia
-sem `responsaveis`), a pergunta da mensagem é essa, e a da etapa 2 vem na mensagem seguinte.
+sem `responsaveis`, ou o substituto herdado da área de cima quando quem roda responde pela área de dentro), a pergunta
+da mensagem é essa, e a da etapa 2 vem na mensagem seguinte.
 
 ## Etapa 2: as áreas de dentro
 
@@ -228,7 +229,14 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
 1. **O que já se sabe, antes de perguntar de novo.** Três lugares, só leitura:
    - a resposta do diretor à abertura (os pedaços que ele disse);
    - `estrutura.responsaveis.subareas` no LivupOS (áreas de dentro que já existem, com quem responde e quem substitui);
-     não mostra área sigilosa que quem roda não lê: lista vazia não prova que não há;
+     não mostra área sigilosa que quem roda não lê: lista vazia não prova que não há. **Área de dentro que já existe com
+     quem roda como dono** (o `email` do `dono` dela igual ao de quem roda, gravado nela ou herdado; o admin às vezes
+     cria assim, provisoriamente) não está resolvida: diga que ela já existe e que hoje ele mesmo responde por ela, e
+     peça quem vai liderar no lugar dele, com o porquê (quem responde aprova o que muda na área e é avisado do que
+     espera), na pergunta do item 3 (`conducao.md`, etapa 2, "Já existe, com você respondendo"). Com um nome, a troca
+     segue `subareas.md`, seção 3, item 6 (a conferência daquela área, o efeito e o ok, depois
+     `contexto_liv_up_definir_dono` repetindo o substituto). "Não sei" ou "depois" é resposta: a área segue com ele,
+     vira pendência no plano (seção 2) e nunca trava a carga;
    - a **divisão da plataforma de apps** (`list_areas` do conector da plataforma): as áreas cujo `parent` é a área da
      diretoria (case pelo `path`, pela `descricao` e pelos `gestores`, porque o nome da plataforma nem sempre é o do
      LivupOS), cada uma com `descricao` e `gestores`. Quem é gestor ali além do diretor é o candidato natural a
@@ -392,7 +400,8 @@ Só depois do mínimo publicado. Quem manda as mensagens é o diretor; a skill s
    e que, assim que ele criar, o diretor chama a carga com "mensagens das áreas de dentro" (`conducao.md`, etapa 4).
    A área de dentro criada que nasceu fechada recebe a mensagem do mesmo jeito: fechada só quer dizer que a empresa
    ainda não lê.
-4. **Sem quem responde:** sem mensagem; diga numa linha que ela fica com o diretor até alguém assumir.
+4. **Sem quem responde** (ou ainda com o próprio diretor como dono, a pendência do item 1 da etapa 2): sem mensagem;
+   diga numa linha que ela fica com o diretor até alguém assumir.
 
 **Pedido "mensagens das áreas de dentro"** (o diretor voltando depois que o admin criou as que faltavam): sem a abertura literal. Faça
 a etapa 1 (itens 1 e 2: quem roda responde ou substitui na diretoria) e vá direto a esta etapa, itens 1 a 4. Se o
