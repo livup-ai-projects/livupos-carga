@@ -41,11 +41,12 @@ pasta do Drive).
    sistema em si): link para o que existe e o sistema vai para a lista do item 3.
 3. **Não existe:** vai para a lista "o que falta fora da área": nome, definição curta, onde mora (sistema,
    tabela ou planilha), de que documento da área veio, quem conhece (papel). Métrica que não está na camada semântica
-   do BigQuery entra na mesma lista, marcada "métrica, para o catálogo de Dados".
+   do BigQuery entra na mesma lista, marcada "métrica, para o catálogo de Dados"; a parecida (um termo do catálogo com
+   outro recorte ou outro denominador) também, com o termo mais próximo e a diferença.
    A lista entra sempre como **uma nota da área** (`origem.ref`: `carga-inicial/<area>/o-que-falta-fora-da-area`),
    mostrada antes de publicar a leva. A skill não propõe nada noutro espaço: uma proposta lá chega a outro owner, e a carga só fala
-   com quem está rodando. No fechamento, sugere ao owner levar a lista a tech (as fichas dos sistemas) e ao catálogo de
-   Dados.
+   com quem está rodando. No fechamento, sugere ao owner levar a lista a tech (as fichas dos sistemas) e entrega a
+   mensagem pronta ao time de Dados com as métricas fora do catálogo (`conducao.md`, fechamento), que o owner manda.
 4. A área não tem ontologia: não escreva nada de ontologia na área, nem um documento que descreva sistema de tech,
    tabela ou integração. Sistema
    da área tem documento, mas só a parte humana (para que serve, quem usa, quem cuida), nunca a estrutura.

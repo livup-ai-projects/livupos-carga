@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-03.3"
+  versao: "2026-12-03.4"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -118,7 +118,10 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    pelo título; se o diretor colar, o dado não se repete na conversa, no plano nem no documento.
 9. **O indicador aponta, não copia, e a meta só entra na estratégia.** O documento do indicador traz a definição em uma
    ou duas linhas e de onde vem o número (`references/moldes.md`, Indicador); a conta mora no catálogo de Dados; a meta
-   mora na estratégia do ano (publicada pelo time central e conferida na conferência da área).
+   mora na estratégia do ano (publicada pelo time central e conferida na conferência da área). **O lugar de toda
+   métrica de área é o catálogo do time de Dados:** a que está fora dele não trava nada, mas vai na mensagem pronta ao
+   time de Dados, e o indicador só aponta para um termo do catálogo com a mesma conta e o mesmo recorte, nunca pelo
+   nome.
 10. **Antes de toda ação com efeito, diga o efeito em linguagem simples e espere o ok.** Criar área de dentro, trocar
     quem responde por ela, publicar, entregar o pedido ao admin, depositar nota, registrar o resultado: diga o que acontece, quem passa a ver, quem passa a decidir e como se
     desfaz. Os textos estão em `references/conducao.md` e `references/subareas.md`. Se a pessoa responder sem ter
@@ -521,7 +524,12 @@ são quatro assuntos, uma pergunta curta de cada vez, e o diretor responde o que
   documento de indicador do mesmo jeito, com a `definicao` tirada de lá (a linha de fonte cita o documento), sem
   perguntar a definição de novo; o termo do glossário passa a apontar para o indicador, e o documento de `geral/` também:
   troca a cópia da definição pelo link (alteração dele, com o ok, na mesma leva; regra 9). Para cada número novo, a definição em uma ou duas linhas e de onde vem o
-  número (`moldes.md`, Indicador), com a busca no catálogo de Dados. O id do termo do catálogo é opcional.
+  número (`moldes.md`, Indicador), com a busca no catálogo de Dados: a ficha da candidata (fórmula, unidade,
+  granularidade, filtros) comparada com a definição, nunca só o nome. O id do termo do catálogo é opcional. Antes de
+  publicar a leva com indicadores, o líder vê as fontes juntas numa tabela (indicador, de onde vem o número, no
+  catálogo?, quem vai ler) e responde uma pergunta só, o ok explícito: "Se faz sentido, posso publicar?" (`conducao.md`,
+  etapa 5). Toda métrica fora do
+  catálogo, inclusive as de app, planilha e "eu informo", vai na mensagem ao time de Dados, no fechamento.
 - **Processos (opcional, leve):** se há algum processo do time que o diretor queira detalhar, de preferência o que
   muita gente pergunta como funciona ou que costuma dar erro. Não é obrigatório. O que ele citar entra no plano como o
   primeiro documento da leva seguinte (molde "Processo e regra"), feito hoje ou noutra conversa, como ele preferir.
@@ -597,7 +605,9 @@ Confira você mesmo o checklist de `references/conducao.md` (fechamento). ⏸ Mo
   que difere da estratégia publicada, para a conferência da área (etapa 1, item 5);
 - se a área tem a estratégia 2027 preliminar (etapa 1, item 5): uma linha dizendo que a conferência dela é uma conversa
   à parte, que qualquer pessoa da área pode conduzir por partes ("quero conferir a estratégia de <área>");
-- as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento).
+- as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento);
+- a mensagem ao time de Dados, pronta para ele mandar, se alguma métrica ficou fora do catálogo (`conducao.md`,
+  fechamento: o "para quem" sai do LivupOS na hora; sem achar ninguém, "o time de Dados").
 
 Termine com duas mensagens, uma pergunta em cada (`conducao.md`, fechamento): o efeito de registrar o resumo da carga (sem nome de pessoa, visto pelo time do LivupOS)
 e a data da próxima conversa. Com o ok, `contexto_liv_up_registrar_resultado` (sem nome de pessoa nem dado sensível).
@@ -620,7 +630,10 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
 3. **C3, o recorte:** tudo, um objetivo, uma lista ou "os que são meus". Em área grande, ofereça passar cada pedaço a
    quem é dono dele, com a mensagem pronta, e diga quem precisa conferir o resto.
 4. **C4, item a item:** a estratégia (objetivos, pilares, "Em aberto"), cada meta, cada indicador e cada projeto.
-   Antes de cada pergunta, o que é aquilo e de onde veio. "Segue, muda ou sai", com o efeito antes do ok.
+   Antes de cada pergunta, o que é aquilo e de onde veio. "Segue, muda ou sai", com o efeito antes do ok. Em cada
+   indicador, a skill confere o catálogo antes de perguntar (o termo que ele já aponta, ou a candidata) e só aponta com
+   a mesma conta e o mesmo recorte, com o efeito e o ok daquele indicador; no fim dos indicadores de cada objetivo, a
+   tabela das fontes, só uma leitura de volta, que não grava nada (5.3).
    Os apps e sistemas da área são um pedaço próprio (5.5): a triagem dos apps core da plataforma e os sistemas de que a
    área depende, com a ficha pelo molde de sempre.
 5. **C5, o start dos projetos:** a primeira pergunta é a lista dos projetos em que o dono é quem responde pela área,
@@ -631,14 +644,17 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
 7. **C7a, o que desta área pode abrir:** só quem responde pela área. A skill varre a estratégia, os projetos e os
    indicadores por critérios genéricos (pessoas e cargos, terceirização, contrato e termos de parceiro, margem e preço
    por cliente nomeado, financiamento e dívida, jurídico e regulatório, divergência entre líderes, decisão ainda não
-   comunicada) e mostra cada candidato, um por vez: abre, é reescrito ou fica restrito.
+   comunicada) e mostra cada candidato, um por vez: abre, é reescrito ou fica restrito. O número registrado de cada
+   meta abre junto com a área e não se apaga: antes da varredura, a skill lê os números das metas que podem ficar
+   restritas (8.2).
 8. **C7, validar:** só quem responde pela área, e nunca pela conta de um admin com acesso total (publicaria sem a
    segunda chave: a skill detecta e alerta). Uma mudança só na estratégia do ano tira o `preliminar` e as marcas de
    versão provisória, leva o que mudou nas metas e o que ficou restrito, reescreve o "Em aberto" (obrigatório) e leva
    a justificativa padrão, curta. Aprovação: primeiro a Liv Up, depois a área, que publica.
 9. **C7b, o manifesto:** os caminhos que abrem e os que ficam restritos, guardado numa nota restrita, e o pedido
    pronto ao admin, que é quem troca o sigilo. Área sigilosa: a abertura depende do admin maior.
-10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
+10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo e, se algum indicador
+    ficou fora do catálogo, a mensagem ao time de Dados.
 
 Antes do start, a skill lê se o acompanhamento de projetos está ligado; desligado, a conferência segue, o start fica
 pendente (no "Em aberto" e no registro) e se faz depois, numa conversa curta, sem conferir de novo. Conector antigo (sem a ferramenta de registro

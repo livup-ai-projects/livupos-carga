@@ -417,6 +417,9 @@ Toda resposta é uma de três:
   no fecho) e, com o ok, arquive (`contexto_liv_up_propor_mudanca` com `arquivar` e o `revisao_base_id`) ou, na
   estratégia, guarde para o fecho.
 
+**Quando o indicador é gravado:** com o ok do "muda" ou do "sai" dele, dado depois do efeito daquele indicador; a
+tabela das fontes (5.3) não grava nada.
+
 "Não sei" é resposta: vira uma linha do "Em aberto" (C7), com quem responde e até quando. Pergunte as duas coisas só
 se a pessoa não disser; se ela não souber, quem responde é quem responde pela área e o prazo é a revisão de fevereiro
 de 2027, e diga que é o padrão.
@@ -481,6 +484,70 @@ Contexto: a `definicao` em uma frase, de onde vem o número (`fonte` e a linha "
 (`periodicidade` ou a linha "Frequência"). `fonte: a_confirmar` e "Frequência: a confirmar" são o que falta: pergunte
 de onde vem o número e com que frequência ele sai. O indicador aponta, não copia (regra 9): a conta fica no catálogo
 de dados; o documento diz a definição e a origem.
+
+**Quando o indicador é gravado:** com o ok do "muda" ou do "sai" dele, dado depois do efeito daquele indicador; a
+tabela das fontes (5.3) não grava nada.
+
+**O catálogo, antes de perguntar.** O lugar de toda métrica de área é o catálogo do time de Dados. Métrica fora dele,
+ou sem o mapeamento, merece atenção: a conta pode estar numa planilha só, ou haver duas versões. Isso não trava a
+conferência, e o resto da regra de fonte segue igual; levar a métrica para o catálogo é o caminho. **Nunca aponte pelo
+nome:** dois termos com o mesmo nome podem dividir por coisas diferentes. A comparação é sempre a ficha do catálogo (a
+fórmula, a unidade, a granularidade e os filtros implícitos: um canal, um tipo de cliente, uma regra de atribuição)
+contra a `definicao` e o recorte do indicador.
+
+**Indicador que já aponta para o catálogo** (`fonte: catalogo` com o id em `catalogo`): leia a ficha do id em
+`get_business_metrics` e compare. Mesma conta e mesmo recorte: uma linha no contexto ("Aponta para `<termo>` no
+catálogo, com a mesma conta."), sem pergunta à parte. Diferente (outra conta ou outro recorte): mostre a diferença em
+uma linha e ofereça o "muda" (outra fonte, ou outro termo com a mesma conta), com o efeito e o ok de C4.
+
+**Indicador sem `fonte: catalogo` com o id:**
+
+1. Procure em `get_business_metrics` pelo nome e pelos sinônimos (os do documento e os do glossário da área).
+2. Leia a ficha de cada candidata e compare com a `definicao` e o recorte do indicador.
+3. **Mesma conta e mesmo recorte:** numa mensagem própria, antes do "segue, muda ou sai?", a candidata e o efeito de
+   apontar, com uma pergunta só:
+   > No catálogo do time de Dados há `<termo>`: `<o que a ficha diz, numa linha>`. É a mesma conta de `<indicador>`,
+   > com o mesmo recorte`<; a diferença: <...>>`. Apontar para ele muda o indicador: `fonte: catalogo` e o termo na
+   > linha "De onde vem o número". `<Quem responde pela área: "Publica na hora, em seu nome." | quem propõe: "Vai para
+   > a aprovação de <nome>; até lá, o documento continua como está." | quem só deposita: "Você não muda o indicador: o
+   > seu sim fica só na observação do registro da conferência, para <nome> levar.">` Posso apontar? Por que pergunto:
+   > com o número no catálogo, ninguém refaz a conta nem fica com duas versões.
+   O sim é o ok do "muda" daquele indicador (C4): a mudança leva `fonte: catalogo` e `catalogo: <term_id>`. Quem só
+   deposita não muda o indicador: o sim vai só para a `observacao` do registro (C6), e a skill diz isso na pergunta.
+   Depois do sim, a pergunta seguinte é só: "Mais alguma coisa muda ou sai em `<indicador>`?". Com o não, nada muda: o
+   indicador fica com a fonte de hoje e entra na lista do time de Dados, com o termo.
+   **Em bloco** ("Segue tudo deste bloco"), as candidatas de mesma conta e mesmo recorte vão numa coluna da tabela do
+   bloco, e a pergunta "Aponto estes `<N>` para o catálogo?", com o efeito, vem numa mensagem própria, depois das
+   respostas do bloco. **Nunca aponte por omissão:** só aponta o que recebeu o sim.
+4. **Outro recorte ou outro denominador:** não aponta, e não é pergunta. Uma linha: "No catálogo há `<termo>`,
+   parecido, mas `<a diferença>`: não é o mesmo número. `<Indicador>` segue com a fonte de hoje e vai na mensagem ao
+   time de Dados, para criar o recorte."
+5. **Nenhuma candidata:** o indicador fica com a fonte de hoje e entra na lista do time de Dados.
+6. Sem o conector de BigQuery: a fonte de hoje, e o indicador entra na lista "conferir no catálogo".
+
+Toda métrica fora do catálogo entra na lista do time de Dados, inclusive as de app, planilha e `dono_informa`. A lista
+vai no registro da conferência (C6, na `observacao` do item: "fora do catálogo" ou "parecido com `<termo>`: `<a
+diferença>`") e sai no fecho como a mensagem ao time de Dados (C8).
+
+**A tabela das fontes, no fim dos indicadores de cada objetivo.** Depois do último indicador do objetivo, antes dos
+projetos daquele objetivo e antes do registro dele (C6), uma leitura de volta. Ela não tem efeito e não grava nada:
+
+> Os indicadores de "`<objetivo>`", como ficaram:
+>
+> | Indicador | De onde vem o número | No catálogo? | Quem vai ler |
+> |---|---|---|---|
+> | `<nome>` | `<o catálogo de Dados (<termo>) \| a consulta salva \| o app <nome> \| a planilha <onde> \| <papel> informa>` | `<sim: <termo> \| parecido: <termo>, que <a diferença> \| não>` | `<a empresa toda \| quem é da área; a empresa toda quando <Área> abrir \| quem é da área>` |
+>
+> `<Se há parecido ou não:>` Os `<N>` que não estão no catálogo vão na mensagem ao time de Dados, no fim da conversa.
+>
+> Faz sentido? Se algo estiver errado, me diga qual.
+
+"De onde vem o número" é o que o documento aponta, com as respostas desta conversa. "Quem vai ler" sai de
+`aberta_para_a_empresa` (do `listar` com `estrutura: true`) e do sigilo do documento: área aberta e documento sem
+restrição, "a empresa toda"; área ainda fechada, ou documento ainda restrito à espera da abertura (o normal na
+conferência, 8.2), "quem é da área; a empresa toda quando `<Área>` abrir"; documento que fica fora da empresa
+(`fora_da_empresa: true`), "quem é da área". Um "não" (ou "este está errado") vira um "muda" normal daquele
+indicador, com o efeito e o ok dele (C4).
 
 ### 5.4 Cada projeto
 
@@ -761,6 +828,21 @@ decide, item por item, o que pode abrir. Só ele(a) decide; quem propõe pode ap
 decida as mudanças que estão esperando aprovação (8.1, item 2): o que for aprovado ou recusado muda o texto que se
 varre aqui.
 
+**O realizado das metas abre junto.** O número registrado de cada meta, período a período
+(`contexto_liv_up_acompanhar_meta`), é lido por quem lê a estratégia: quando a área abre, os números registrados abrem
+junto. Diga isso numa linha, sem pergunta nova. O número registrado fica ligado ao documento em que foi registrado e
+não se altera nem se apaga: mover a meta para `<area>/estrategia/2027-restrito` não o leva junto. Por isso, antes da
+varredura, para cada meta que pode ficar restrita (a que cai num critério abaixo: caixa, margem, pessoas), leia os
+números registrados (`contexto_liv_up_acompanhar_meta`, operação `ver`):
+
+- **Sem número registrado:** vale a escolha "fica restrito: um trecho ou uma meta da estratégia" da tabela abaixo, e o
+  registro dos números passa a ser feito no documento restrito. Se dá para registrar números na meta depois que ela
+  foi para o restrito, a skill não sabe: diga "confirme com o admin do LivupOS".
+- **Com número registrado:** no candidato dessa meta, diga que os `<N>` números já registrados abrem junto com a área e
+  não podem ser apagados, mesmo que a meta vá para o restrito. As saídas, na mesma pergunta do candidato: abrir como
+  está, manter `<Área>` fechada por enquanto, ou falar com o admin do LivupOS antes de decidir. Não prometa outra
+  saída.
+
 **Varredura.** Leia os documentos da área: `<area>/estrategia/2027` inteiro (cabeçalho, texto, tabelas, "Em aberto" e
 "Datas combinadas no retreat"), cada visão geral em `<area>/projetos/` e cada documento em `<area>/indicadores/` (e os
 das áreas de dentro sem estratégia própria, seção 10). Procure trechos que caem num destes critérios. Os critérios são
@@ -794,6 +876,19 @@ identificável não é escolha: sai do texto, aberto ou não (regra 8).
 | **Fica restrito: um trecho ou uma meta da estratégia** | O trecho, ou a meta inteira (cabeçalho, linha da tabela e texto), sai de `<area>/estrategia/2027` e vai para um documento separado, `<area>/estrategia/2027-restrito`, criado na mesma mudança que valida, com `tags: [estrategia]`, `sigilo: restrito` e `fora_da_empresa: true` (a meta leva o mesmo id e o mesmo objetivo). Quem tem a leitura restrita da área vê os dois; quem lê só o
 interno (a empresa, depois de abrir) vê só o principal. Efeito a dizer: quem não lê a área não vê essa meta, e a soma da Liv Up conta sem ela para essa pessoa; depois da validação, mover a meta de volta pede o registro do porquê |
 | **Fica restrito: o documento inteiro** | Projeto ou indicador: `fora_da_empresa: true` no cabeçalho dele, numa mudança dele (C4). A estratégia inteira: a marca entra na mudança que valida. O documento fica fora da abertura, mesmo que alguém abra a pasta inteira. **Projeto restrito não deixa rastro na estratégia aberta:** a linha dele sai da tabela de projetos e da tabela "Datas combinadas no retreat" de `<area>/estrategia/2027` e vai, com o nome, a meta e as datas, para as mesmas seções de `<area>/estrategia/2027-restrito`, na mudança que valida. Indicador restrito que uma meta aberta aponta: a meta aponta só pelo nome, sem link, ou vai junto para o restrito (pergunte) |
+
+**Fica fechado até quem responde decidir abrir.** Com a primeira escolha "fica restrito" da conversa, diga numa
+linha, sem pergunta nova: "`<item>` fica fechado para a empresa até você, ou quem responder por `<Área>`, decidir
+abrir. A abertura da área não o abre. Para abrir depois, numa conversa nova, diga: `quero abrir <item> de <Área>`."
+Nas escolhas seguintes, basta "fica fechado, como o anterior". Quem lê o que ficou fechado: quem tem a leitura
+restrita da área, como no efeito da tabela. Não prometa outro grupo de leitura.
+
+**Pedido "quero abrir `<item>` de `<Área>`"** (depois da validação): só quem responde pela área decide. Mostre o item e
+o efeito ("a empresa toda passa a ler `<item>`"); com o "pode abrir", faça a mudança que desfaz a escolha (a meta volta
+para `<area>/estrategia/2027` com o registro do porquê; no projeto ou indicador, `fora_da_empresa: false`) e entregue o
+pedido ao admin para trocar o sigilo do item para interno (8.5), porque só o admin troca o sigilo. Meta com números
+registrados no documento restrito: diga no efeito que esses números ficam lá e não voltam com a meta (o número fica
+ligado ao documento em que foi registrado).
 
 Cada escolha entra na **lista do que pode abrir** (o rascunho do manifesto, 8.5), com o documento, a escolha e o
 motivo em uma linha. Linha do "Em aberto" que é ela mesma sensível (a divergência entre líderes, por exemplo) é
@@ -988,6 +1083,13 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
 5. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
    projeto): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
    entregamos o marco 1").
+6. **A mensagem ao time de Dados**, quando algum indicador conferido ficou fora do catálogo (5.3: a lista do time de
+   Dados, com as de app, planilha e `dono_informa`): o mesmo texto e o mesmo "para quem" de `conducao.md`, fechamento
+   ("A mensagem ao time de Dados"), descoberto na hora no LivupOS, com "Na conferência da estratégia 2027 de `<Área>`"
+   no lugar de "Na carga do contexto de `<Área>`". Cada métrica com a definição em uma linha e de onde vem o número
+   hoje; quem responde na área; para cada parecida, o termo mais próximo e a diferença. O destinatário vai pelo nome
+   só se o documento achado for de fato sobre o catálogo de métricas; senão, ou sem achar ninguém, "o time de Dados";
+   nunca um nome inventado.
 
 A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo local
 `conferencia-estrategia-2027-<area>-<AAAA-MM-DD>.md`.

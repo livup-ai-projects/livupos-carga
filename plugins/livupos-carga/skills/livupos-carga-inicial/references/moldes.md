@@ -118,14 +118,29 @@ tipo_indicador: <metrica | pesquisa>               # opcional: pesquisa é nota 
 ```
 
 - **`fonte`:** `catalogo` (a métrica está no catálogo de Dados), `consulta` (uma consulta salva), `app` (um app da
-  plataforma), `planilha`, ou `dono_informa` (o número não está em sistema nenhum: quem responde informa). Nem toda
-  métrica está no catálogo, e isso não é falta: a fonte é a que existe hoje.
+  plataforma), `planilha`, ou `dono_informa` (o número não está em sistema nenhum: quem responde informa). **O lugar da
+  métrica é o catálogo do time de Dados.** Métrica fora dele, ou sem o mapeamento, merece atenção: a conta pode estar
+  numa planilha só, ou haver duas versões dela. Isso não trava: a `fonte` é a que existe hoje, e levar a métrica para o
+  catálogo é o caminho (a lista do time de Dados, abaixo).
 - **Catálogo:** se o conector de BigQuery da Liv Up está ligado, procure a métrica em `get_business_metrics` pelo nome
-  e pelos sinônimos. Achou: `fonte: catalogo` e o id em `catalogo`. Não achou: a fonte que o diretor disser, e a
-  métrica vai para a lista do que falta fora da área ("pedir ao time de Dados"). Sem o conector, a fonte que o diretor
-  disser e a lista "conferir no catálogo".
+  e pelos sinônimos e leia a ficha da candidata: a fórmula, a unidade, a granularidade e os filtros implícitos. **Nunca
+  aponte pelo nome:** compare a ficha com a definição e o recorte do indicador (dois termos com o mesmo nome podem
+  dividir por coisas diferentes).
+  - **Mesma conta e mesmo recorte:** aponta, com o ok de quem roda (na carga, a tabela das fontes antes de publicar,
+    `conducao.md`, etapa 5; na conferência, a pergunta de `conferencia.md`, 5.3): `fonte: catalogo` e o id em
+    `catalogo`.
+  - **Outro recorte ou outro denominador:** não aponta. Fica a fonte que o diretor disser, e a métrica entra na lista do
+    time de Dados como parecida ("criar o recorte"), com o termo mais próximo e a diferença.
+  - **Nenhuma candidata:** a fonte que o diretor disser, e a métrica entra na lista do time de Dados.
+  Sem o conector, a fonte que o diretor disser e a lista "conferir no catálogo".
+- **A lista do time de Dados:** toda métrica que não ficou com `fonte: catalogo` e o id, inclusive as de `app`,
+  `planilha` e `dono_informa`. Ela entra na nota do que falta fora da área e no plano (seção 8) e vira, no fim, a
+  mensagem pronta ao time de Dados (`conducao.md`, fechamento; na conferência, `conferencia.md`, C8). A skill escreve, a
+  pessoa manda.
 - **A definição** a skill escreve (do catálogo, do material ou do que o diretor disse) e passa na revisão em blocos; não
-  é pergunta à parte.
+  é pergunta à parte. A comparação com o catálogo usa a definição do material ou do diretor, nunca uma tirada do próprio
+  catálogo; quando só o catálogo deu a definição, quem compara é o líder, na tabela das fontes ("definição tirada do
+  catálogo: é a mesma conta?").
 - **O glossário aponta para o indicador,** não redefine: o termo do indicador no glossário tem a definição curta e o link.
 
 Indicador curto é normal (algumas centenas de tokens).

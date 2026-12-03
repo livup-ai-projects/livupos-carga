@@ -594,16 +594,46 @@ uma pergunta, só sobre o que ficou em aberto:
 > que `<Área>` acompanha no dia a dia? `<Senão:>` Que números `<Área>` acompanha? Para cada um, de onde vem o número: do catálogo do time de Dados, de uma
 > consulta, de um app, de uma planilha, ou "eu informo"? A definição de cada um eu escrevo e você confere na revisão. Por que
 > pergunto: cada indicador vira um documento curto que aponta para onde o número mora, para ninguém refazer a conta nem
-> ter duas versões. A meta não entra aqui: fica na estratégia. Se preferir, "pular".
+> ter duas versões. O lugar do número é o catálogo do time de Dados; o que ainda não está lá não trava nada, e eu deixo
+> pronta a mensagem para levar. A meta não entra aqui: fica na estratégia. Se preferir, "pular".
 
-Com o catálogo ligado, antes de mostrar: "`<N>` desses já estão no catálogo do time de Dados, com o mesmo nome; o
-`<nome>` não está: pus na lista para levar ao time de Dados."
+**O catálogo.** O lugar de toda métrica de área é o catálogo do time de Dados. Métrica fora dele, ou sem o
+mapeamento, merece atenção: a conta pode estar numa planilha só, ou haver duas versões. Isso não trava a leva; levar a
+métrica para o catálogo é o caminho. Com o conector de BigQuery ligado, para cada número, procure a candidata e compare
+a ficha com a definição e o recorte (`moldes.md`, Indicador, "Catálogo"); **nunca aponte pelo nome**. A definição da
+comparação é a do material ou a do diretor, nunca uma tirada do próprio catálogo: comparar a ficha com ela mesma não
+prova nada. O indicador só leva `fonte: catalogo` com a mesma conta e o mesmo recorte, e com o ok do líder na tabela
+das fontes (abaixo). Antes de mostrar, uma linha: "`<N>` desses já estão no catálogo do time de Dados, com a mesma
+conta; o `<nome>` tem um parecido (`<termo>`, que `<a diferença>`), e o `<nome>` não está. O lugar deles é o catálogo:
+no fim, eu deixo pronta uma mensagem para você mandar ao time de Dados." Toda métrica fora do catálogo entra na
+mensagem, inclusive as que vêm de app, de planilha e de "eu informo".
 
 > **Processos (opcional).** Tem algum processo de `<Área>` que você queira detalhar? Não é obrigatório. Se tiver um
 > que muita gente pergunta como funciona, ou que costuma dar erro, vale escrever: me diga qual, que ele vira o
 > primeiro documento da próxima leva, hoje ou noutra conversa. Se não, "pular".
 
-A leva (parada 4) segue o modelo da parada 3, com o efeito igual. Depois:
+A leva (parada 4) segue o modelo da parada 3, com o efeito igual. **Na leva que tem indicadores**, antes do efeito, o
+líder vê as fontes juntas, numa tabela curta, e a pergunta do fim é uma só, o ok explícito de publicar (regra 3):
+
+> Antes de publicar, os indicadores e de onde vem cada número:
+>
+> | Indicador | De onde vem o número | No catálogo? | Quem vai ler |
+> |---|---|---|---|
+> | `<nome>` | `<o catálogo de Dados (<termo>) \| a consulta salva \| o app <nome> \| a planilha <onde> \| <papel> informa>` | `<sim: <termo>, mesma conta e mesmo recorte \| definição tirada do catálogo (<termo>): é a mesma conta? \| parecido: <termo>, que <a diferença> \| não>` | `<a empresa toda \| quem é da área; a empresa toda quando <Área> abrir \| quem é da área>` |
+>
+> `<Se há parecido ou não:>` Os `<N>` que não estão no catálogo vão na mensagem ao time de Dados, no fim.
+>
+> `<O efeito da leva, de "A leva para publicar" (abaixo), sem a pergunta do fim.>`
+>
+> Se faz sentido, posso publicar?
+
+"De onde vem o número" é o que o documento vai apontar. "No catálogo?" diz "definição tirada do catálogo: é a mesma
+conta?" quando a única fonte da definição foi o próprio catálogo (o material e o diretor não a deram): aí o líder é
+quem compara. "Quem vai ler" sai de `aberta_para_a_empresa` (do `listar` com `estrutura: true`) e do sigilo do
+documento: área aberta e documento sem restrição, "a empresa toda"; área ainda fechada, "quem é da área; a empresa
+toda quando `<Área>` abrir"; documento restrito, "quem é da área". O "pode publicar" (ou o sim a essa pergunta) é o ok
+da leva; "muda" na tabela (outra fonte, não apontar) se aplica, e a tabela volta uma vez, como no "Ficou assim:" da
+revisão, com a mesma pergunta. Depois:
 
 > Quer seguir com os documentos do dia a dia de `<Área>` (políticas, processos, rituais com regra), hoje ou noutra
 > conversa? `<Se citou um processo:>` Começo pelo `<processo>` que você citou? Por que pergunto: são eles que respondem as perguntas que ficaram "Em aberto" na visão geral. `<Se a área tem áreas de dentro:>` O que for
@@ -635,9 +665,13 @@ A leva para publicar, com o efeito:
 >
 > Se quiser ler algum inteiro antes, me diga.
 >
-> **Se você disser "pode publicar":** os `<N>` documentos viram o contexto oficial de `<Área>` na hora, em seu nome;
-> quem lê `<Área>` passa a vê-los`<, e as <N> notas ficam como anotação, não como texto oficial>`. Para corrigir
+> **Se você disser "pode publicar":** os `<N>` documentos viram o contexto oficial de `<Área>` na hora, em seu nome.
+> `<Área aberta: "A empresa toda lê." | não sei ou fechada: "Quem é da área lê; quando o admin abrir <Área> para a
+> empresa, a empresa toda lê.">` `<As <N> notas ficam como anotação, não como texto oficial.>` Para corrigir
 > depois, publica-se uma versão nova; para tirar do ar, arquiva-se; a versão anterior fica no histórico. Posso publicar?
+
+Na leva que tem indicadores, este efeito vem depois da tabela das fontes (etapa 5), e o "Posso publicar?" dá lugar ao
+"Se faz sentido, posso publicar?" da tabela: uma pergunta só, que continua sendo o ok explícito de publicar.
 
 **Nota fora de uma leva** (`contexto_liv_up_depositar`: uma divergência, o que falta fora da área), o efeito antes,
 numa pergunta:
@@ -739,7 +773,9 @@ Checklist (a skill confere sozinha e mostra só o que falhou):
       uma linha (nome, cadência, quem conduz, o que decide), sem 1:1 nem comitê de pessoas. "Depois" não é falha:
       fica no plano.
 - [ ] Se citou um processo: ele está no plano como o primeiro documento da leva seguinte.
-- [ ] Se houve indicadores: cada indicador tem a definição e de onde vem o número; nenhum traz meta nem fórmula.
+- [ ] Se houve indicadores: cada indicador tem a definição e de onde vem o número; nenhum traz meta nem fórmula;
+      nenhum aponta para o catálogo só pelo nome; o líder viu a tabela das fontes antes de publicar; toda métrica fora
+      do catálogo está na mensagem ao time de Dados.
 - [ ] As áreas de dentro conferidas e com ok foram criadas (ou estão no pedido ao admin, com o motivo; as que ficaram
       para depois estão nas pendências do plano); o pedido ao
       admin, se houver, está entregue; as mensagens às áreas de dentro, se o mínimo saiu, também.
@@ -764,8 +800,10 @@ Depois, as sugestões que valem (cada uma numa linha, e a pessoa decide):
 > - As mensagens às áreas que ainda estão no pedido ao admin vão depois que ele criar.
 > - O app `<nome>` mostra o mesmo texto que agora está publicado. O ideal é ele passar a ler do LivupOS a parte
 >   oficial, e manter com ele o que é trabalho do time.
-> - `<N>` termos são de sistema ou métricas que ainda não têm ficha em `tech/sistemas` nem estão no catálogo de Dados.
->   Deixei a lista numa nota da área; se quiser, leve a tech e ao time de Dados.
+> - `<N>` termos são de sistema que ainda não têm ficha em `tech/sistemas`. Deixei a lista numa nota da área; se
+>   quiser, leve a tech.
+> - `<N>` métricas de `<Área>` ainda não estão no catálogo do time de Dados, que é o lugar delas. Nada espera por isso,
+>   mas levar para lá é o caminho: a mensagem ao time de Dados está abaixo, pronta para você mandar.
 > - A `<skill ou agente do time>` tem uma cópia das regras que agora estão publicadas. O ideal é ela passar a ler daqui.
 > - `<N>` notas do seu Livup Brain viraram texto oficial. Se quiser, eu ponho em cada uma o link para o documento.
 >   Só com o seu ok, e sem mexer no diário nem nas reuniões.
@@ -774,6 +812,28 @@ Depois, as sugestões que valem (cada uma numa linha, e a pessoa decide):
 >   a conferência da área.
 > - `<Só se a área tem a estratégia 2027 preliminar:>` A estratégia de `<Área>` está no LivupOS, ainda preliminar. A
 >   conferência é uma conversa à parte, que pode ser dividida entre o time ("quero conferir a estratégia de `<Área>`").
+
+**A mensagem ao time de Dados** (quando há métrica na lista do time de Dados, `moldes.md`, Indicador), no mesmo padrão
+das mensagens às áreas de dentro: a skill escreve, a pessoa manda (regra 2). **Para quem:** descubra na hora, no
+LivupOS (`contexto_liv_up_buscar`): quem responde pelo catálogo de métricas ou pelo projeto que leva as métricas das
+áreas ao catálogo; se a área tem um data steward citado nos documentos dela, ele também. Use o nome (regra 14) só se o
+documento achado for de fato sobre o catálogo de métricas; senão, ou sem achar ninguém, "o time de Dados". Nunca
+invente o nome.
+
+> Oi, `<quem responde pelo catálogo | time de Dados>``<, e <data steward da área>>`. Na carga do contexto de `<Área>` no
+> LivupOS, `<N>` métricas da área ficaram fora do catálogo de Dados. O lugar delas é o catálogo: vocês podem levá-las
+> para lá?
+>
+> - **`<métrica>`**: `<definição em uma linha>`. Hoje o número vem `<de uma consulta | do app <nome> | da planilha
+>   <onde> | de <papel>, que informa>`.
+> - **`<métrica>`**, parecida com `<termo do catálogo>`: `<definição em uma linha>`. Hoje vem `<de onde>`. A diferença:
+>   `<o termo divide por X; aqui é por Y>`. Precisa criar o recorte.
+>
+> Quem responde por elas em `<Área>`: `<nome de quem responde pelo indicador, ou por <Área>>``<; por <métrica>,
+> <nome>>`.
+> `<Sem o conector de BigQuery:>` Não consegui conferir no catálogo: alguma pode já estar lá com outro nome.
+
+Guarde a mesma mensagem no plano (seção 8), para a próxima conversa não montar de novo.
 
 ## Quando travar
 
