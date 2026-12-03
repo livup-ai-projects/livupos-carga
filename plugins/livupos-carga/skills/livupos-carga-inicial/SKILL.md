@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-03.2"
+  versao: "2026-12-03.3"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -213,7 +213,8 @@ pergunte numa linha qual é a área.
    (`marketplace` ao lado de `novos-canais`), pergunte onde o time fica, para não partir o contexto em dois lugares.
 4. **Retomada.** Só quando a área já tem documentos ou a pessoa diz que está voltando. Procure um plano local (`carga-<area>-*.md`, e `areas-de-dentro-<area>-*.md` ou `subareas-<area>-*.md`),
    na pasta de trabalho e, num Livup Brain, só pelo nome do arquivo em `10-Projetos/`; ou pergunte onde a pessoa
-   guardou. Se existir, leia, mostre em que etapa parou e siga dali. Sem o plano, use o que já está publicado
+   guardou. Se existir, leia, mostre em que etapa parou (com as áreas de dentro para depois numa linha, sem pergunta:
+   etapa 2, item 3) e siga dali. Sem o plano, use o que já está publicado
    (`itens`) para não refazer nada: o mínimo está feito quando há glossário e a visão geral já lista as áreas de
    dentro; senão, a visão geral que existe é **alterada** no mínimo, não criada de novo.
    Plano com "mínimo pronto, espera a v4" e a plataforma já na versão 4: confira a área e as áreas de dentro (podem
@@ -266,32 +267,58 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
      vira pendência no plano (seção 2) e nunca trava a carga;
    - a **divisão da plataforma de apps** (`list_areas` do conector da plataforma): as áreas cujo `parent` é a área da
      diretoria (case pelo `path`, pela `descricao` e pelos `gestores`, porque o nome da plataforma nem sempre é o do
-     LivupOS), cada uma com `descricao` e `gestores`. Quem é gestor ali além do diretor é o candidato natural a
-     responder por ela. Sem o conector, siga só com os dois primeiros.
+     LivupOS), cada uma com `descricao`, `gestores` e `membros`. **A área da plataforma com um membro só guarda os
+     apps de uma pessoa**, não é um pedaço da área: não entra na comparação e o nome dela não aparece na conversa.
+     Todas as outras (duas pessoas ou mais) entram, seja quem for o gestor, também quando o único gestor é o diretor
+     ou quem roda: uma equipe de várias pessoas com o diretor como gestor é um pedaço real. Sem o campo `membros`,
+     todas entram. Quem é gestor ali além do diretor é o candidato natural a responder por ela. Sem o conector, siga só com os dois primeiros.
 2. **Compare e pergunte só a diferença, uma pergunta por mensagem, com o porquê** (`conducao.md`, etapa 2): o que a
-   plataforma (ou o LivupOS) tem e o diretor não disse ("na plataforma de apps, `<Área>` também tem `<A>` e `<B>`:
-   são áreas de dentro hoje também?"); se ele não respondeu à abertura sobre a divisão, a pergunta da abertura de novo.
+   plataforma (sem as de um membro só, item 1) ou o LivupOS tem e o diretor não disse ("na plataforma de apps, `<Área>`
+   também tem `<A>` e `<B>`: são áreas de dentro hoje também?"); se ele não respondeu à abertura sobre a divisão, a pergunta da abertura de novo.
    O que o diretor disse e a plataforma não tem entra do mesmo jeito. Pedaço que ele diz que é dele mesmo, ou de "todo
    mundo", é frente; na dúvida, pergunte numa linha.
 3. **Quem responde e quem substitui em cada uma:** uma pergunta só, com a tabela já preenchida com o que se sabe (o
    gestor da plataforma, quem o LivupOS já tem, o nome que o diretor deu) e o porquê dos dois papéis
    (`conducao.md`, etapa 2). "Não sei" é aceito: substituto em branco; sem quem responde, a área de dentro **nova não
-   se cria agora**: fica como assunto da área, com o diretor, até alguém assumir (`subareas.md`, seção 3, item 1). A
-   mesma pessoa pode responder por mais de uma; quem responde e quem substitui são pessoas diferentes.
+   se cria agora** e fica **para depois** (abaixo). A mesma pessoa pode responder por mais de uma; quem responde e quem
+   substitui são pessoas diferentes.
+   - **Área de dentro nova para depois** (o pedaço ainda não é área no LivupOS; a que já existe com o próprio diretor
+     como dono segue o item 1, "Já existe, com você respondendo"). Quando o diretor deixa para depois uma área de
+     dentro inteira (como ela se organiza, se vira uma ou mais, quem responde: "depois", "ainda não sei", "o time vai
+     decidir"), ou diz que o pedaço tem alguém no dia a dia mas não sabe quem responde, é resposta e não trava a carga.
+     Ela **não se cria nesta conversa** nem vira frente (nenhuma pasta nova em `geral/`): na árvore da parada 2 entra
+     como ramo marcado "para depois: por enquanto com `<você | quem responde por <Área>>`" (sem endereço nem quem
+     substitui; quando quem roda é o substituto, ela fica com quem responde pela área, não com ele), e vira **pendência no plano** (seção 2 de `assets/plano-modelo.md`:
+     a linha dela na tabela com o estado "para depois", e em "Pendências" o que falta decidir). Não se pergunta de novo
+     nesta conversa; na etapa 4 ela fica sem mensagem. **O que já está publicado daquele assunto fica onde está**
+     (por exemplo, uma pasta do assunto criada antes da raiz fixa): a carga não move, não copia, não renomeia, não
+     fecha e não reescreve nada ali; a área de dentro, quando nascer, terá o próprio endereço (`<area>-<nome>`, item 4),
+     e o que muda nos documentos de antes vem depois, com o admin do LivupOS. Quando o diretor decidir (numa retomada
+     ou noutra conversa), ela segue como qualquer área de dentro nova: a tabela, a árvore, a conferência e o ok. Na
+     retomada, as que estão para depois aparecem numa linha, junto de onde a carga parou, sem pergunta; só voltam à
+     conversa se o diretor trouxer. Na visão geral, ela entra como as outras áreas de dentro sem quem responde
+     (`moldes.md`, "Visão geral", item 2), sem "para depois" e sem o motivo.
    - **Nome e e-mail:** primeiro o gestor da plataforma daquela área (além do diretor). Se o nome ou apelido que o
      diretor deu bate com ele (o primeiro nome, ou um apelido que é o começo dele: "Gabi" e Gabriela), use-o sem
      perguntar; o nome completo sai do Slack pelo e-mail, ou da parte antes do @ (`conducao.md`, "Como mostrar o
      nome"), e aparece na árvore para ele conferir. Sem gestor que bata, o Slack (`slack_search_users`, só leitura):
-     **nunca aceite um resultado só sem conferir** que o cargo e a área batem com o pedaço (`separar.md`, seção 6);
-     mais de uma pessoa, cargo de outra área ou nada vira pergunta de nome completo, com o porquê. Sem Slack nem
-     plataforma, pergunte o e-mail.
+     **nunca aceite um resultado só sem conferir** que é a mesma pessoa (`separar.md`, seção 6). Mais de uma pessoa,
+     nada, ou um apelido ou primeiro nome que trouxe alguém com cargo de outra área vira pergunta de nome completo, com
+     o porquê.
+   - **Cargo do Slack que não bate.** Quando o nome e o sobrenome batem com o que o diretor disse (ou com o material
+     dele) e a busca traz uma pessoa só, mas o cargo no Slack é de outro pedaço (o cargo do Slack se atrasa quando
+     alguém muda de time), a pessoa é essa e **vale o que quem roda diz**: mostre a diferença numa linha, antes da
+     árvore da parada 2 ("No Slack, `<nome>` aparece como `<cargo>`; sigo com o que você disse: `<pedaço>`."), e siga.
+     Não é pergunta e não trava; se estiver errado, o diretor corrige na árvore. Na conferência, o cargo do Slack não
+     aparece para essa pessoa. Sem Slack nem plataforma, pergunte o e-mail.
    - **Substituto:** não pergunte nem convide o diretor a escolher; se ele disser um nome por conta própria, entra como indicado por ele, e a mensagem da etapa 4
      diz que a pessoa confirma ou troca; quem responde pela
      área de dentro indica o dele depois (D181), e a mensagem da etapa 4 diz como.
 4. **O endereço (id) de cada uma:** sempre com o id da diretoria na frente (`logistica-last-mile`, `people-dp`;
    `references/subareas.md`, seção 4, "O id"), conferido no `listar` da raiz.
 5. ⏸ **Parada 2.** A **árvore indentada** debaixo da área (`conducao.md`, etapa 2): cada área de dentro como ramo de
-   `<Área>`, com quem responde, quem substitui e o endereço; as frentes num ramo à parte. Nunca diga que a área de
+   `<Área>`, com quem responde, quem substitui e o endereço; a área de dentro para depois como ramo marcado (item 3);
+   as frentes num ramo à parte. Nunca diga que a área de
    dentro fica "fora" da área ou "fora da pasta": na hierarquia ela é de `<Área>`. Só se o diretor perguntar por que o
    endereço é solto, uma linha (`conducao.md`, etapa 2). "Está certo?" O sim confirma a árvore, **não** é o ok de criar.
    Com o sim, crie o plano local (`assets/plano-modelo.md`, seções 1 e 2).
@@ -345,8 +372,10 @@ central, preliminares, e são conferidos na conferência da área).
    Se o material **ou os apps da plataforma** mostram um pedaço com alguém que cuida do dia a dia que não está na
    árvore, pergunte numa linha se ele é área de dentro (com o porquê, e sem nome tirado das notas: diga o pedaço); se
    for, faça a conferência dela, o efeito e o ok (`subareas.md`, seção 3) antes de seguir, e o que a plataforma
-   recusar entra no pedido como atualização; "não sei" deixa o pedaço como assunto da área, sem área própria, e "Em
-   aberto" na visão geral.
+   recusar entra no pedido como atualização. Se ele é área de dentro mas fica "depois" ou sem quem responde, ela fica
+   **para depois** (etapa 2, item 3: pendência no plano, sem pasta, a visão geral como as sem quem responde); se não é
+   área de dentro (ninguém cuida dele no dia a dia), é frente. "Não sei" se é área de dentro: "Em aberto" na visão
+   geral, sem pasta.
 4. **O que falta, uma pergunta por vez, só o que o mínimo precisa:** o que a área faz (se nada escrito diz), com quem
    ela mais se relaciona e as perguntas que mais chegam. No máximo três; o resto vira "Em aberto" ou proposta marcada.
 5. **Escreva** com a coerência com o que já existe (etapa 5) quando a área já tem visão geral ou documentos
@@ -424,16 +453,18 @@ Recusa da publicação: "Quando travar", abaixo, e "Recusas na publicação".
 Só depois do mínimo publicado. Quem manda as mensagens é o diretor; a skill só entrega o texto (regra 2).
 
 1. **Confira que as áreas de dentro existem** (criadas na etapa 2 ou pelo admin): `contexto_liv_up_listar` na
-   diretoria com `estrutura: true` e compare `estrutura.responsaveis.subareas` com as da árvore (pelo id). Quem
+   diretoria com `estrutura: true` e compare `estrutura.responsaveis.subareas` com as da árvore (pelo id; as que
+   ficaram para depois não têm id e não entram na comparação). Quem
    responde e quem substitui saem dali (o que está gravado), não do plano.
 2. **As que já existem, com quem responde:** uma mensagem pronta para cada pessoa (`conducao.md`, etapa 4): o que é
    responder pela área, quem substitui, como instalar e rodar a carga dela e que ela começa pelo mínimo dela.
-3. **As que ainda não existem** (foram ao pedido ao admin): nenhuma mensagem. Diga numa linha que elas esperam o admin
+3. **As que ainda não existem e foram ao pedido ao admin** (não as que ficaram para depois, item 4): nenhuma mensagem. Diga numa linha que elas esperam o admin
    e que, assim que ele criar, o diretor chama a carga com "mensagens das áreas de dentro" (`conducao.md`, etapa 4).
    A área de dentro criada que nasceu fechada recebe a mensagem do mesmo jeito: fechada só quer dizer que a empresa
    ainda não lê.
-4. **Sem quem responde** (ou ainda com o próprio diretor como dono, a pendência do item 1 da etapa 2): sem mensagem;
-   diga numa linha que ela fica com o diretor até alguém assumir.
+4. **Para depois** (sem quem responde ou deixada inteira para depois, etapa 2, item 3) **ou ainda com o próprio
+   diretor como dono** (a pendência do item 1 da etapa 2): sem mensagem; diga numa linha que ela fica com quem responde
+   pela área até alguém assumir (`conducao.md`, etapa 4).
 
 **Pedido "mensagens das áreas de dentro"** (o diretor voltando depois que o admin criou as que faltavam): sem a abertura literal. Faça
 a etapa 1 (itens 1 e 2: quem roda responde ou substitui na diretoria) e vá direto a esta etapa, itens 1 a 4. Se o

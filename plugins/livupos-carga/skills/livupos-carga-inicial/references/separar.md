@@ -138,9 +138,14 @@ o motorista no local; suspeita vai para <papel>", sem o caso.
 1. Liste as pessoas que entram em "quem faz o quê" e "quem decide". As outras não entram no texto e não precisam de
    busca.
 2. **Papel no texto = a função que o material descreve** ("o roteirizador da noite", "a gestão de parceiros"). Vários
-   do time podem ter o mesmo cargo com funções diferentes. O cargo do Slack (`slack_search_users`) só desempata ou
-   confirma; se o cargo contradiz o material, vira pergunta. Apelido ambíguo ("Duda", três pessoas no Slack): não
-   escolha, pergunte.
+   do time podem ter o mesmo cargo com funções diferentes. O cargo do Slack (`slack_search_users`) só acha, desempata
+   ou confirma, e nunca entra no texto. Se o nome e o sobrenome batem e a busca traz uma pessoa só, mas o cargo
+   contradiz o material ou o que quem roda disse, **vale o que quem roda disse ou o material, que ele confere na
+   revisão do bloco** (o cargo do Slack se atrasa quando alguém muda de time): uma linha antes do bloco ("No Slack,
+   `<nome>` aparece como `<cargo>`; sigo com `<o que você disse | o material>`: `<função>`."), sem pergunta, e a carga
+   segue. Vira pergunta só quando a diferença põe em dúvida se é a mesma pessoa:
+   apelido ou primeiro nome, mais de um resultado. Apelido ambíguo ("Duda", três pessoas no Slack): não escolha,
+   pergunte.
 3. **Quem decide:** uma pergunta ao owner por documento, não por regra ("quem decide as regras da escada?"), feita no
    plano da leva. A resposta vale para todas as regras do documento, salvo exceção que ele disser. Enquanto não há
    resposta, o documento traz "Quem decide: ⚠️" uma vez, na abertura, e não em cada regra. O nome pode aparecer em

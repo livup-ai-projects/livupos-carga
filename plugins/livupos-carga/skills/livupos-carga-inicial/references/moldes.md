@@ -213,8 +213,9 @@ etapa 5, só pelo que ainda faltar):
 2. **Áreas de dentro:** sem nenhuma, uma linha ("`<Área>` não tem áreas de dentro: quem responde por ela responde por
    todas as frentes"). Com elas, uma linha por área de dentro: o nome, o que cuida, quem responde e quem substitui (nome:
    é a estrutura da área, e o LivupOS já mostra esses nomes), com link para `../<id>/visao-geral.md` só se ela já
-   existe com visão geral; senão, sem link. Área de dentro sem quem responde: "por enquanto, com quem responde por
-   `<Área>`". Diga uma vez que cada área de dentro mantém o próprio contexto e que quem responde pela área responde
+   existe com visão geral; senão, sem link. Área de dentro sem quem responde ou que ficou para depois (`SKILL.md`,
+   etapa 2, item 3): "`<Pedaço>`: por enquanto, com quem responde por `<Área>`", sem link, sem "para depois" e sem o
+   motivo (uma reorganização ainda em decisão não vai para a empresa). Diga uma vez que cada área de dentro mantém o próprio contexto e que quem responde pela área responde
    pelo todo.
 3. **Frentes e o que fica em `geral/`:** só se houver: uma linha por frente (pedaço sem responsável próprio, que mora
    em `geral/<frente>/`), com o propósito e a referência (papel), e uma linha por pasta de `geral/` que o time criou

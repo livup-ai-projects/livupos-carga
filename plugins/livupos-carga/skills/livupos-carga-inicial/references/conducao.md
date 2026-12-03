@@ -183,6 +183,10 @@ Na sessão só de estratégia, na primeira mensagem depois de conferir a área:
 > dentro hoje também? Por que pergunto: a plataforma de apps já se organiza assim, e o que não entrar agora não vai ser
 > criado nesta conversa.
 
+A área da plataforma com um membro só guarda os apps de uma pessoa (`SKILL.md`, etapa 2, item 1): não se pergunta e o
+nome dela não aparece. Todas as outras entram, seja quem for o gestor, também quando o único gestor é você. Se
+nenhuma sobrar, não há pergunta de diferença.
+
 Se a área já tem áreas de dentro no LivupOS, sem perguntar: "No LivupOS, `<Área>` já tem `<nome>` (responde `<nome>`,
 substitui `<nome>`); se algo aqui estiver errado, me diga." Área de dentro sigilosa que já existe: "só quem tem acesso
 a ela lê; isso não muda com a carga". Nada a perguntar: vá direto à tabela.
@@ -215,7 +219,8 @@ etapa 4 ela fica sem mensagem, como a área de dentro sem quem responde.
 >   hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis. **Quem indica é quem responde
 >   pela área de dentro**, depois, pelo Claude; por isso a coluna mostra só quem já substitui no LivupOS.
 >
-> "Não sei" vale: sem quem responde, a área fica com você até alguém assumir.
+> "Não sei" ou "depois" vale: a área de dentro nova fica para depois, com `<você | quem responde por <Área>>`, até
+> alguém assumir; a que já existe segue com você.
 >
 > | Área de dentro | Quem responde | Quem substitui |
 > |---|---|---|
@@ -240,12 +245,25 @@ etapa 4 ela fica sem mensagem, como a área de dentro sem quem responde.
 > Cada assunto vira uma pasta dentro de `<Área>`, e quem aprova o que entra em todas é `<você | quem responde>`. Não
 > há área nova para criar`<; <Área> ainda não está aberta para a empresa, e isso vai num pedido ao admin>`. Está certo?
 
-**Nome que não fecha** (apelido, primeiro nome, mais de uma pessoa, ou uma pessoa só com cargo de outra área), uma
-pergunta:
+**Nome que não fecha** (mais de uma pessoa, ninguém, ou um apelido ou primeiro nome que trouxe uma pessoa só com cargo
+de outra área), uma pergunta:
 
 > Qual é o nome completo de `<apelido>`, que `<responde | substitui>` em `<área de dentro>`? (Vários nomes a
 > conferir vão juntos, numa pergunta só.) Por que pergunto: a área de dentro
 > vai ser criada com a pessoa certa, e `<"<apelido>">` `<trouxe mais de uma pessoa | trouxe alguém de outra área>`.
+
+**Cargo do Slack que não bate** (nome e sobrenome conferem e a busca trouxe uma pessoa só, mas o cargo é de outro
+pedaço): não é pergunta. Uma linha antes da árvore da parada 2, por pessoa, e siga com o que ele disse:
+
+> No Slack, `<nome completo>` aparece como `<cargo>`; sigo com o que você disse: `<pedaço>`.
+
+**Para depois** (o diretor deixou uma área de dentro nova inteira para depois, ou ela não tem quem responde; a que já
+existe é "Já existe, com você respondendo", acima): não é pergunta nem trava. Uma linha antes da árvore, e o ramo
+dela na árvore vem marcado. `<com você>` vira "com `<nome de quem responde por <Área>>`" quando quem roda é o
+substituto:
+
+> `<Pedaço>` fica para depois: por enquanto `<com você>`, sem área própria e sem mexer no que já está publicado dele.
+> Quando você decidir como ele se organiza e quem responde, a gente confere e cria.
 
 **Substituto** da área de dentro: não pergunte, nem convide o diretor a escolher ("se você já souber, me diga" não:
 quem escolhe é quem responde pela área de dentro, D181). Diga numa linha, antes da parada 2: "Em `<áreas sem
@@ -260,6 +278,7 @@ própria, ele entra como indicado pelo diretor, e a mensagem da etapa 4 diz que 
 > <Área>                      responde: <nome> · substitui: <nome>
 > ├── <área de dentro>        responde: <nome> · substitui: <nome | em branco>     endereço: <id>
 > ├── <área de dentro>        responde: <nome> · substitui: <nome | em branco>     endereço: <id>
+> ├── <pedaço>                para depois: por enquanto <com você | com <nome>>
 > └── assuntos de <Área> sem área própria: <frente>, <frente>
 > ```
 >
@@ -481,7 +500,8 @@ plano). Se a pessoa é quem substitui: "`<Nome>` substitui você por `<Área>` e
 > `<Se alguma já existe:>` Conferi no LivupOS: `<áreas>` já `<existe | existem>`. Abaixo, uma mensagem pronta para
 > cada pessoa. Eu não mando nada: copie e mande você.
 
-Se alguma ainda não existe no LivupOS (uma linha, na mesma mensagem ou sozinha, se nenhuma existe):
+Se alguma foi ao pedido ao admin e ainda não existe no LivupOS (uma linha, na mesma mensagem ou sozinha, se nenhuma
+existe; a que ficou para depois tem a linha dela, abaixo, e não esta):
 
 > `<Áreas>` ainda não `<foi criada | foram criadas>` (estão no pedido ao admin), então a mensagem ainda não serve (a pessoa abriria a
 > carga e não acharia a área). Assim que o admin avisar que criou, abra uma conversa, chame a carga e escreva
@@ -522,9 +542,10 @@ O passo 1 é o da distribuição temporária (o repositório `livup-ai-projects/
 com todos os diretores). Se a instalação falhar para a
 pessoa, ela fala com os admins do LivupOS (`<nomes dos admins, sem você>`).
 
-A mesma pessoa em mais de uma área de dentro: uma mensagem só, com as áreas juntas. Área de dentro sem quem responde,
-numa linha: "`<Área de dentro>` fica com você até alguém assumir; quando souber quem, me diga, que eu confiro com você,
-troco quem responde (com o seu ok) e preparo a mensagem."
+A mesma pessoa em mais de uma área de dentro: uma mensagem só, com as áreas juntas. Área de dentro que ficou para
+depois (sem quem responde, ou inteira), numa linha: "`<Pedaço>` fica `<com você | com <nome de quem responde por
+<Área>>>` por enquanto; quando decidir como ele se organiza e quem responde, me diga, que eu confiro com você, crio
+(com o seu ok) e preparo a mensagem."
 
 ## Etapa 5 de 6: sistemas, reuniões, indicadores e processos
 
@@ -701,7 +722,7 @@ conversa, sem nome nem número de pessoas (`references/estrategia.md`, seção 3
 
 Checklist (a skill confere sozinha e mostra só o que falhou):
 
-- [ ] A visão geral da área tem `estrutura: 4` (fora da área na forma anterior), as áreas de dentro com quem responde por cada uma, e as perguntas que
+- [ ] A visão geral da área tem `estrutura: 4` (fora da área na forma anterior), as áreas de dentro com quem responde por cada uma (a que ficou para depois, "por enquanto, com quem responde por `<Área>`"), e as perguntas que
       o contexto responde, cada uma apontando um documento publicado, uma área de dentro ou "Em aberto".
 - [ ] O glossário está num documento só, em `<area>/glossario`, com uma seção por tema (ou a área já tinha glossário noutro formato e ele foi alterado no
       lugar).
@@ -719,7 +740,8 @@ Checklist (a skill confere sozinha e mostra só o que falhou):
       fica no plano.
 - [ ] Se citou um processo: ele está no plano como o primeiro documento da leva seguinte.
 - [ ] Se houve indicadores: cada indicador tem a definição e de onde vem o número; nenhum traz meta nem fórmula.
-- [ ] As áreas de dentro conferidas e com ok foram criadas (ou estão no pedido ao admin, com o motivo); o pedido ao
+- [ ] As áreas de dentro conferidas e com ok foram criadas (ou estão no pedido ao admin, com o motivo; as que ficaram
+      para depois estão nas pendências do plano); o pedido ao
       admin, se houver, está entregue; as mensagens às áreas de dentro, se o mínimo saiu, também.
 
 Falhou um item: diga o que falta, registre no plano e combine quando fecha.

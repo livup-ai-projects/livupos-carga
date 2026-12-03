@@ -20,7 +20,7 @@ anterior, sem migrar | desconhecida (<versão n>), não publicar>
 
 ## 2. Áreas de dentro e frentes
 
-| Área de dentro | Endereço (id) | O que cuida | Quem responde | Quem substitui | Estado (pedida / criada / já existia) |
+| Área de dentro | Endereço (id) | O que cuida | Quem responde | Quem substitui | Estado (pedida / criada / já existia / para depois) |
 |---|---|---|---|---|---|
 
 | Frente (pasta em `geral/`, sem responsável próprio) | Para que serve | Referência |
@@ -35,7 +35,8 @@ Estado: <não há | entregue em AAAA-MM-DD>
 Mensagens às áreas de dentro: <entregues em AAAA-MM-DD | esperam o mínimo>
 
 Pendências (só se houver): <"<área de dentro>: falta quem responde no lugar de <nome>" (já existia com quem roda
-como dono)>
+como dono)> · <"<pedaço>: para depois desde AAAA-MM-DD; falta decidir <como se organiza | quem responde>; o que já
+está publicado dele fica onde está" (sem endereço: ele nasce quando ela for criada)>
 
 ## 3. O mínimo
 

@@ -41,7 +41,9 @@ lugar nenhum (`tipos-de-contexto.md`, área sensível), e é esse corte que prot
   hora, mas só recebe o aviso de uma pendência quando ela está parada há 5 dias úteis. Quem indica é quem responde
   pela área de dentro."
 - **"Não sei" é resposta:** sem substituto, fica em branco (quem responde indica o dele depois); sem quem responde, a área de dentro nova não é criada
-  agora: o pedaço fica como assunto de `<Área>`, com você, até alguém assumir (então, a conferência e o ok dela).
+  agora: fica para depois, com você, até alguém assumir (então, a conferência e o ok dela).
+- **"Depois" também é resposta**, para uma área de dentro inteira: ela fica para depois, com você, e o que já está
+  publicado daquele assunto fica onde está.
 
 **Efeito, para dizer antes de criar (regra 10),** uma vez para todas, depois da conferência uma por uma e antes do
 ok (seção 3, item 3). É a explicação em linguagem simples do que é uma área de dentro e do que muda para quem responde:
@@ -86,13 +88,16 @@ Depois do "está certo?" da árvore (parada 2), para as áreas de dentro **novas
    só abaixo dela. Ser admin do LivupOS não basta e não muda o caminho: a skill nunca cria área na raiz, nunca numa
    área que a pessoa não responde nem substitui, nunca com `sigilosa`. Se `contexto_liv_up_criar_area` não aparece
    entre as ferramentas, a plataforma ainda não deixa: tudo vai no pedido ao admin (seção 4), sem tentar. Área de
-   dentro nova **sem quem responde** não se cria: o pedaço fica como assunto de `<Área>` até alguém assumir.
+   dentro nova **sem quem responde**, ou que o diretor deixou **para depois** inteira, não se cria: fica para depois
+   (`SKILL.md`, etapa 2, item 3), com quem responde por `<Área>`, como ramo marcado na árvore e pendência no plano,
+   sem pasta nova em `geral/` e sem tocar no que já está publicado daquele assunto. Não entra na conferência nem no
+   pedido ao admin.
 2. **Conferência, uma por uma.** Uma mensagem por área de dentro nova, com o que vai ser gravado:
 
    > **`<Nome da área de dentro>`** (`<n>` de `<N>`)
    > - Nome: `<nome>`
    > - Endereço: `<id>`
-   > - Quem responde: `<nome completo>` (`<cargo, se veio do Slack ou da plataforma>`)
+   > - Quem responde: `<nome completo>` (`<cargo, se veio do Slack ou da plataforma e bate com o pedaço>`)
    > - Quem substitui: `<nome completo | em branco>`
    >
    > Está certo? Por que pergunto: é exatamente isto que vai ser criado no LivupOS, e é com essas pessoas que o
@@ -205,7 +210,7 @@ quem responde" | "a ferramenta não estava disponível">.
 
 | Id (único na empresa) | Nome | Área de cima | Quem responde (e-mail) | Quem substitui (e-mail) | O que cuida |
 |---|---|---|---|---|---|
-| `<id>` | <nome> | `<area>` | <e-mail, ou "fica com quem responde por <area> até alguém assumir"> | <e-mail ou "em branco"> | <uma linha> |
+| `<id>` | <nome> | `<area>` | <e-mail> | <e-mail ou "em branco"> | <uma linha> |
 
 Ids conferidos no que <nome> lê no LivupOS; o admin confere as áreas que não aparecem para ele.
 
