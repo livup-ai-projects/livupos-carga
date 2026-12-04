@@ -58,7 +58,7 @@ dividir entre frentes.
 | Classe | Sinais | Destino |
 |---|---|---|
 | Processo ou regra | passo a passo, "quem faz", "quando", regras vigentes, exceções | documento oficial (tipo `processo`) |
-| Indicador | fórmula, meta, fonte do dado, frequência | um documento por indicador em `indicadores/`, sem a fórmula e sem a meta; a conta mora no catálogo de Dados, e a métrica fora dele vai na mensagem ao time de Dados (`moldes.md`, Indicador) |
+| Indicador | fórmula, meta, fonte do dado, frequência | um documento por indicador em `indicadores/`, sem a fórmula e sem a meta; a conta mora na fonte (o catálogo de Dados primeiro; senão consulta, app, planilha ou quem informa), e o documento aponta para ela (`moldes.md`, Indicador) |
 | Ritual | daily, semanal, comitê, checkpoint: objetivo, participantes, cadência | uma linha na seção Rituais da visão geral da área; documento em `geral/` (na frente dele) só se tem regra própria |
 | De outra área | o dono é de outra área (expansão, comercial de varejo) | uma linha na visão geral ou termo na seção de outras áreas do glossário; não vira documento |
 | Acompanhamento de projetos | status de projeto, "roda?", candidatos, colunas de acompanhamento de agente ou app | sai; fica no app |

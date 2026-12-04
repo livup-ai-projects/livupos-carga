@@ -104,6 +104,12 @@ parte do `email` antes do @ (quem ainda não entrou no LivupOS), mostre a parte 
 sublinhado viram espaço, e cada palavra começa com maiúscula, menos de, da, do, dos, das e e ("maria.souza" vira
 "Maria Souza"). Sem acento não dá para adivinhar: se o diretor corrigir o nome, use o dele. Nunca mostre o e-mail.
 
+**Nomes a conferir vão juntos, em qualquer etapa.** Não só na etapa 2: na etapa 5 (quem cuida de cada sistema, quem
+conduz cada reunião) e nas levas também. Uma mensagem com todos os nomes que precisam de conferência, uma linha cada:
+o nome como o diretor disse e o que o Slack achou (o cargo numa linha); com mais de uma pessoa, as opções lado a lado
+("`<apelido>`: `<pessoa A>`, `<cargo>` de `<área>`, ou `<pessoa B>`, `<cargo>` de `<área>`?"). Nome que bate com uma
+pessoa só e com o cargo esperado não entra na lista. Uma pergunta no fim: "Qual é cada um?".
+
 **Casos que mudam a mensagem** (cada um vira a pergunta da mensagem, e a da etapa 2 vem na mensagem seguinte):
 - **Quem não está mais ativo** (`ativo: false`): "O LivupOS ainda tem `<nome>` como quem `<responde pela área |
   substitui>`, mas essa pessoa não está mais ativa. Quem assume esse papel agora? Por que pergunto: sem alguém ativo nele, o que
@@ -229,9 +235,22 @@ etapa 4 ela fica sem mensagem, como a área de dentro sem quem responde.
 
 **Na dúvida** se um pedaço é área de dentro (alguém executa, mas não fica claro se responde por ele), uma pergunta:
 
-> Alguém responde por `<pedaço>` por conta própria (mantém o contexto e aprova o que muda ali), ou quem responde é
-> `<você | quem responde pela área>`? Por que pergunto: se tem alguém próprio, vira área de dentro, com essa pessoa
+> Alguém responde por `<pedaço | cada um destes: <A>, <B> e <C>>` por conta própria (mantém o contexto e aprova o
+> que muda ali), ou quem responde é `<você | quem responde pela área>`? Por que pergunto: se tem alguém próprio, vira área de dentro, com essa pessoa
 > aprovando lá; se não, é um assunto da área, numa pasta, e quem aprova é `<você>`.
+
+**A palavra do diretor decide.** Quando ele chama um pedaço de "frente" (ou de assunto, tema, pasta), não o transforme
+em área de dentro por conta própria, nem quando ele cita alguém junto. Se o que ele disse deixa mesmo a dúvida (deu um
+nome para cuidar daquilo), faça a pergunta acima **uma vez**, para todos os pedaços juntos, e aceite a resposta como
+vier: "são frentes" é frente, e o nome citado não vira quem responde por nada. Nunca contraponha o critério ("pelo
+critério, esses não são frentes") nem repita a pergunta com outras palavras. A palavra "frente de trabalho" da abertura
+quer dizer um pedaço com alguém que cuida do dia a dia; se o diretor disse "frente" no outro sentido, a resposta dele
+à pergunta acima resolve.
+
+**Área de dentro de uma área de dentro** (`SKILL.md`, etapa 1, item 3), antes da pergunta da divisão, uma linha:
+
+> `<Área>` já é uma área de dentro de `<área de cima>`, e o LivupOS não cria áreas abaixo dela. Os pedaços que você
+> citar viram assuntos de `<Área>`, numa pasta cada; se algum precisar mesmo de área própria, vai no pedido ao admin.
 
 **Só frentes** (nenhuma área de dentro), a parada 2:
 
@@ -418,7 +437,12 @@ bloco 1:
 
 > Escrevi o mínimo de `<Área>`: a visão geral e o glossário. Antes de publicar, a gente passa o texto juntos, em
 > `<N>` blocos: cada um com o texto exatamente como sobe e de onde ele veio. Para cada bloco, me diga se fica, muda ou
-> sai. Por que: é o texto que a empresa vai ler em seu nome, e só sobe o que você viu. Se em algum momento quiser ver
+> sai:
+> - **fica**: o texto sobe como está ("ok", "certo" ou "segue" também valem);
+> - **muda**: me diga o que corrigir, com as suas palavras, e eu mostro como ficou;
+> - **sai**: o trecho não sobe.
+>
+> Por que: é o texto que a empresa vai ler em seu nome, e só sobe o que você viu. Se em algum momento quiser ver
 > o resto de uma vez, diga "pode passar o resto". `<Se algum bloco tem endereço técnico:>` Onde aparecer "(endereço
 > técnico)", o texto publicado leva o endereço que o sistema usa; esse você não precisa conferir.
 
@@ -442,6 +466,13 @@ O glossário em dois ou três blocos (termos da área; siglas; termos de outras 
 "fica" segue; "muda", aplique e mostre o trecho mudado no começo da mensagem seguinte ("Ficou assim:"), sem pergunta
 própria; "sai", tire; "não sei" num trecho
 das notas dele mantém o trecho (a fonte é ele), e num trecho deduzido tira o trecho.
+
+**Resposta solta.** A pessoa não precisa usar as três palavras. "Ok", "certo", "correto", "segue", "pode ir", "perfeito"
+sozinhos valem "fica". Uma correção sem a palavra ("o Criativo é de Growth") vale "muda" daquele trecho, e o resto do
+bloco fica. **Resposta que mistura sinais** ("Correto! Pode mudar", "segue com as mudanças", "para os próximos eu
+decido"): não adivinhe; a mensagem seguinte é só uma linha, com a leitura e a pergunta "Entendi que `<o bloco fica | muda
+<o quê>>`. É isso?", e o bloco seguinte vem só depois da resposta. Pergunta sobre o que
+as palavras querem dizer: explique de novo as três numa linha cada e repita o bloco, sem avançar.
 
 **Termos das reuniões** (`SKILL.md`, etapa 3, item 5: os de `glossario_pendentes` que são desta área e que a empresa
 pode ler), no bloco dos termos da área, um termo por linha:
@@ -552,9 +583,22 @@ depois (sem quem responde, ou inteira), numa linha: "`<Pedaço>` fica `<com voc�
 Uma pergunta por mensagem; a seguinte só depois da resposta (ou do "depois" ou "pular") da anterior. São quatro
 assuntos (sistemas, reuniões, indicadores e processos), cada um com uma pergunta curta e, se precisar, a de detalhe.
 
-> **5 de 6 · Sistemas, reuniões, indicadores e processos.** O mínimo está publicado. Agora quatro assuntos de
-> `<Área>`, uma pergunta de cada vez: os sistemas, as reuniões principais e, se você quiser, os indicadores e algum
-> processo.
+**Antes da etapa 5, a pausa honesta.** A abertura falou da estrutura e do mínimo, e isso está feito. A etapa 5 é
+trabalho a mais, e costuma levar outra conversa do mesmo tamanho, ou mais quando o material tem muitos sistemas ou
+números. Numa mensagem própria, antes da primeira pergunta da etapa, conte o que já há para ela (o que o material e o
+LivupOS já mostraram) e ofereça parar, com uma pergunta só:
+
+> O mínimo de `<Área>` está publicado: era o que combinamos para hoje. O que vem agora são os sistemas, as reuniões
+> principais e, se você quiser, os indicadores e algum processo. `<Se já sabe:>` Pelo que vi, são `<N>` sistemas e
+> `<M>` números para passar`<, e boa parte já está no material>`. Costuma ser outra conversa do tamanho desta. Seguimos
+> agora ou noutra conversa? Por que pergunto: eu guardo onde paramos, e na próxima começo daqui, sem repetir nada.
+
+"Noutra conversa" (ou "depois", "amanhã", "por hoje chega"): atualize o plano e vá para o fechamento (etapa 6), com a
+etapa 5 inteira no plano (seção 5, cada assunto como "depois"). "Agora" (ou "segue", "vamos"): a mensagem abaixo, sem repetir o que a pausa já disse.
+Não encurte a etapa para caber: o que ficar para depois fica inteiro, para a próxima conversa.
+
+> **5 de 6 · Sistemas, reuniões, indicadores e processos.** Quatro assuntos de `<Área>`, uma pergunta de cada vez: os
+> sistemas, as reuniões principais e, se você quiser, os indicadores e algum processo.
 >
 > **Sistemas.** `<Se já sabe algum:>` Já achei `<A>` e `<B>``<, e o material cita <C>>`. De que outro sistema os
 > processos de `<Área>` dependem hoje: um app interno, um serviço que a área contrata, ou uma planilha em que o time
@@ -591,22 +635,48 @@ uma pergunta, só sobre o que ficou em aberto:
 > **Indicadores.** `<Se <area>/indicadores já tem documentos:>` `<Área>` já tem `<N>` indicadores publicados
 > (`<M>` deles ligados às metas da estratégia, como `<indicador A>` e `<indicador B>`); os das metas você confere `<versão oficial: "na conferência da
 > área" | sem ela: "quando a versão oficial subir">`. Tem algum **outro** número
-> que `<Área>` acompanha no dia a dia? `<Senão:>` Que números `<Área>` acompanha? Para cada um, de onde vem o número: do catálogo do time de Dados, de uma
-> consulta, de um app, de uma planilha, ou "eu informo"? A definição de cada um eu escrevo e você confere na revisão. Por que
-> pergunto: cada indicador vira um documento curto que aponta para onde o número mora, para ninguém refazer a conta nem
-> ter duas versões. O lugar do número é o catálogo do time de Dados; o que ainda não está lá não trava nada, e eu deixo
-> pronta a mensagem para levar. A meta não entra aqui: fica na estratégia. Se preferir, "pular".
+> que `<Área>` acompanha no dia a dia, e de onde vem cada um? `<Senão:>` Que números `<Área>` acompanha, e de onde vem
+> cada um? Pode ser do catálogo de Dados, de uma consulta ou relatório, de um app ou sistema, de uma planilha, de uma
+> página do Notion ou outro documento, ou "eu informo": qualquer um serve. A definição de cada um eu escrevo e você confere na revisão. Por
+> que pergunto: cada indicador vira um documento curto que aponta para onde o número mora, para ninguém refazer a conta
+> nem ter duas versões. A meta não entra aqui: fica na estratégia. Se preferir, "pular".
 
-**O catálogo.** O lugar de toda métrica de área é o catálogo do time de Dados. Métrica fora dele, ou sem o
-mapeamento, merece atenção: a conta pode estar numa planilha só, ou haver duas versões. Isso não trava a leva; levar a
-métrica para o catálogo é o caminho. Com o conector de BigQuery ligado, para cada número, procure a candidata e compare
-a ficha com a definição e o recorte (`moldes.md`, Indicador, "Catálogo"); **nunca aponte pelo nome**. A definição da
-comparação é a do material ou a do diretor, nunca uma tirada do próprio catálogo: comparar a ficha com ela mesma não
-prova nada. O indicador só leva `fonte: catalogo` com a mesma conta e o mesmo recorte, e com o ok do líder na tabela
-das fontes (abaixo). Antes de mostrar, uma linha: "`<N>` desses já estão no catálogo do time de Dados, com a mesma
-conta; o `<nome>` tem um parecido (`<termo>`, que `<a diferença>`), e o `<nome>` não está. O lugar deles é o catálogo:
-no fim, eu deixo pronta uma mensagem para você mandar ao time de Dados." Toda métrica fora do catálogo entra na
-mensagem, inclusive as que vêm de app, de planilha e de "eu informo".
+**O conector do catálogo, antes de procurar.** O catálogo de Dados é o primeiro lugar onde a skill procura, e ela só
+o lê pela ferramenta `get_business_metrics`, do conector de BigQuery da Liv Up (nas configurações do Claude, "BigQuery
+Livup"). Antes da primeira busca, confira se a ferramenta está nesta conversa. Sem ela, não procure, não adivinhe e não
+diga que um número está ou não está no catálogo; numa mensagem própria, uma pergunta só:
+
+> Para conferir os números no catálogo de Dados, preciso do conector "BigQuery Livup", que não está ligado nesta
+> conversa. Dá para ligar em Configurações, Conectores (se ele não aparecer aqui depois, abra uma conversa nova e me
+> diga "retomar a carga"). Quer ligar agora, ou sigo sem o catálogo? Por que pergunto: com ele, eu mostro as
+> definições oficiais e você escolhe a da área; sem ele, cada número fica com a fonte que você disser.
+
+Ligou: siga com o catálogo. Na retomada com o conector ligado, os números da tabela "Números para conferir no
+catálogo" do plano passam primeiro por este fluxo. "Sigo sem": cada número fica com a fonte que a pessoa disser (`moldes.md`, Indicador, a
+tabela de `fonte`), e o plano anota "conferir no catálogo quando o conector estiver ligado". O número que ela disse que
+"está no catálogo" não é publicado sem o termo (seria apontar pelo nome): fica no plano, para a próxima conversa com o
+conector, e o resto da leva segue.
+
+**O catálogo, número por número** (`moldes.md`, Indicador, "O catálogo vem primeiro"). Para cada número, procure em
+`get_business_metrics` pelo nome e pelos sinônimos e leia a ficha de cada candidata; **nunca aponte pelo nome** nem
+escolha pela pessoa. Com candidatas, **um número por mensagem**, as opções e uma pergunta só:
+
+> Para `<número>`, o catálogo de Dados tem `<N>` opções:
+> - **`<termo A>`**: `<o que divide pelo quê, o recorte, numa linha>`.
+> - **`<termo B>`**: `<a diferença, numa linha>`.
+>
+> Qual delas `<Área>` acompanha? Podem ser mais de uma, ou nenhuma. Por que pergunto: o indicador aponta para a
+> definição oficial, e duas contas com o mesmo nome viram dois indicadores com nomes diferentes.
+
+A escolhida vira `fonte: catalogo`, com o id do termo em `catalogo`; duas escolhidas, dois indicadores. Nenhuma, ou o
+número sem candidata: a fonte que a pessoa disser, sem pergunta nova, e a parecida (se houve) vai em "Não confundir
+com". A exceção é quando a fonte que ela disse foi o próprio catálogo: aí não há outra fonte, e vem a pergunta de
+`moldes.md` ("Lá ele tem outro nome, ou o número sai de outro lugar?"), nunca um `dono_informa` em silêncio. Número sem candidata não ganha mensagem própria: a fonte dele aparece na tabela antes de publicar. **Qualquer
+fonte é um indicador completo:** o número da planilha, da página do Notion, do app ou o que a pessoa informa entra do
+mesmo jeito, apontando para onde mora hoje, sem recado a ninguém. Muitos números: os sem candidata vão direto para a
+tabela, e só os com opções ganham pergunta, um de cada vez; na primeira, uma linha antes das opções diz quantos são
+("São `<K>` números com opções no catálogo; os outros vão direto para a tabela."). Termo que já tem indicador na área
+(o mesmo id em `catalogo`) não entra nas opções: o indicador que existe é apontado, sem documento novo.
 
 > **Processos (opcional).** Tem algum processo de `<Área>` que você queira detalhar? Não é obrigatório. Se tiver um
 > que muita gente pergunta como funciona, ou que costuma dar erro, vale escrever: me diga qual, que ele vira o
@@ -617,19 +687,16 @@ líder vê as fontes juntas, numa tabela curta, e a pergunta do fim é uma só, 
 
 > Antes de publicar, os indicadores e de onde vem cada número:
 >
-> | Indicador | De onde vem o número | No catálogo? | Quem vai ler |
-> |---|---|---|---|
-> | `<nome>` | `<o catálogo de Dados (<termo>) \| a consulta salva \| o app <nome> \| a planilha <onde> \| <papel> informa>` | `<sim: <termo>, mesma conta e mesmo recorte \| definição tirada do catálogo (<termo>): é a mesma conta? \| parecido: <termo>, que <a diferença> \| não>` | `<a empresa toda \| quem é da área; a empresa toda quando <Área> abrir \| quem é da área>` |
->
-> `<Se há parecido ou não:>` Os `<N>` que não estão no catálogo vão na mensagem ao time de Dados, no fim.
+> | Indicador | De onde vem o número | Quem vai ler |
+> |---|---|---|
+> | `<nome>` | `<o catálogo de Dados (<termo>) \| a consulta <nome> \| o app <nome> \| a planilha <onde> \| a página do Notion <nome> \| <papel> informa>` | `<a empresa toda \| quem é da área; a empresa toda quando <Área> abrir \| quem é da área>` |
 >
 > `<O efeito da leva, de "A leva para publicar" (abaixo), sem a pergunta do fim.>`
 >
 > Se faz sentido, posso publicar?
 
-"De onde vem o número" é o que o documento vai apontar. "No catálogo?" diz "definição tirada do catálogo: é a mesma
-conta?" quando a única fonte da definição foi o próprio catálogo (o material e o diretor não a deram): aí o líder é
-quem compara. "Quem vai ler" sai de `aberta_para_a_empresa` (do `listar` com `estrutura: true`) e do sigilo do
+"De onde vem o número" é o que o documento vai apontar, nas palavras da pessoa (a coluna basta: o termo do catálogo,
+quando há, já aparece nela). "Quem vai ler" sai de `aberta_para_a_empresa` (do `listar` com `estrutura: true`) e do sigilo do
 documento: área aberta e documento sem restrição, "a empresa toda"; área ainda fechada, "quem é da área; a empresa
 toda quando `<Área>` abrir"; documento restrito, "quem é da área". O "pode publicar" (ou o sim a essa pergunta) é o ok
 da leva; "muda" na tabela (outra fonte, não apontar) se aplica, e a tabela volta uma vez, como no "Ficou assim:" da
@@ -672,6 +739,16 @@ A leva para publicar, com o efeito:
 
 Na leva que tem indicadores, este efeito vem depois da tabela das fontes (etapa 5), e o "Posso publicar?" dá lugar ao
 "Se faz sentido, posso publicar?" da tabela: uma pergunta só, que continua sendo o ok explícito de publicar.
+
+**A pergunta de publicar vem sozinha** (regra 3). Nunca junte com outra ("tem mais algum sistema? Se não, responda só
+'pode publicar'"): primeiro a outra pergunta, com a resposta; depois, numa mensagem própria, o efeito e o "Posso
+publicar?".
+
+**Documentos parecidos** (muitos indicadores, muitas fichas de sistema na mesma leva). Mostrar o texto inteiro de cada
+um cansa e esconde o que importa. Mostre um inteiro, exatamente como sobe, como exemplo; os outros numa tabela com só
+o que varia (o nome, a definição, de onde vem o número, quem responde), que é o texto que sobe nessas partes; o resto é
+igual ao exemplo. O "Se quiser ler algum inteiro antes, me diga." vale como em qualquer leva. Passando de 20 documentos, a
+publicação sai em duas chamadas: diga isso no efeito ("sai em duas partes, com este mesmo ok"), sem pergunta à parte.
 
 **Nota fora de uma leva** (`contexto_liv_up_depositar`: uma divergência, o que falta fora da área), o efeito antes,
 numa pergunta:
@@ -768,14 +845,14 @@ Checklist (a skill confere sozinha e mostra só o que falhou):
       "quem decide".
 - [ ] Sistemas: a pergunta foi feita; nenhum sistema de outra área (inclusive tech) descrito (só link); cada sistema
       que a área administra e entrou tem a ficha em `<area>/sistemas/`, sem dado, credencial nem estrutura de tabela.
-      "Depois" não é falha: fica no plano.
+      "Depois" não é falha: fica no plano. "Noutra conversa" na pausa antes da etapa 5 também não.
 - [ ] Reuniões: a pergunta foi feita; as que o diretor citou e as que já geram ata estão na seção "Rituais" da visão geral, no formato de
       uma linha (nome, cadência, quem conduz, o que decide), sem 1:1 nem comitê de pessoas. "Depois" não é falha:
-      fica no plano.
+      fica no plano. "Noutra conversa" na pausa antes da etapa 5 também não.
 - [ ] Se citou um processo: ele está no plano como o primeiro documento da leva seguinte.
 - [ ] Se houve indicadores: cada indicador tem a definição e de onde vem o número; nenhum traz meta nem fórmula;
-      nenhum aponta para o catálogo só pelo nome; o líder viu a tabela das fontes antes de publicar; toda métrica fora
-      do catálogo está na mensagem ao time de Dados.
+      cada `fonte` é um dos cinco valores; nenhum aponta para o catálogo só pelo nome (o termo foi escolhido pela
+      pessoa entre as opções); o líder viu a tabela das fontes antes de publicar.
 - [ ] As áreas de dentro conferidas e com ok foram criadas (ou estão no pedido ao admin, com o motivo; as que ficaram
       para depois estão nas pendências do plano); o pedido ao
       admin, se houver, está entregue; as mensagens às áreas de dentro, se o mínimo saiu, também.
@@ -802,8 +879,8 @@ Depois, as sugestões que valem (cada uma numa linha, e a pessoa decide):
 >   oficial, e manter com ele o que é trabalho do time.
 > - `<N>` termos são de sistema que ainda não têm ficha em `tech/sistemas`. Deixei a lista numa nota da área; se
 >   quiser, leve a tech.
-> - `<N>` métricas de `<Área>` ainda não estão no catálogo do time de Dados, que é o lugar delas. Nada espera por isso,
->   mas levar para lá é o caminho: a mensagem ao time de Dados está abaixo, pronta para você mandar.
+> - `<Só se a pessoa seguiu sem o conector do catálogo:>` `<N>` números ficaram para conferir no catálogo de Dados:
+>   na próxima conversa, com o conector "BigQuery Livup" ligado, eu mostro as opções e você escolhe.
 > - A `<skill ou agente do time>` tem uma cópia das regras que agora estão publicadas. O ideal é ela passar a ler daqui.
 > - `<N>` notas do seu Livup Brain viraram texto oficial. Se quiser, eu ponho em cada uma o link para o documento.
 >   Só com o seu ok, e sem mexer no diário nem nas reuniões.
@@ -812,28 +889,6 @@ Depois, as sugestões que valem (cada uma numa linha, e a pessoa decide):
 >   a conferência da área.
 > - `<Só se a área tem a estratégia 2027 preliminar:>` A estratégia de `<Área>` está no LivupOS, ainda preliminar. A
 >   conferência é uma conversa à parte, que pode ser dividida entre o time ("quero conferir a estratégia de `<Área>`").
-
-**A mensagem ao time de Dados** (quando há métrica na lista do time de Dados, `moldes.md`, Indicador), no mesmo padrão
-das mensagens às áreas de dentro: a skill escreve, a pessoa manda (regra 2). **Para quem:** descubra na hora, no
-LivupOS (`contexto_liv_up_buscar`): quem responde pelo catálogo de métricas ou pelo projeto que leva as métricas das
-áreas ao catálogo; se a área tem um data steward citado nos documentos dela, ele também. Use o nome (regra 14) só se o
-documento achado for de fato sobre o catálogo de métricas; senão, ou sem achar ninguém, "o time de Dados". Nunca
-invente o nome.
-
-> Oi, `<quem responde pelo catálogo | time de Dados>``<, e <data steward da área>>`. Na carga do contexto de `<Área>` no
-> LivupOS, `<N>` métricas da área ficaram fora do catálogo de Dados. O lugar delas é o catálogo: vocês podem levá-las
-> para lá?
->
-> - **`<métrica>`**: `<definição em uma linha>`. Hoje o número vem `<de uma consulta | do app <nome> | da planilha
->   <onde> | de <papel>, que informa>`.
-> - **`<métrica>`**, parecida com `<termo do catálogo>`: `<definição em uma linha>`. Hoje vem `<de onde>`. A diferença:
->   `<o termo divide por X; aqui é por Y>`. Precisa criar o recorte.
->
-> Quem responde por elas em `<Área>`: `<nome de quem responde pelo indicador, ou por <Área>>``<; por <métrica>,
-> <nome>>`.
-> `<Sem o conector de BigQuery:>` Não consegui conferir no catálogo: alguma pode já estar lá com outro nome.
-
-Guarde a mesma mensagem no plano (seção 8), para a próxima conversa não montar de novo.
 
 ## Quando travar
 

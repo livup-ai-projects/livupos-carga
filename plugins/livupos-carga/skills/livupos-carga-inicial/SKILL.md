@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-03.4"
+  versao: "2026-12-04.1"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -101,7 +101,8 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    ferramenta de envio (Slack, Gmail, Calendar, Notion comment). Mensagens e perguntas a outras pessoas saem prontas
    para copiar. Ler o Slack para achar o e-mail de alguém pelo nome é leitura e pode.
 3. **Publica só depois do "pode publicar" explícito.** Quem responde e quem substitui publicam direto: diga isso antes
-   da chamada.
+   da chamada. A pergunta de publicar vem sempre sozinha, no fim do efeito: nunca como atalho de outra pergunta ("se
+   não tiver mais nenhum, responda só 'pode publicar'"), porque aí a resposta a uma vale pela outra.
 4. **Toda afirmação cita uma fonte que qualquer pessoa abre**, ou a confirmação de quem responde pela área, com a data.
    Vault pessoal não é fonte citável: é pista (`references/fontes.md`, seção 5), e vira fonte quando o diretor confirma.
 5. **Não preenche lacuna com suposição plausível.** Sem fonte, vira pergunta ou "Em aberto".
@@ -117,11 +118,11 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    mostrar qualquer texto (`references/tipos-de-contexto.md`, área sensível). Material com dado de pessoa não se abre
    pelo título; se o diretor colar, o dado não se repete na conversa, no plano nem no documento.
 9. **O indicador aponta, não copia, e a meta só entra na estratégia.** O documento do indicador traz a definição em uma
-   ou duas linhas e de onde vem o número (`references/moldes.md`, Indicador); a conta mora no catálogo de Dados; a meta
-   mora na estratégia do ano (publicada pelo time central e conferida na conferência da área). **O lugar de toda
-   métrica de área é o catálogo do time de Dados:** a que está fora dele não trava nada, mas vai na mensagem pronta ao
-   time de Dados, e o indicador só aponta para um termo do catálogo com a mesma conta e o mesmo recorte, nunca pelo
-   nome.
+   ou duas linhas e de onde vem o número (`references/moldes.md`, Indicador); a conta mora na fonte; a meta mora na
+   estratégia do ano (publicada pelo time central e conferida na conferência da área). **O catálogo de Dados é o
+   primeiro lugar onde se procura,** com o conector de BigQuery da Liv Up ligado: com candidatas, a pessoa escolhe entre
+   as opções, nunca pelo nome; sem, a fonte é a que ela disser (consulta, app, planilha, página do Notion ou "eu
+   informo"), e o indicador é completo do mesmo jeito. A skill não manda ninguém falar com o time de Dados.
 10. **Antes de toda ação com efeito, diga o efeito em linguagem simples e espere o ok.** Criar área de dentro, trocar
     quem responde por ela, publicar, entregar o pedido ao admin, depositar nota, registrar o resultado: diga o que acontece, quem passa a ver, quem passa a decidir e como se
     desfaz. Os textos estão em `references/conducao.md` e `references/subareas.md`. Se a pessoa responder sem ter
@@ -210,7 +211,12 @@ pergunte numa linha qual é a área.
    mesma pessoa nos dois papéis ou um papel nulo: `references/conducao.md`, etapa 1. **Sem `responsaveis`** (conector
    antigo): os nomes saem dos metadados de um documento da área (`contexto_liv_up_buscar` com `filtros.areas`); com a
    área vazia, pergunte, em linguagem simples.
-3. **Que área montar.** Se a área tem `area_pai`, ela é uma área de dentro: diga de qual. Se o pedido é de um time que
+3. **Que área montar.** Se a área tem `area_pai`, ela é uma área de dentro: diga de qual. **Veja já o nível dela:**
+   `contexto_liv_up_listar` da área de cima com `estrutura: true`; se a de cima também tem `area_pai`, a área é uma
+   área de dentro de uma área de dentro, e o LivupOS não cria áreas abaixo dela (o líder cria até esse nível). Então a
+   etapa 2 vai direto para "Só frentes" (`conducao.md`, etapa 2): os pedaços viram assuntos da área, e o que precisar
+   mesmo de área própria vai ao pedido ao admin. Diga isso numa linha antes da pergunta da divisão, nunca depois da
+   árvore e do "posso criar?". Se o pedido é de um time que
    já é área de dentro (aparece em `subareas` ou no `listar` da raiz), refaça os itens 1 e 2 nela: quem responde pela
    diretoria também publica lá e pode rodar a carga dela. Se o pedido é de um time que tem área própria fora desta
    (`marketplace` ao lado de `novos-canais`), pergunte onde o time fica, para não partir o contexto em dois lugares.
@@ -279,7 +285,9 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
    plataforma (sem as de um membro só, item 1) ou o LivupOS tem e o diretor não disse ("na plataforma de apps, `<Área>`
    também tem `<A>` e `<B>`: são áreas de dentro hoje também?"); se ele não respondeu à abertura sobre a divisão, a pergunta da abertura de novo.
    O que o diretor disse e a plataforma não tem entra do mesmo jeito. Pedaço que ele diz que é dele mesmo, ou de "todo
-   mundo", é frente; na dúvida, pergunte numa linha.
+   mundo", é frente; na dúvida, pergunte numa linha. **O que o diretor chama de frente é frente:** a skill não converte
+   em área de dentro nem rebate com o critério; se ele citou alguém junto, a pergunta "Na dúvida" (`conducao.md`, etapa
+   2) uma vez, para todos os pedaços juntos, e a resposta dele vale como veio.
 3. **Quem responde e quem substitui em cada uma:** uma pergunta só, com a tabela já preenchida com o que se sabe (o
    gestor da plataforma, quem o LivupOS já tem, o nome que o diretor deu) e o porquê dos dois papéis
    (`conducao.md`, etapa 2). "Não sei" é aceito: substituto em branco; sem quem responde, a área de dentro **nova não
@@ -330,7 +338,9 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
    depois o efeito em linguagem simples (o que é uma área de dentro, o que muda para quem responde, aberta ou fechada,
    como se desfaz) e "posso criar?". Com **uma área de dentro nova só**, a conferência e o efeito vão na mesma
    mensagem, com uma pergunta ("Está tudo certo para eu criar `<nome>` agora?"). **Só com o sim explícito**, `contexto_liv_up_criar_area` uma por área, e o
-   resultado numa mensagem. Se quem roda é quem substitui, antes da primeira conferência a pergunta do acordo de quem
+   resultado numa mensagem. Depois de criar, leia o nome que o LivupOS gravou para quem responde e quem substitui
+   (`listar` com `estrutura: true`) e use esse nas mensagens da etapa 4; se difere do que o diretor disse, diga numa
+   linha, sem pergunta. Se quem roda é quem substitui, antes da primeira conferência a pergunta do acordo de quem
    responde; sem o acordo, não cria. Troca de quem responde numa área de dentro que já existe: a mesma conferência, o efeito, o ok e
    `contexto_liv_up_definir_dono`. Se a ferramenta não aparece ou a plataforma recusa, aquela área vai ao pedido ao
    admin, com o motivo em linguagem simples (`subareas.md`, seção 3, a tabela das recusas).
@@ -416,6 +426,10 @@ central, preliminares, e são conferidos na conferência da área).
      grande) no começo da mensagem do bloco seguinte, sem pergunta própria ("Ficou assim:"). Se era o último bloco (ou
      o resto), o "pode publicar" dele não vale mais: mostre o que ficou e pergunte de novo, uma vez ("Ficou assim.
      Posso publicar?"). Nada sobe que a pessoa não viu. "Sai": tire do texto e anote no plano.
+   - A abertura da revisão explica as três palavras, uma linha cada, uma vez. "Ok", "certo" e "segue" valem "fica"; uma
+     correção sem a palavra vale "muda" daquele trecho. Resposta que mistura sinais ("Correto! Pode mudar"): uma linha
+     com a leitura ("Entendi que `<...>`. É isso?") antes do bloco seguinte, nunca um palpite (`conducao.md`, etapa 3,
+     "Resposta solta").
    - O marcador "(endereço técnico)" se explica uma vez só, na abertura da revisão (`conducao.md`, etapa 3, "Revisão"):
      no texto publicado, ali vai o endereço que o sistema usa, e a pessoa não precisa conferir. Sem isso, ela lê o
      marcador como texto que vai subir.
@@ -475,7 +489,10 @@ mínimo ainda não foi publicado, diga isso e ofereça seguir dele.
 
 ## Etapa 5: sistemas, reuniões, indicadores e processos
 
-Logo depois do mínimo publicado (ou das mensagens da etapa 4). Quatro perguntas, uma por vez, cada uma com o porquê
+Logo depois do mínimo publicado (ou das mensagens da etapa 4). **Antes da primeira pergunta, a pausa honesta**
+(`conducao.md`, etapa 5): a etapa 5 é trabalho a mais que a abertura não contou, e a pessoa escolhe seguir agora ou
+noutra conversa; "noutra conversa" vai para o fechamento, com a etapa 5 inteira no plano, e não é falha. Depois, quatro
+perguntas, uma por vez, cada uma com o porquê
 (`conducao.md`, etapa 5), nesta ordem: sistemas, reuniões, indicadores, processos. Os sistemas e as reuniões são base
 de toda área: a pergunta sempre é feita, e "depois" é resposta (fica no plano como pendência,
 para a próxima conversa). Os indicadores e os processos são opcionais: "pular" não deixa pendência. Não pese a mão:
@@ -524,12 +541,15 @@ são quatro assuntos, uma pergunta curta de cada vez, e o diretor responde o que
   documento de indicador do mesmo jeito, com a `definicao` tirada de lá (a linha de fonte cita o documento), sem
   perguntar a definição de novo; o termo do glossário passa a apontar para o indicador, e o documento de `geral/` também:
   troca a cópia da definição pelo link (alteração dele, com o ok, na mesma leva; regra 9). Para cada número novo, a definição em uma ou duas linhas e de onde vem o
-  número (`moldes.md`, Indicador), com a busca no catálogo de Dados: a ficha da candidata (fórmula, unidade,
-  granularidade, filtros) comparada com a definição, nunca só o nome. O id do termo do catálogo é opcional. Antes de
-  publicar a leva com indicadores, o líder vê as fontes juntas numa tabela (indicador, de onde vem o número, no
-  catálogo?, quem vai ler) e responde uma pergunta só, o ok explícito: "Se faz sentido, posso publicar?" (`conducao.md`,
-  etapa 5). Toda métrica fora do
-  catálogo, inclusive as de app, planilha e "eu informo", vai na mensagem ao time de Dados, no fechamento.
+  número (`moldes.md`, Indicador). **Antes de procurar no catálogo, confira se `get_business_metrics` está na conversa**
+  (o conector "BigQuery Livup"); sem ela, peça para ligar, ou siga com a fonte que a pessoa disser (`conducao.md`, etapa
+  5, "O conector do catálogo"). Com ela, para cada número, as candidatas do catálogo viram opções (o nome e a diferença
+  numa linha, sem SQL), um número por mensagem, e a pessoa escolhe qual é a da área, mais de uma ou nenhuma: a
+  escolhida vira `fonte: catalogo` com o id. Sem candidata, ou nenhuma escolhida: a fonte que a pessoa disser, sempre
+  um dos cinco valores (`moldes.md`, Indicador, a tabela de `fonte`: planilha e página do Notion são `planilha`, o
+  número que ela passa é `dono_informa`). Antes de publicar a leva com indicadores, o líder vê as fontes juntas numa
+  tabela (indicador, de onde vem o número, quem vai ler) e responde uma pergunta só, o ok explícito:
+  "Se faz sentido, posso publicar?" (`conducao.md`, etapa 5).
 - **Processos (opcional, leve):** se há algum processo do time que o diretor queira detalhar, de preferência o que
   muita gente pergunta como funciona ou que costuma dar erro. Não é obrigatório. O que ele citar entra no plano como o
   primeiro documento da leva seguinte (molde "Processo e regra"), feito hoje ou noutra conversa, como ele preferir.
@@ -578,7 +598,10 @@ Para o que é da diretoria e não de uma área de dentro, depois do mínimo. Seg
 4. **Escrever** pelo molde do tipo (`moldes.md`, `tipos-de-contexto.md`), com a coerência com o que já existe
    (etapa 5), 1 a 3 mil tokens, fonte em cada afirmação,
    "Em aberto" curto no fim. ⏸ Mostre a leva com o efeito (`conducao.md`, "Levas seguintes") e publique com o ok,
-   até 20 mudanças por chamada, origem `carga-inicial/<area>/leva-<n>`. Notas (divergência, o que falta fora da área):
+   até 20 mudanças por chamada, origem `carga-inicial/<area>/leva-<n>`. **Muitos documentos parecidos** (indicadores,
+   fichas de sistema): na revisão, um inteiro como exemplo e os outros numa tabela com só o que varia
+   (`conducao.md`, "Levas seguintes", "Documentos parecidos"). Mais de 20 mudanças: diga antes do ok que a publicação
+   sai em duas chamadas, com o mesmo ok. Notas (divergência, o que falta fora da área):
    `contexto_liv_up_depositar`, uma por assunto, com proveniência completa; nunca invente `afirmado_por` nem `data_fato`.
 
 ## Recusas na publicação
@@ -605,9 +628,7 @@ Confira você mesmo o checklist de `references/conducao.md` (fechamento). ⏸ Mo
   que difere da estratégia publicada, para a conferência da área (etapa 1, item 5);
 - se a área tem a estratégia 2027 preliminar (etapa 1, item 5): uma linha dizendo que a conferência dela é uma conversa
   à parte, que qualquer pessoa da área pode conduzir por partes ("quero conferir a estratégia de <área>");
-- as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento);
-- a mensagem ao time de Dados, pronta para ele mandar, se alguma métrica ficou fora do catálogo (`conducao.md`,
-  fechamento: o "para quem" sai do LivupOS na hora; sem achar ninguém, "o time de Dados").
+- as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento).
 
 Termine com duas mensagens, uma pergunta em cada (`conducao.md`, fechamento): o efeito de registrar o resumo da carga (sem nome de pessoa, visto pelo time do LivupOS)
 e a data da próxima conversa. Com o ok, `contexto_liv_up_registrar_resultado` (sem nome de pessoa nem dado sensível).
@@ -631,8 +652,9 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
    quem é dono dele, com a mensagem pronta, e diga quem precisa conferir o resto.
 4. **C4, item a item:** a estratégia (objetivos, pilares, "Em aberto"), cada meta, cada indicador e cada projeto.
    Antes de cada pergunta, o que é aquilo e de onde veio. "Segue, muda ou sai", com o efeito antes do ok. Em cada
-   indicador, a skill confere o catálogo antes de perguntar (o termo que ele já aponta, ou a candidata) e só aponta com
-   a mesma conta e o mesmo recorte, com o efeito e o ok daquele indicador; no fim dos indicadores de cada objetivo, a
+   indicador, a skill confere o catálogo antes de perguntar (com o conector "BigQuery Livup" ligado): o termo que ele
+   já aponta, numa linha; sem termo, as candidatas viram opções e a pessoa escolhe (a escolha é o "muda" daquele
+   indicador, com o efeito e o ok dele); no fim dos indicadores de cada objetivo, a
    tabela das fontes, só uma leitura de volta, que não grava nada (5.3).
    Os apps e sistemas da área são um pedaço próprio (5.5): a triagem dos apps core da plataforma e os sistemas de que a
    área depende, com a ficha pelo molde de sempre.
@@ -653,8 +675,7 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
    a justificativa padrão, curta. Aprovação: primeiro a Liv Up, depois a área, que publica.
 9. **C7b, o manifesto:** os caminhos que abrem e os que ficam restritos, guardado numa nota restrita, e o pedido
    pronto ao admin, que é quem troca o sigilo. Área sigilosa: a abertura depende do admin maior.
-10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo e, se algum indicador
-    ficou fora do catálogo, a mensagem ao time de Dados.
+10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
 
 Antes do start, a skill lê se o acompanhamento de projetos está ligado; desligado, a conferência segue, o start fica
 pendente (no "Em aberto" e no registro) e se faz depois, numa conversa curta, sem conferir de novo. Conector antigo (sem a ferramenta de registro
@@ -686,6 +707,11 @@ O plano e o pedido ao admin (com os e-mails) ficam fora do LivupOS.
   "Tom", "O plano, para a pessoa"). Se a pasta é um Livup Brain, pergunte antes onde guardar (por exemplo, um
   projeto "Carga do LivupOS" em `10-Projetos/`, que o dono nomeia): o Brain não cria pasta nem projeto que o dono não
   nomeou. Anote o caminho no próprio plano.
+- **O plano registra só o que já aconteceu nesta conversa.** Uma mensagem só fica "entregue" depois que apareceu
+  pronta na conversa; um documento só fica "publicado" com o número da mudança; o que vem depois fica como "falta".
+  **Depois de um resumo automático** (a conversa ficou longa e o começo virou resumo), antes da próxima mensagem,
+  releia o plano e a seção da etapa atual deste arquivo e das referências: o que o plano diz e a conversa não mostra
+  se confere antes de seguir, e nada se pergunta de novo.
 - **No Claude do navegador ou no chat do app (sem pasta):** entregue os arquivos para baixar na parada 2, depois de
   publicar o mínimo, no fechamento e sempre que a pessoa disser que vai parar. A cada arquivo entregue (no Claude
   Code, a cada bloco respondido), atualize a "Versão do plano" com a data e a hora. O nome não muda; diga "o arquivo que
@@ -697,8 +723,10 @@ Sem as ferramentas `contexto_liv_up_*`, o conector LivupOS não está ligado: di
 configurações do Claude (Conectores). Sem o conector da plataforma de apps (`list_projects`, `list_files`,
 `get_file`, `list_areas`), a leitura de app cai para o que a pessoa colar e a etapa 2 não tem a divisão da plataforma
 para comparar; sem o Slack, os e-mails do pedido vêm do diretor; sem o
-conector de BigQuery da Liv Up, o indicador fica com a fonte que o diretor disser e vai para a lista "conferir no
-catálogo". Não escreva o contexto em outro lugar como substituto.
+conector de BigQuery da Liv Up ("BigQuery Livup", a ferramenta `get_business_metrics`), a skill não procura no
+catálogo nem diz que um número está ou não está lá: pede para ligar e, se a pessoa preferir seguir, o indicador fica
+com a fonte que ela disser (na conferência, a de hoje) e o plano anota "conferir no catálogo quando o conector estiver
+ligado". O número que ela diz que "está no catálogo" não sobe sem o termo: nunca `fonte: catalogo` sem o id escolhido. Não escreva o contexto em outro lugar como substituto.
 
 ## Captura da estratégia (time central)
 

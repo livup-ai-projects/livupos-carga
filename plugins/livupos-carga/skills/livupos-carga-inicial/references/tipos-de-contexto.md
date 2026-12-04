@@ -72,8 +72,8 @@ Um documento curto por tema (os valores, os comportamentos de alta performance),
 
 ## Regra de cálculo
 
-Se o resultado é uma métrica (taxa, índice, absenteísmo, turnover), é Indicador: a conta fica na camada semântica
-do BigQuery (regra 9) e, se ainda não está lá, vai para a lista do que falta fora da área. Regra de cálculo cobre
+Se o resultado é uma métrica (taxa, índice, absenteísmo, turnover), é Indicador (`moldes.md`, Indicador): o catálogo de
+Dados primeiro; senão, a fonte que a pessoa disser (regra 9). Regra de cálculo cobre
 classificação e elegibilidade que não são métrica.
 
 Conhecimento do tipo "o que considerar, o que não considerar, como classificar". Exemplo: a prévia da folha, com o que

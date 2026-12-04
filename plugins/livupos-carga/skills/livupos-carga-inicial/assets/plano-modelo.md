@@ -107,18 +107,13 @@ publicada entra, para a conferência da área (`references/forma-comum.md`, seç
 
 ## 8. O que falta fora da área
 
-| Termo | Onde mora ou quem conhece ("métrica: mensagem ao time de Dados", "sistema: tech") |
+| Termo | Onde mora ou quem conhece ("sistema: tech") |
 |---|---|
 
-### Métricas fora do catálogo de Dados (a mensagem ao time de Dados)
+### Números para conferir no catálogo (só se a conversa seguiu sem o conector "BigQuery Livup")
 
-O lugar da métrica é o catálogo do time de Dados; a que está fora dele não trava nada e vai na mensagem pronta
-(`conducao.md`, fechamento), que quem roda manda.
-
-| Métrica | Definição (uma linha) | De onde vem hoje | No catálogo (não · parecida: termo e diferença · conferir) | Quem responde na área |
-|---|---|---|---|---|
-
-Para quem (achado no LivupOS na hora; sem ninguém, "o time de Dados"): <...> · mensagem: <entregue AAAA-MM-DD | ainda não>
+| Número | De onde vem hoje (o que a pessoa disse) | Publicado? (sim, com essa fonte · não: espera o catálogo) |
+|---|---|---|
 
 ## 9. Perguntas
 

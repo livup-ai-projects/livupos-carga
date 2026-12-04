@@ -11,7 +11,7 @@ há espaço `ontologia` nem ontologia de área.
 | dimensões: canal, modal, motivo de contato (a lista de valores) | o que a área decide sobre uma métrica: que unidades entram no CPO, o que conta como atraso (a meta do ano vai para `estrategia/`, não para a carga) |
 | sistemas de tech e tabelas: o sistema de entregas, o ERP, a tabela de pontos de entrega | processos: fechamento, carregamento, gestão de parceiros; o uso dos sistemas da área (para que serve, quem usa, quem cuida) |
 | fluxos entre sistemas | vocabulário e referências do time |
-| a conta das métricas: fica na camada semântica do BigQuery, não na ontologia nem na área | |
+| a conta das métricas: fica na fonte (o catálogo de Dados primeiro; senão a consulta, o app ou o arquivo), não na ontologia nem na área | |
 
 Critério de entrada na ontologia: ter identidade estável e morar em algum lugar (sistema, tabela, consulta, planilha,
 pasta do Drive).
@@ -40,13 +40,11 @@ pasta do Drive).
    **Existe só em parte** (há documento da integração com o sistema, como o envio de pedidos ao sistema de entregas, mas não do
    sistema em si): link para o que existe e o sistema vai para a lista do item 3.
 3. **Não existe:** vai para a lista "o que falta fora da área": nome, definição curta, onde mora (sistema,
-   tabela ou planilha), de que documento da área veio, quem conhece (papel). Métrica que não está na camada semântica
-   do BigQuery entra na mesma lista, marcada "métrica, para o catálogo de Dados"; a parecida (um termo do catálogo com
-   outro recorte ou outro denominador) também, com o termo mais próximo e a diferença.
+   tabela ou planilha), de que documento da área veio, quem conhece (papel). Métrica não entra nesta lista: ela vira
+   indicador com a fonte que a pessoa disser (`moldes.md`, Indicador), esteja ou não no catálogo de Dados.
    A lista entra sempre como **uma nota da área** (`origem.ref`: `carga-inicial/<area>/o-que-falta-fora-da-area`),
    mostrada antes de publicar a leva. A skill não propõe nada noutro espaço: uma proposta lá chega a outro owner, e a carga só fala
-   com quem está rodando. No fechamento, sugere ao owner levar a lista a tech (as fichas dos sistemas) e entrega a
-   mensagem pronta ao time de Dados com as métricas fora do catálogo (`conducao.md`, fechamento), que o owner manda.
+   com quem está rodando. No fechamento, sugere ao owner levar a lista a tech (as fichas dos sistemas).
 4. A área não tem ontologia: não escreva nada de ontologia na área, nem um documento que descreva sistema de tech,
    tabela ou integração. Sistema
    da área tem documento, mas só a parte humana (para que serve, quem usa, quem cuida), nunca a estrutura.

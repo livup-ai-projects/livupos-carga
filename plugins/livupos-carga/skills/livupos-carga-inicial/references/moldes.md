@@ -82,9 +82,9 @@ vai para a lista).
 ## Indicador
 
 Opcional, depois do mínimo (`SKILL.md`, etapa 5). Um documento por indicador, em `<area>/indicadores/<indicador>`
-(nunca dentro de `geral/`), `tipo: referencia`. **Aponta, não copia:** a conta e a definição técnica moram no catálogo do
-time de Dados (o glossário de negócio do BigQuery, que o Claude lê por `get_business_metrics`) ou numa tabela; o
-documento guarda a definição nas palavras da área e de onde vem o número. **Não traz meta** (a meta mora na estratégia
+(nunca dentro de `geral/`), `tipo: referencia`. **Aponta, não copia:** a conta e a definição técnica moram na fonte: o catálogo
+do time de Dados (o glossário de negócio do BigQuery, que o Claude lê por `get_business_metrics`), uma consulta, um app
+ou um arquivo; o documento guarda a definição nas palavras da área e de onde vem o número. **Não traz meta** (a meta mora na estratégia
 do ano; a achada no material vai para o plano como "espera a estratégia" ou, depois da versão oficial, para a lista da
 conferência) e **não traz a fórmula**.
 
@@ -98,7 +98,7 @@ titulo: "<Nome do indicador> (<sigla>)"
 resumo: "<o que mede e para que a área usa, numa frase>"
 definicao: "<uma ou duas linhas, nas palavras da área: o que mede e o que conta>"
 fonte: <catalogo | consulta | app | planilha | dono_informa>
-catalogo: <id do termo no catálogo de Dados>      # opcional, só com fonte: catalogo e o id em mãos
+catalogo: <id do termo no catálogo de Dados>      # só com fonte: catalogo: o id do termo que a pessoa escolheu
 tipo_indicador: <metrica | pesquisa>               # opcional: pesquisa é nota de questionário (eNPS, satisfação)
 ---
 
@@ -107,40 +107,53 @@ tipo_indicador: <metrica | pesquisa>               # opcional: pesquisa é nota 
 > Fonte: <fontes e datas>.
 
 - **Definição:** <a mesma do cabeçalho>.
-- **De onde vem o número:** <o catálogo de Dados (o nome da métrica) | a consulta salva (link) | o app da plataforma
-  (link) | a planilha (onde mora) | "quem responde informa" (quem e onde)>.
+- **De onde vem o número:** <o catálogo de Dados (o nome do termo) | a consulta salva (link) | o app ou o sistema
+  (link) | a planilha, a página do Notion ou o documento (onde mora) | "quem responde informa" (quem e onde)>.
 - **Quem responde:** <papel ou área de dentro>, se não for quem responde pela área.
 - **Frequência:** <com que frequência é olhado e em que ritual>, se o diretor disse.
-- **Não confundir com:** <homônimo>, se houver.
+- **Não confundir com:** <homônimo, ou o termo parecido do catálogo e a diferença em uma linha>, se houver.
 
 ## Em aberto
 - <o que falta>. Responde: <papel>.
 ```
 
-- **`fonte`:** `catalogo` (a métrica está no catálogo de Dados), `consulta` (uma consulta salva), `app` (um app da
-  plataforma), `planilha`, ou `dono_informa` (o número não está em sistema nenhum: quem responde informa). **O lugar da
-  métrica é o catálogo do time de Dados.** Métrica fora dele, ou sem o mapeamento, merece atenção: a conta pode estar
-  numa planilha só, ou haver duas versões dela. Isso não trava: a `fonte` é a que existe hoje, e levar a métrica para o
-  catálogo é o caminho (a lista do time de Dados, abaixo).
-- **Catálogo:** se o conector de BigQuery da Liv Up está ligado, procure a métrica em `get_business_metrics` pelo nome
-  e pelos sinônimos e leia a ficha da candidata: a fórmula, a unidade, a granularidade e os filtros implícitos. **Nunca
-  aponte pelo nome:** compare a ficha com a definição e o recorte do indicador (dois termos com o mesmo nome podem
-  dividir por coisas diferentes).
-  - **Mesma conta e mesmo recorte:** aponta, com o ok de quem roda (na carga, a tabela das fontes antes de publicar,
-    `conducao.md`, etapa 5; na conferência, a pergunta de `conferencia.md`, 5.3): `fonte: catalogo` e o id em
-    `catalogo`.
-  - **Outro recorte ou outro denominador:** não aponta. Fica a fonte que o diretor disser, e a métrica entra na lista do
-    time de Dados como parecida ("criar o recorte"), com o termo mais próximo e a diferença.
-  - **Nenhuma candidata:** a fonte que o diretor disser, e a métrica entra na lista do time de Dados.
-  Sem o conector, a fonte que o diretor disser e a lista "conferir no catálogo".
-- **A lista do time de Dados:** toda métrica que não ficou com `fonte: catalogo` e o id, inclusive as de `app`,
-  `planilha` e `dono_informa`. Ela entra na nota do que falta fora da área e no plano (seção 8) e vira, no fim, a
-  mensagem pronta ao time de Dados (`conducao.md`, fechamento; na conferência, `conferencia.md`, C8). A skill escreve, a
-  pessoa manda.
-- **A definição** a skill escreve (do catálogo, do material ou do que o diretor disse) e passa na revisão em blocos; não
-  é pergunta à parte. A comparação com o catálogo usa a definição do material ou do diretor, nunca uma tirada do próprio
-  catálogo; quando só o catálogo deu a definição, quem compara é o líder, na tabela das fontes ("definição tirada do
-  catálogo: é a mesma conta?").
+- **`fonte`: só um destes cinco valores,** que o LivupOS confere (valor fora da lista aparece como falha no resumo da
+  estratégia). Qualquer lugar que a pessoa disser cabe num deles:
+
+  | A pessoa diz | `fonte` | "De onde vem o número" |
+  |---|---|---|
+  | um termo do catálogo de Dados, escolhido por ela entre as opções (abaixo) | `catalogo`, com o id em `catalogo` | o catálogo de Dados (o nome do termo) |
+  | uma consulta salva, um relatório ou um dashboard que roda uma consulta | `consulta` | a consulta ou o relatório (link) |
+  | um app da plataforma ou um sistema (a tela de onde ela tira o número) | `app` | o app ou o sistema (link para a ficha, se houver) |
+  | uma planilha, uma página do Notion, um documento, uma apresentação: um arquivo onde o número é mantido | `planilha` | o arquivo e onde ele mora |
+  | um número que ela mesma passa, ou "eu informo", ou não sabe de onde vem | `dono_informa` | "quem responde informa" (quem e onde anota) |
+
+  Nunca invente outro valor (`notion`, `documento`, `a_confirmar`), e nunca deixe o indicador sem `fonte`: na dúvida,
+  `dono_informa`, e o "Em aberto" diz o que falta saber. A pessoa não precisa saber o nome do valor: a skill traduz o
+  que ela disse.
+- **O catálogo vem primeiro.** Antes de procurar, confira se a ferramenta `get_business_metrics` está nesta conversa:
+  ela vem do conector de BigQuery da Liv Up (nas configurações do Claude, "BigQuery Livup"). Sem ela, não procure nem
+  diga que um número está ou não está no catálogo: peça para ligar o conector (`conducao.md`, etapa 5, "O conector do
+  catálogo"). Com ela, para cada número, procure em `get_business_metrics` pelo nome e pelos sinônimos (os do material,
+  os do glossário da área) e leia a ficha de cada candidata: a fórmula, a unidade, a granularidade e os filtros
+  implícitos (um canal, um tipo de cliente, uma regra de atribuição). **Nunca aponte pelo nome** nem escolha pela
+  pessoa: dois termos com o mesmo nome podem dividir por coisas diferentes.
+  - **Uma ou mais candidatas:** mostre as opções e pergunte qual é a da área. Cada opção numa linha, com o nome e a
+    diferença em palavras (o que divide pelo quê, o recorte), sem fórmula e sem SQL. Pode ser mais de uma, e pode ser
+    nenhuma. Exemplo de forma (genérico): "O catálogo tem dois CACs: o da companhia, que divide o custo de aquisição
+    pelas primeiras compras de todos os canais, e o de canal, que divide o custo de cada canal pelas primeiras compras
+    atribuídas a ele. Qual a área acompanha? Podem ser os dois, ou nenhum." Cada termo escolhido é um indicador, com
+    `fonte: catalogo`, o id em `catalogo` e a `definicao` tirada da ficha, nas palavras da área: a escolha da pessoa é
+    o que garante a mesma conta e o mesmo recorte. Dois termos escolhidos, dois indicadores, com nomes que não se
+    confundem ("CAC" e "CAC de canal").
+  - **Nenhuma candidata, ou nenhuma opção serve:** a fonte é a que a pessoa disser (a tabela acima), e o documento
+    aponta para onde o número mora hoje. Se havia uma parecida, ela vai em "Não confundir com", com a diferença em uma
+    linha. Isso é um indicador completo, não uma pendência: não vai para lista nenhuma e não leva recado a ninguém.
+  - **A pessoa disse "está no catálogo", mas a busca não achou:** uma pergunta, "No catálogo não achei `<nome>`. Lá
+    ele tem outro nome, ou o número sai de outro lugar?". Com o nome, procure de novo; senão, a fonte que ela disser.
+- **A definição** a skill escreve (da ficha escolhida, do material ou do que a pessoa disse) e passa na revisão em
+  blocos; não é pergunta à parte. **O documento não traz a fórmula** nem a conta: ela mora na fonte (o catálogo, a
+  consulta, o app, o arquivo).
 - **O glossário aponta para o indicador,** não redefine: o termo do indicador no glossário tem a definição curta e o link.
 
 Indicador curto é normal (algumas centenas de tokens).

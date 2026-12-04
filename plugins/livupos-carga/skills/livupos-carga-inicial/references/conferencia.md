@@ -482,63 +482,77 @@ texto diz (a linha "Quem informa o número" do "Em aberto", a frase "responde pe
 
 Contexto: a `definicao` em uma frase, de onde vem o número (`fonte` e a linha "De onde vem o número") e a frequência
 (`periodicidade` ou a linha "Frequência"). `fonte: a_confirmar` e "Frequência: a confirmar" são o que falta: pergunte
-de onde vem o número e com que frequência ele sai. O indicador aponta, não copia (regra 9): a conta fica no catálogo
-de dados; o documento diz a definição e a origem.
+de onde vem o número e com que frequência ele sai. A resposta vira um dos cinco valores pela tabela de `moldes.md`
+(Indicador, `fonte`), e "não sei" é `dono_informa`, com o "Em aberto". Onde abaixo o indicador "fica com a fonte de
+hoje", `a_confirmar` não conta como fonte: essa pergunta continua valendo. O indicador aponta, não copia (regra 9): a conta fica na fonte
+(o catálogo de Dados, uma consulta, um app ou um arquivo); o documento diz a definição e a origem.
 
 **Quando o indicador é gravado:** com o ok do "muda" ou do "sai" dele, dado depois do efeito daquele indicador; a
 tabela das fontes (5.3) não grava nada.
 
-**O catálogo, antes de perguntar.** O lugar de toda métrica de área é o catálogo do time de Dados. Métrica fora dele,
-ou sem o mapeamento, merece atenção: a conta pode estar numa planilha só, ou haver duas versões. Isso não trava a
-conferência, e o resto da regra de fonte segue igual; levar a métrica para o catálogo é o caminho. **Nunca aponte pelo
-nome:** dois termos com o mesmo nome podem dividir por coisas diferentes. A comparação é sempre a ficha do catálogo (a
-fórmula, a unidade, a granularidade e os filtros implícitos: um canal, um tipo de cliente, uma regra de atribuição)
-contra a `definicao` e o recorte do indicador.
+**O conector do catálogo, antes de procurar.** A skill só lê o catálogo de Dados pela ferramenta
+`get_business_metrics`, do conector de BigQuery da Liv Up (nas configurações do Claude, "BigQuery Livup"). Antes do
+primeiro indicador, confira se a ferramenta está nesta conversa. Sem ela, não procure nem diga que um número está ou
+não está no catálogo; numa mensagem própria, uma pergunta só:
+
+> Para conferir os indicadores no catálogo de Dados, preciso do conector "BigQuery Livup", que não está ligado nesta
+> conversa. Dá para ligar em Configurações, Conectores (se ele não aparecer aqui depois, abra uma conversa nova e me
+> diga "quero conferir a estratégia de `<Área>`": eu continuo de onde paramos). Quer ligar agora, ou sigo sem o
+> catálogo? Por que pergunto: com ele, eu mostro as definições oficiais e você escolhe a da área; sem ele, cada
+> indicador segue com a fonte de hoje.
+
+"Sigo sem": cada indicador segue com a fonte de hoje, e o registro da conferência (C6) anota "conferir no catálogo
+quando o conector estiver ligado". Um "muda" para o catálogo sem o conector não grava: sem o termo escolhido, nunca
+`fonte: catalogo` (seria apontar pelo nome); fica anotado no registro, para a próxima conversa.
+
+**O catálogo, antes de perguntar.** O catálogo de Dados é o primeiro lugar onde a skill procura (`moldes.md`,
+Indicador, "O catálogo vem primeiro"). **Nunca aponte pelo nome** nem escolha pela pessoa: dois termos com o mesmo
+nome podem dividir por coisas diferentes. A ficha de cada candidata (a fórmula, a unidade, a granularidade e os filtros
+implícitos: um canal, um tipo de cliente, uma regra de atribuição) vira uma linha em palavras, sem fórmula e sem SQL.
 
 **Indicador que já aponta para o catálogo** (`fonte: catalogo` com o id em `catalogo`): leia a ficha do id em
-`get_business_metrics` e compare. Mesma conta e mesmo recorte: uma linha no contexto ("Aponta para `<termo>` no
-catálogo, com a mesma conta."), sem pergunta à parte. Diferente (outra conta ou outro recorte): mostre a diferença em
-uma linha e ofereça o "muda" (outra fonte, ou outro termo com a mesma conta), com o efeito e o ok de C4.
+`get_business_metrics` e diga em uma linha no contexto ("Aponta para `<termo>` no catálogo: `<o que divide pelo quê>`."),
+sem pergunta à parte: o "segue, muda ou sai" de C4 cobre. Se a `definicao` do documento diz outra conta, mostre a
+diferença na mesma linha.
 
 **Indicador sem `fonte: catalogo` com o id:**
 
 1. Procure em `get_business_metrics` pelo nome e pelos sinônimos (os do documento e os do glossário da área).
-2. Leia a ficha de cada candidata e compare com a `definicao` e o recorte do indicador.
-3. **Mesma conta e mesmo recorte:** numa mensagem própria, antes do "segue, muda ou sai?", a candidata e o efeito de
-   apontar, com uma pergunta só:
-   > No catálogo do time de Dados há `<termo>`: `<o que a ficha diz, numa linha>`. É a mesma conta de `<indicador>`,
-   > com o mesmo recorte`<; a diferença: <...>>`. Apontar para ele muda o indicador: `fonte: catalogo` e o termo na
-   > linha "De onde vem o número". `<Quem responde pela área: "Publica na hora, em seu nome." | quem propõe: "Vai para
-   > a aprovação de <nome>; até lá, o documento continua como está." | quem só deposita: "Você não muda o indicador: o
-   > seu sim fica só na observação do registro da conferência, para <nome> levar.">` Posso apontar? Por que pergunto:
-   > com o número no catálogo, ninguém refaz a conta nem fica com duas versões.
-   O sim é o ok do "muda" daquele indicador (C4): a mudança leva `fonte: catalogo` e `catalogo: <term_id>`. Quem só
-   deposita não muda o indicador: o sim vai só para a `observacao` do registro (C6), e a skill diz isso na pergunta.
-   Depois do sim, a pergunta seguinte é só: "Mais alguma coisa muda ou sai em `<indicador>`?". Com o não, nada muda: o
-   indicador fica com a fonte de hoje e entra na lista do time de Dados, com o termo.
-   **Em bloco** ("Segue tudo deste bloco"), as candidatas de mesma conta e mesmo recorte vão numa coluna da tabela do
-   bloco, e a pergunta "Aponto estes `<N>` para o catálogo?", com o efeito, vem numa mensagem própria, depois das
-   respostas do bloco. **Nunca aponte por omissão:** só aponta o que recebeu o sim.
-4. **Outro recorte ou outro denominador:** não aponta, e não é pergunta. Uma linha: "No catálogo há `<termo>`,
-   parecido, mas `<a diferença>`: não é o mesmo número. `<Indicador>` segue com a fonte de hoje e vai na mensagem ao
-   time de Dados, para criar o recorte."
-5. **Nenhuma candidata:** o indicador fica com a fonte de hoje e entra na lista do time de Dados.
-6. Sem o conector de BigQuery: a fonte de hoje, e o indicador entra na lista "conferir no catálogo".
-
-Toda métrica fora do catálogo entra na lista do time de Dados, inclusive as de app, planilha e `dono_informa`. A lista
-vai no registro da conferência (C6, na `observacao` do item: "fora do catálogo" ou "parecido com `<termo>`: `<a
-diferença>`") e sai no fecho como a mensagem ao time de Dados (C8).
+2. **Uma ou mais candidatas:** numa mensagem própria, antes do "segue, muda ou sai?", as opções e o efeito de apontar,
+   com uma pergunta só:
+   > No catálogo de Dados, `<indicador>` tem `<N>` opções:
+   > - **`<termo A>`**: `<o que divide pelo quê, o recorte, numa linha>`.
+   > - **`<termo B>`**: `<a diferença, numa linha>`.
+   >
+   > Qual delas é a de `<Área>`? Podem ser mais de uma, ou nenhuma. Apontar muda o indicador: `fonte: catalogo` e o
+   > termo na linha "De onde vem o número" (escolhendo duas, este aponta para uma, e a outra fica anotada para virar
+   > indicador na carga de `<Área>`).
+   > `<Quem responde pela área: "Publica na hora, em seu nome." | quem propõe: "Vai para a aprovação de <nome>; até
+   > lá, o documento continua como está." | quem só deposita: "Você não muda o indicador: a sua escolha fica só na
+   > observação do registro da conferência, para <nome> levar.">` Por que pergunto: o indicador passa a apontar para
+   > a definição oficial, e ninguém refaz a conta.
+   A escolha é o ok do "muda" daquele indicador (C4): a mudança leva `fonte: catalogo` e `catalogo: <term_id>`. Quem só
+   deposita não muda o indicador: a escolha vai só para a `observacao` do registro (C6), e a skill diz isso na pergunta.
+   Depois da escolha, a pergunta seguinte é só: "Mais alguma coisa muda ou sai em `<indicador>`?". "Nenhuma": nada
+   muda, o indicador fica com a fonte de hoje, e a mais parecida pode entrar em "Não confundir com" no próximo "muda".
+   Duas escolhidas: este aponta para a que tem a conta dele (se não estiver claro qual, uma pergunta), e a outra vai na
+   `observacao` do registro (C6) e na mensagem de saída para quem responde pela área (C8), como número para a carga
+   da área ("quero seguir a carga de `<Área>`"); a conferência não cria indicador.
+   **Em bloco** ("Segue tudo deste bloco"), os indicadores com opções vão numa coluna da tabela do bloco, e as
+   perguntas de escolha vêm depois das respostas do bloco, um indicador por mensagem. **Nunca aponte por omissão:**
+   só aponta o que foi escolhido.
+3. **Nenhuma candidata:** o indicador fica com a fonte de hoje, sem pergunta nova. Qualquer fonte é um indicador
+   completo: `consulta`, `app`, `planilha` (planilha, página do Notion, documento) ou `dono_informa` (`moldes.md`,
+   Indicador, a tabela de `fonte`). Não há lista nem recado a ninguém.
 
 **A tabela das fontes, no fim dos indicadores de cada objetivo.** Depois do último indicador do objetivo, antes dos
 projetos daquele objetivo e antes do registro dele (C6), uma leitura de volta. Ela não tem efeito e não grava nada:
 
 > Os indicadores de "`<objetivo>`", como ficaram:
 >
-> | Indicador | De onde vem o número | No catálogo? | Quem vai ler |
-> |---|---|---|---|
-> | `<nome>` | `<o catálogo de Dados (<termo>) \| a consulta salva \| o app <nome> \| a planilha <onde> \| <papel> informa>` | `<sim: <termo> \| parecido: <termo>, que <a diferença> \| não>` | `<a empresa toda \| quem é da área; a empresa toda quando <Área> abrir \| quem é da área>` |
->
-> `<Se há parecido ou não:>` Os `<N>` que não estão no catálogo vão na mensagem ao time de Dados, no fim da conversa.
+> | Indicador | De onde vem o número | Quem vai ler |
+> |---|---|---|
+> | `<nome>` | `<o catálogo de Dados (<termo>) \| a consulta <nome> \| o app <nome> \| a planilha <onde> \| a página do Notion <nome> \| <papel> informa>` | `<a empresa toda \| quem é da área; a empresa toda quando <Área> abrir \| quem é da área>` |
 >
 > Faz sentido? Se algo estiver errado, me diga qual.
 
@@ -1083,14 +1097,6 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
 5. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
    projeto): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
    entregamos o marco 1").
-6. **A mensagem ao time de Dados**, quando algum indicador conferido ficou fora do catálogo (5.3: a lista do time de
-   Dados, com as de app, planilha e `dono_informa`): o mesmo texto e o mesmo "para quem" de `conducao.md`, fechamento
-   ("A mensagem ao time de Dados"), descoberto na hora no LivupOS, com "Na conferência da estratégia 2027 de `<Área>`"
-   no lugar de "Na carga do contexto de `<Área>`". Cada métrica com a definição em uma linha e de onde vem o número
-   hoje; quem responde na área; para cada parecida, o termo mais próximo e a diferença. O destinatário vai pelo nome
-   só se o documento achado for de fato sobre o catálogo de métricas; senão, ou sem achar ninguém, "o time de Dados";
-   nunca um nome inventado.
-
 A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo local
 `conferencia-estrategia-2027-<area>-<AAAA-MM-DD>.md`.
 
