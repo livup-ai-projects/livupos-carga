@@ -234,6 +234,9 @@ Uma mensagem, conforme o papel:
   > `<Se ela é dona ou condutora de projetos da área: "Nos projetos em que você é dona ou condutora (<lista>), você
   > pode dar o start agora: quer?">`
 
+  Quem responde por uma área de dentro de `<Área>` já propõe nela (seção 1): para essa pessoa, a mensagem pede só a
+  leitura ao admin ("Peça a leitura", no lugar de "Peça as duas").
+
   Os nomes dos admins vêm de `contexto_liv_up_minhas_permissoes` com `com_admins`. Pare a conferência aí (fica só o
   start dos projetos dela, se ela quiser). Não ofereça outro caminho (outra área, outro documento, arquivo para alguém publicar). Sem
   leitura nenhuma da estratégia, diga só a primeira e a segunda frase com "nem lê a estratégia".
@@ -657,9 +660,13 @@ conferência, depois da do catálogo e antes do "segue, muda ou sai":
   `moldes.md`) e a linha "De onde vem o número", com o link: a consulta salva ou `[<app>](../sistemas/<app>.md)`, se o
   app tem ficha em `<area>/sistemas/`. "Não tenho o link": a fonte fica, e o "Em aberto" do indicador ganha "Link da
   consulta. Responde: `<quem a pessoa disser>`."
-- **A origem da meta não é segunda fonte.** Quando a outra origem é de onde sai a meta (o app de projeção, o budget),
-  ela vai numa linha do texto, "**A meta:** sai da projeção do [app](../sistemas/<app>.md)", sem o número da meta, que
-  mora na estratégia. Nunca um segundo campo de fonte no cabeçalho.
+- **A origem do alvo não é segunda fonte.** Quando a outra origem é de onde sai o alvo (o app de projeção, o budget),
+  ela é da meta, não do indicador: vai na estratégia, em "Por que estas metas", na mudança que valida (8.3): "`<meta>`:
+  o alvo sai da projeção do [app](../sistemas/<app>.md)". O indicador não ganha linha nem segundo campo de fonte, porque
+  o mesmo indicador pode servir a metas de áreas diferentes, com alvos de origens diferentes (o ticket de recompra
+  numa área e noutra, de rodadas diferentes da mesma projeção). Se a conferência achar o mesmo indicador numa meta de
+  outra área com o alvo de outra origem, diga isso a quem responde pela área, numa linha, e anote no fecho (8.1): quem
+  resolve é quem responde pelas duas áreas, não esta conferência.
 - **`fonte: dono_informa` sem quem e onde** (uma pesquisa de um instituto, por exemplo): uma pergunta, "Quem registra o
   número realizado de `<indicador>` e onde está o estudo de onde ele sai?". A resposta entra em "De onde vem o
   número".
@@ -1268,7 +1275,16 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
    > `<Área de dentro>`, com você: você confere as metas, registra o resultado e decide as mudanças deles daqui em
    > diante. A validação espera a sua aprovação da parte de `<Área de dentro>`. No Claude, com o conector do LivupOS,
    > peça "tem algo para eu aprovar?".
-6. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
+6. **Uma mensagem por pessoa que informa o número de uma meta** (o `informa` confirmado na validação, ou o `dono`
+   da meta, quando ninguém informa), depois da validação publicada, com as metas dela numa lista:
+   > Oi, `<nome>`. Na estratégia 2027 de `<Área>`, você é quem informa o número realizado de: `<meta (período: mensal
+   > | trimestral | ...)>`, uma por linha. A cada período fechado, no Claude com o conector do LivupOS, peça "registra o
+   > realizado de `<meta>`" e diga o número e o período: ele registra com o seu ok. De onde vem o número está no
+   > documento do indicador. O LivupOS ainda não avisa quando um período passa sem número: vale pôr na sua agenda.
+   Com a estratégia restrita, só para quem lê o documento (com a leitura restrita do admin, C3): a mensagem cita as
+   metas pelo nome, e sem a leitura a pessoa nem registra. Para quem não lê, a mensagem espera a abertura (8.5); diga
+   isso a quem responde pela área.
+7. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
    projeto): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
    entregamos o marco 1").
 A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo local

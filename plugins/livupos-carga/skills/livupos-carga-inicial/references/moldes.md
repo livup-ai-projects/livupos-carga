@@ -108,11 +108,9 @@ tipo_indicador: <metrica | pesquisa>               # opcional: pesquisa é nota 
 
 - **Definição:** <a mesma do cabeçalho>.
 - **De onde vem o número:** <o catálogo de Dados (o nome do termo) | a consulta salva (link) | o app ou o sistema
-  (link) | a planilha, a página do Notion ou o documento (onde mora) | "quem responde informa" (quem e onde)>.
+  (link) | a planilha, a página do Notion ou o documento (onde mora) | quem informa e onde está a base>.
 - **Quem responde:** <papel ou área de dentro>, se não for quem responde pela área.
 - **Frequência:** <com que frequência é olhado e em que ritual>, se o diretor disse.
-- **A meta:** <sai da projeção do [app](../sistemas/<app>.md) | do budget | ...>, sem o número, se a meta vem de outro
-  lugar que não a fonte do realizado.
 - **Não confundir com:** <homônimo, ou o termo parecido do catálogo e a diferença em uma linha>, se houver.
 
 ## Em aberto
@@ -121,8 +119,9 @@ tipo_indicador: <metrica | pesquisa>               # opcional: pesquisa é nota 
 
 - **Uma fonte por indicador: a do número realizado.** "De onde vem o número" diz uma origem só, com o link (a consulta
   salva, a ficha do app em `<area>/sistemas/`, o arquivo); `dono_informa` diz quem registra e onde está o que ele lê.
-  Se o material cita duas origens, pergunte qual é a do realizado; a de onde sai a meta (a projeção, o budget) vai na
-  linha "A meta", nunca num segundo campo de fonte.
+  Se o material cita duas origens, pergunte qual é a do realizado. A de onde sai o alvo (a projeção, o budget) é da
+  meta, não do indicador: vai na estratégia, em "Por que estas metas" (`estrategia.md`), nunca no indicador nem num
+  segundo campo de fonte. O mesmo indicador pode servir a metas de áreas diferentes, com alvos de origens diferentes.
 - **`fonte`: só um destes cinco valores,** que o LivupOS confere (valor fora da lista aparece como falha no resumo da
   estratégia). Qualquer lugar que a pessoa disser cabe num deles:
 
@@ -132,7 +131,7 @@ tipo_indicador: <metrica | pesquisa>               # opcional: pesquisa é nota 
   | uma consulta salva, um relatório ou um dashboard que roda uma consulta | `consulta` | a consulta ou o relatório (link) |
   | um app da plataforma ou um sistema (a tela de onde ela tira o número) | `app` | o app ou o sistema (link para a ficha, se houver) |
   | uma planilha, uma página do Notion, um documento, uma apresentação: um arquivo onde o número é mantido | `planilha` | o arquivo e onde ele mora |
-  | um número que ela mesma passa, ou "eu informo", ou não sabe de onde vem | `dono_informa` | "quem responde informa" (quem e onde anota) |
+  | um número que não sai de sistema que dê para consultar (uma pesquisa de instituto, uma contagem à mão), um número que ela mesma passa, ou "eu informo", ou não sabe de onde vem | `dono_informa` | quem informa e onde está a base (o estudo, a contagem); sem saber, o "Em aberto" |
 
   Nunca invente outro valor (`notion`, `documento`, `a_confirmar`), e nunca deixe o indicador sem `fonte`: na dúvida,
   `dono_informa`, e o "Em aberto" diz o que falta saber. A pessoa não precisa saber o nome do valor: a skill traduz o

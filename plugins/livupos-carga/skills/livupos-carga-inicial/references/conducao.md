@@ -544,9 +544,12 @@ Uma por área de dentro com quem responde:
 >
 > > `<Nome>`, montei com o Claude a estrutura de `<Área>` no LivupOS, o lugar onde fica o contexto oficial das áreas
 > > da Liv Up. `<Área de dentro>` agora é uma área dentro de `<Área>`, e você responde por ela. `<Com substituto que a
-> > própria pessoa indicou ou que já existia: "<nome> é quem substitui você; você pode trocar quando quiser.">` `<Com
+> > própria pessoa indicou ou que já existia na área de dentro: "<nome> é quem substitui você; você pode trocar quando
+> > quiser.">` `<Sem substituto na área de dentro (o da área de cima vale ali por herança, herdado_de): "Por enquanto,
+> > quem substitui <Área> (<nome>) também vale em <área de dentro>. Você escolhe o seu: no Claude, peça 'quero indicar o
+> > meu substituto no LivupOS'.">` `<Com
 > > substituto que o diretor indicou: "Deixei <nome> como quem substitui você, por enquanto; quem escolhe é você:
-> > confirme ou troque pelo Claude, com 'quero indicar o meu substituto no LivupOS'.">` `<Sem substituto: "Você mesmo escolhe quem te
+> > confirme ou troque pelo Claude, com 'quero indicar o meu substituto no LivupOS'.">` `<Sem substituto nem na área de cima: "Você mesmo escolhe quem te
 > > substitui: no Claude, peça 'quero indicar o meu substituto no LivupOS'.">` Quem substitui fala em seu nome na
 > > área (aprova, publica, mexe na estratégia) a qualquer hora, e só recebe o aviso de uma pendência quando ela está
 > > parada há 5 dias úteis.
@@ -568,6 +571,16 @@ Uma por área de dentro com quem responde:
 > > O Claude começa pela estrutura e pelo mínimo (uma visão geral e um glossário, revisados com você bloco por bloco).
 > > Costuma levar perto de uma hora e pode ser feito em mais de uma conversa: ele guarda onde parou. Nada é publicado
 > > sem o seu ok, e dado de pessoa não entra.
+> >
+> > Os objetivos, as metas e os projetos de 2027 não entram nessa montagem: estão na estratégia de `<Área>`, que
+> > `<Antes da versão oficial: "eu confiro com o Claude quando a versão oficial subir" | Depois: "eu confiro com o
+> > Claude (ou já conferi)">`. Nessa conferência eu digo quais objetivos passam a morar em `<área de dentro>`, com
+> > você, e aí você acompanha as metas deles e os projetos que as movem. Se o Claude achar meta ou projeto no seu
+> > material, ele anota no seu plano, sem publicar: me traga essa lista para a conferência.
+
+Quem manda a mensagem é quem responde pela área de cima. Na área de dentro da área de dentro, a estratégia é a da
+diretoria (ou a da área de dentro, se ela tem estratégia própria): troque `<Área>` e "eu confiro" por quem confere
+essa estratégia ("`<nome>` confere"), pelo `estrategia_em` ou pela área-mãe.
 
 O passo 1 é o da distribuição temporária (o repositório `livup-ai-projects/livupos-carga`, arquivado depois da carga
 com todos os diretores). Se a instalação falhar para a

@@ -323,7 +323,9 @@ da diretoria.
   na visão geral, com o link), não duplica. O que vale para a diretoria inteira fica na diretoria.
 - Dos termos da diretoria, só os que a área de dentro usa vão em "Termos de outras áreas" do glossário dela, cada um
   com uma linha e o link para o glossário da diretoria (uma cópia só: a definição mora lá).
-- A estratégia é da diretoria; a área de dentro pode ter projetos e indicadores próprios (`estrategia.md`).
+- A estratégia nasce na diretoria; a área de dentro pode ter projetos e indicadores próprios (`estrategia.md`) e,
+  quando quem responde pela diretoria decide na conferência que objetivos dela moram na área de dentro, estratégia
+  própria (`conferencia.md`, C2b).
 
 A carga da área de dentro é feita por quem responde por ela, com esta mesma skill, depois que a diretoria publicou o
 mínimo dela. Na etapa 2 dela, a pergunta é a mesma: um pedaço com quem cuide do dia a dia vira área de dentro da área de

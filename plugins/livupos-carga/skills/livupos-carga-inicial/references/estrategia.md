@@ -147,7 +147,10 @@ empresa>` (um id ou uma lista) quando é parte dela, e `objetivo: <id do objetiv
 que objetivo serve. A meta própria da diretoria (que não compõe nenhuma meta da empresa) leva só o `objetivo`; a que
 compõe uma meta da empresa e é resultado-chave de um objetivo da área leva os dois. Na tabela, a coluna "Como abre" vira "Compõe": o id da
 meta da empresa ou, na meta própria, "própria: `<nome do objetivo>`". Depois da
-tabela, uma seção "Por que estas metas" com as escolhas que o material explica, e "Em aberto". Data de entrega ou de
+tabela, uma seção "Por que estas metas" com as escolhas que o material explica (e, por meta, de onde sai o alvo quando
+não é a fonte do realizado: "`<meta>`: o alvo sai da projeção do [app](../sistemas/<app>.md)", "do budget v3"; a
+origem do alvo é da meta, não do indicador, porque o mesmo indicador pode servir a metas de áreas diferentes, com
+alvos de origens diferentes), e "Em aberto". Data de entrega ou de
 marco também não entra no texto da estratégia, salvo na seção "Datas combinadas no retreat", que é a última do
 documento, depois do "Em aberto" (o plano combinado no retreat; o andamento fica no acompanhamento do projeto no
 LivupOS). O documento da diretoria traz só os números
@@ -239,9 +242,9 @@ objetivos:                                # só na estratégia de uma área: obj
     serve_a: [crescer]                    # os ids dos objetivos de liv-up/estrategia/<ano> (os pilares)
 ```
 
-- **`dono` e `informa` da meta:** o `dono` responde pela meta e é quem o LivupOS deixa registrar o realizado hoje.
-  O `informa` (decidido em 01/12/2026 para a versão oficial) diz quem informa o número, por exemplo o analista de
-  dados; o serviço ainda não o lê (a regra de quem lança o número é de janeiro). Os dois só com o e-mail certo da
+- **`dono` e `informa` da meta:** o `dono` responde pela meta; o `informa` diz quem informa o número, por exemplo o
+  analista de dados. Os dois registram o realizado daquela meta no LivupOS, além de quem responde pela área da
+  estratégia (ou por uma acima) e da Liv Up; o `informa` registra só aquela meta. Os dois só com o e-mail certo da
   pessoa que o documento ou a conferência nomeia; sem pessoa, uma linha no "Em aberto".
 - **Escolha do tipo pelo que o material diz:** número a atingir até uma data é `chegar_a`; um nível que não pode
   passar (ou cair) durante o ano é `manter` ("ruptura abaixo de 3% todo mês"); algo que fica pronto ou não numa data é

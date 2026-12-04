@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-04.2"
+  versao: "2026-12-04.3"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -245,7 +245,12 @@ pergunte numa linha qual é a área.
    `<area>/estrategia/2027` (o portão de `references/conferencia.md`: tem "saída do retreat"?) e anote no plano
    "Versão oficial: sim" ou "não". É desse dado que dependem o destino das metas e dos projetos achados no material
    (`forma-comum.md`, seção 4: espera a estratégia ou vai para a conferência) e a variante `<Antes/Depois da versão
-   oficial:>` do fechamento (`conducao.md`). Sem a estratégia publicada, "não".
+   oficial:>` do fechamento (`conducao.md`). Sem a estratégia publicada, "não". **Numa área de dentro sem estratégia
+   própria**, a estratégia é a da área de cima: a área-mãe vem do `listar` com `estrutura: true`
+   (`responsaveis`, a área-pai), e o `estrategia_em` de `contexto_liv_up_estrategia` só confirma, quando vem:
+   o portão é o dela, e o que o material trouxer de meta e projeto vai para a conferência da área de cima, com quem
+   responde por ela (anote "Conferência da estratégia: em `<Área de cima>`"). Se o `ler` não acha a estratégia de cima
+   (restrita), anote isso: quem responde por ela é quem a mostra, na conferência.
 
 ⏸ **Parada 1.** A abertura já perguntou a área e como ela se organiza. A mensagem seguinte (`references/conducao.md`,
 etapa 1) confirma a área, quem responde e quem substitui (o que o LivupOS diz, com o porquê dos dois papéis, sem ser
@@ -325,7 +330,9 @@ quem decide ou quem lê". A skill não supõe área de dentro por causa do assun
    - **Substituto:** não pergunte nem convide o diretor a escolher; se ele disser um nome por conta própria, entra como indicado por ele, e a mensagem da etapa 4
      diz que a pessoa confirma ou troca; quem responde pela
      área de dentro indica o dele depois (D181), e a mensagem da etapa 4 diz como.
-4. **O endereço (id) de cada uma:** sempre com o id da diretoria na frente (`logistica-last-mile`, `people-dp`;
+4. **O endereço (id) de cada uma:** sempre com o id da área-mãe na frente: da diretoria, na área de dentro
+   (`logistica-last-mile`, `people-dp`); da área de dentro, na de dentro dela (`logistica-last-mile-roteirizacao`;
+   quem responde cria e o LivupOS recusa outro começo; no pedido ao admin, confira você;
    `references/subareas.md`, seção 4, "O id"), conferido no `listar` da raiz.
 5. ⏸ **Parada 2.** A **árvore indentada** debaixo da área (`conducao.md`, etapa 2): cada área de dentro como ramo de
    `<Área>`, com quem responde, quem substitui e o endereço; a área de dentro para depois como ramo marcado (item 3);
@@ -532,8 +539,11 @@ são quatro assuntos, uma pergunta curta de cada vez, e o diretor responde o que
   **1:1 e comitês de pessoas** (calibração, promoção, desempenho) não entram na lista: não ganham ata
   (`fontes.md`).
 - **Indicadores:** antes de perguntar, `contexto_liv_up_listar` de `<area>/indicadores` (e das áreas de dentro que
-  seguem a estratégia da área): os indicadores das metas vêm com a estratégia, um documento por indicador, e são
-  conferidos na conferência da área, não aqui. A pergunta é só pelos **outros** números que o time acompanha no dia a
+  seguem a estratégia da área; numa área de dentro, também da área de cima, onde moram os indicadores das metas que
+  ela segue): os indicadores das metas vêm com a estratégia, um documento por indicador, e são
+  conferidos na conferência da área, não aqui. Se o `listar` da área de cima vem vazio ou curto (a estratégia dela é
+  restrita), não conclua que não há: número que parece de meta não ganha documento aqui; vai para a conferência da
+  área de cima. A pergunta é só pelos **outros** números que o time acompanha no dia a
   dia. Conte o que já existe como ele é: `<N>` indicadores publicados, `<M>` deles ligados às metas (não diga que
   todos vieram com a estratégia quando a pasta tem outros). Indicador com o mesmo nome ou a mesma definição de um que
   já existe não ganha documento novo: aponte o que existe. Antes de dizer que um número é novo, procure-o também em
@@ -625,7 +635,9 @@ Confira você mesmo o checklist de `references/conducao.md` (fechamento). ⏸ Mo
 - o pedido ao admin, de novo, com "mande ao admin do LivupOS", se ainda não foi mandado;
 - as mensagens às áreas de dentro, se ele não copiou;
 - as metas e os projetos achados: antes da versão oficial, o que espera a estratégia, para o retreat; depois dela, o
-  que difere da estratégia publicada, para a conferência da área (etapa 1, item 5);
+  que difere da estratégia publicada, para a conferência da área (etapa 1, item 5). Numa área de dentro sem
+  estratégia própria, a conferência é a da área de cima: diga com quem (quem responde por ela) e que, nela, quem
+  responde pela área de cima diz quais objetivos passam a morar na área de dentro;
 - se a área tem a estratégia 2027 preliminar (etapa 1, item 5): uma linha dizendo que a conferência dela é uma conversa
   à parte, que qualquer pessoa da área pode conduzir por partes ("quero conferir a estratégia de <área>");
 - as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento).

@@ -175,8 +175,11 @@ complemento ao pedido que você já mandou: o admin faz só o que está na atual
 **O id.** Na hierarquia, a área de dentro é da diretoria (a área de cima, com quem responde por ela aprovando lá).
 Só o endereço dos documentos começa pelo id dela (`logistica-last-mile/visao-geral`), porque no LivupOS todo caminho começa pelo
 id da área e o id não tem barra; assim, se a área mudar de diretoria, nenhum link quebra. Por isso o id é único na
-empresa e **sempre leva o id da diretoria na frente**, para mostrar a quem ela pertence:
-- `<id da diretoria>-<nome curto>`: minúsculas, sem acento, com hífen (`logistica-last-mile`,
+empresa e **sempre leva o id da área-mãe na frente** (quando quem responde cria, o LivupOS recusa outro começo; no
+pedido ao admin, confira você), para mostrar a quem ela
+pertence. Na área de dentro, a mãe é a diretoria; na de dentro dela, a área de dentro
+(`logistica-last-mile-roteirizacao`, nunca `logistica-roteirizacao`):
+- `<id da área-mãe>-<nome curto>`: minúsculas, sem acento, com hífen (`logistica-last-mile`,
   `operacoes-qualidade`, `people-dp`). O nome curto é o que o diretor usa, numa ou duas palavras; o nome da plataforma de apps só
   quando já é curto e é o mesmo (`last_mile`, `qualidade`, `dp`; sublinhado vira hífen e a diretoria não se repete:
   `people_performance` vira `people-performance`). Nome longo da plataforma não entra: o diretor diz "Recrutamento" e a
