@@ -111,12 +111,18 @@ tipo_indicador: <metrica | pesquisa>               # opcional: pesquisa é nota 
   (link) | a planilha, a página do Notion ou o documento (onde mora) | "quem responde informa" (quem e onde)>.
 - **Quem responde:** <papel ou área de dentro>, se não for quem responde pela área.
 - **Frequência:** <com que frequência é olhado e em que ritual>, se o diretor disse.
+- **A meta:** <sai da projeção do [app](../sistemas/<app>.md) | do budget | ...>, sem o número, se a meta vem de outro
+  lugar que não a fonte do realizado.
 - **Não confundir com:** <homônimo, ou o termo parecido do catálogo e a diferença em uma linha>, se houver.
 
 ## Em aberto
 - <o que falta>. Responde: <papel>.
 ```
 
+- **Uma fonte por indicador: a do número realizado.** "De onde vem o número" diz uma origem só, com o link (a consulta
+  salva, a ficha do app em `<area>/sistemas/`, o arquivo); `dono_informa` diz quem registra e onde está o que ele lê.
+  Se o material cita duas origens, pergunte qual é a do realizado; a de onde sai a meta (a projeção, o budget) vai na
+  linha "A meta", nunca num segundo campo de fonte.
 - **`fonte`: só um destes cinco valores,** que o LivupOS confere (valor fora da lista aparece como falha no resumo da
   estratégia). Qualquer lugar que a pessoa disser cabe num deles:
 

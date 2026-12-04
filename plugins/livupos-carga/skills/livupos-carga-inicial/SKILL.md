@@ -11,7 +11,7 @@ description: |
   minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-04.1"
+  versao: "2026-12-04.2"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -647,7 +647,11 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
    cada área começa quando a versão oficial dela sobe.
 2. **C2, o mapa e a retomada:** tudo o que está publicado na área, por objetivo, e o que já foi conferido, por quem e
    quando (as notas da conferência, as mudanças abertas, o registro dos projetos). O que já foi conferido não se
-   pergunta de novo.
+   pergunta de novo. **C2b, onde mora cada parte** (área com áreas de dentro; só quem responde pela área decide): a
+   skill sugere, numa tabela, onde fica cada objetivo, com as metas dele: na área ou numa área de dentro, uma só.
+   Quem responde pela área de dentro passa a responder por ele; quem responde pela área continua vendo tudo e decide
+   como reserva. Nada muda até a validação, que separa as estratégias numa mudança só; mover os projetos vai no pedido
+   ao admin.
 3. **C3, o recorte:** tudo, um objetivo, uma lista ou "os que são meus". Em área grande, ofereça passar cada pedaço a
    quem é dono dele, com a mensagem pronta, e diga quem precisa conferir o resto.
 4. **C4, item a item:** a estratégia (objetivos, pilares, "Em aberto"), cada meta, cada indicador e cada projeto.

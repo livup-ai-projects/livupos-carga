@@ -29,6 +29,7 @@ gerente que nunca viu o material. Tudo aqui é escrito para essa pessoa.
 |---|---|---|
 | C1 | Abertura: quem está rodando, o papel na área, o efeito de cada gravação e se a versão oficial da área já subiu (o portão) | qualquer pessoa |
 | C2 | O mapa da área e o que já foi conferido (por quem e quando) | qualquer pessoa |
+| C2b | Onde mora cada parte: com áreas de dentro, cada objetivo (com as metas dele) fica na área ou numa área de dentro | **só quem responde pela área** |
 | C3 | O recorte: tudo, um objetivo, uma lista ou "os que são meus"; passar um pedaço a outra pessoa | qualquer pessoa |
 | C4 | Item a item: estratégia, metas, indicadores, projetos (segue, muda ou sai) e os apps e sistemas da área (5.5) | qualquer pessoa |
 | C5 | O start dos projetos (registro com dono, data final e marcos) | quem responde pela área, ou o dono do projeto |
@@ -83,6 +84,12 @@ levar na validação).
   responde pela área aprova de novo e publica (8.4, passo 5).
 - Projeto (`<area>/projetos/<p>/visao-geral`) e indicador (`<area>/indicadores/<i>`): quem responde pela área publica
   direto; quem propõe manda para aprovação de quem responde pela área (a área do documento ou uma área acima).
+- **Quem responde por uma área de dentro já entra na área de cima** (D188 do LivupOS): o dono e o
+  substituto de uma área de dentro leem, deixam nota e propõem nas áreas acima dela, sem concessão. Publicar direto
+  segue só na área deles: o que propõem na de cima vai para quem responde por ela. Não vale em área sigilosa (nem nas
+  de dentro dela) e não dá leitura restrita a ninguém: sem ela, a pessoa não lê a estratégia restrita da área de cima.
+  **A leitura restrita é da pessoa, não de uma área:** quem responde por uma área de dentro e já tem leitura restrita
+  (por qualquer concessão) passa a ler também os documentos restritos da área de cima, o `2027-restrito` inclusive.
 - Só cabe **uma mudança aberta por documento**. Se alguém já mandou mudança num documento, a segunda é recusada até a
   primeira ser decidida. Por isso, na conferência, **a estratégia do ano (`<area>/estrategia/2027`) muda uma vez só,
   no fecho (C7)**; até lá, o que muda nela fica no registro da conferência (C6), como `muda`, com o que muda na
@@ -244,9 +251,10 @@ Leia, sem perguntar nada:
    delas estão na estratégia da área de cima, mas os indicadores e os projetos moram nelas.
 2. `contexto_liv_up_ler` dos documentos que o recorte vai percorrer (até 20 por chamada; em área grande, por bloco, na
    hora de conferir).
-3. `contexto_liv_up_estrategia` com `area`: os avisos da área e, nos projetos, os que já têm registro. Ela filtra pela
-   área exata: chame uma vez por área de dentro, com ou sem estratégia própria (os projetos de uma área de dentro não
-   vêm com os da área de cima).
+3. `contexto_liv_up_estrategia` com `area`: os avisos da área e, nos projetos, os que já têm registro. Ela traz junto
+   as áreas de dentro (os objetivos, as metas, os projetos e os avisos delas, D189 do LivupOS); a de uma área de dentro
+   não traz a de cima. Se a resposta vier sem os projetos que o passo 1 achou nas áreas de dentro (serviço anterior),
+   chame uma vez por área de dentro.
 4. **Os apps da área na plataforma** (seção 5.5, passo 1), as fichas em `<area>/sistemas/` (`contexto_liv_up_listar`) e
    as que levam a marca `core`: `contexto_liv_up_listar` com `caminho: "<area>/sistemas"` e `tag: "core"`, que traz cada
    ficha core com o app da plataforma de mesmo id (endereço, se está no ar), os `pedidos` (os links distintos, com o
@@ -277,6 +285,9 @@ Leia, sem perguntar nada:
    - **esperando a Liv Up** (com a aprovação da área, sem a de quem responde por `liv-up`): "Validação nº `<N>`:
      esperando a Liv Up (`<nome>`). Quando ela aprovar, a estratégia é publicada; você não precisa voltar." Ofereça a
      mensagem de novo (C8) e siga para o mapa;
+   - **esperando quem responde por uma área de dentro** (C2b: com a aprovação da área, sem a da área de dentro que
+     recebeu objetivos): "Validação nº `<N>`: esperando `<nome>` pela `<Área de dentro>`." Ofereça a mensagem 5 de C8
+     de novo, ou decidir a parte como reserva (8.4); siga para o mapa;
    - **falta a sua aprovação** (sem a decisão da área: mandada sem aprovar, como na ordem antiga, ou a pessoa disse
      "depois"): "Validação nº `<N>`: falta a sua aprovação pela área." e vá ao ok de 8.4, passo 2. Se a Liv Up já
      aprovou, diga que esse ok publica;
@@ -304,7 +315,11 @@ Estratégia de <Área> 2027 (preliminar)
   A estratégia (objetivos, "Em aberto", datas): por conferir
   Apps e sistemas: 14 apps da área na plataforma, 3 com ficha (2 core); por conferir
   Mudanças esperando aprovação: 2 (projeto "<nome>", indicador "<nome>")
+  Onde mora cada parte: <decidido por <nome> em <data> | por decidir, com <quem responde> | tudo em <Área>>
 ```
+
+A linha "Onde mora cada parte" só aparece na área com áreas de dentro (C2b); ela vem da nota de C2b, se existir (a
+nota é por autor: se o dono e o substituto guardaram uma cada, vale a mais nova).
 
 **O que outra pessoa já conferiu não se pergunta de novo.** Mostre quem conferiu e quando ("conferido por <nome> em
 <data>: segue") e siga. Se a pessoa quiser mudar algo já conferido, ela diz; aí vale como conferência nova, com o nome
@@ -316,6 +331,79 @@ observação, de quando o acompanhamento estava desligado ou o conector era anti
 e a ferramenta aparece (C1), ponha no mapa uma linha "`<N>` projetos com as datas já conferidas esperando o start" e
 ofereça o start deles antes de qualquer outra coisa (C5, "Start que ficou pendente"). Esses projetos já estão
 conferidos: não entram de novo no recorte.
+
+### C2b. Onde mora cada parte (área com áreas de dentro)
+
+Quando a área tem áreas de dentro (`responsaveis.subareas`, de C1) e a estratégia dela tem objetivos da área (os de
+`objetivos` com `serve_a`), cada objetivo, com as metas dele, pode ficar na área ou numa área de dentro. Quem acompanha
+um objetivo no dia a dia costuma ser quem responde por uma área de dentro: com o objetivo na estratégia dela, essa
+pessoa confere as metas, registra o resultado e decide as mudanças, junto com os projetos que movem essas metas. Quem
+responde pela área de cima continua vendo tudo no resumo da estratégia dela (que traz as áreas de dentro, D189) e
+decide nelas como reserva.
+
+**Quem decide:** só quem responde pela área (dono ou substituto). Outra pessoa vê a linha do mapa e segue; se ela
+perguntar, diga "onde mora cada parte é decisão de `<nome>`; até lá, tudo fica em `<Área>`".
+
+**Quando:** depois do mapa e antes do recorte (C3), porque a resposta diz quem confere cada pedaço. Uma vez por área:
+o que estiver na nota de C2b vale até a validação, e só se pergunta de novo se a pessoa quiser mudar. Antes da versão
+oficial (o portão de C1), não: os objetivos ainda podem mudar.
+
+**A sugestão, numa mensagem só**, com uma tabela de um objetivo por linha e o porquê de cada sugestão em poucas
+palavras, tirado do que está publicado: o bloco do texto em que o objetivo está (um título `## <bloco>`), o nome
+de uma área de dentro que bate com ele, quem é dono dos projetos e das metas dele. Sem nada disso, a sugestão é a área
+de cima.
+
+> Na estratégia de `<Área>`, cada objetivo pode ficar em `<Área>` ou numa área de dentro. Onde ele ficar, quem
+> responde por aquela área de dentro passa a responder pelo objetivo e pelas metas dele: confere, registra o resultado
+> e decide as mudanças, com os projetos que movem essas metas. Você continua vendo tudo na estratégia de `<Área>` e
+> pode decidir lá como reserva. Minha sugestão:
+>
+> | Objetivo | Metas | Fica em | Por quê |
+> |---|---|---|---|
+> | `<nome>` | `<N>` | `<Área de dentro>` (`<quem responde por ela>`) | `<está no bloco "<bloco>"; os projetos são de <nome>>` |
+> | `<nome>` | `<N>` | `<Área>` | `<serve à área inteira>` |
+>
+> Fica assim, ou muda alguma linha? Por que pergunto: até a validação, mudar de lugar é livre; depois, pede o registro
+> do porquê, e o resultado já registrado de uma meta fica no lugar antigo.
+
+- **Um lugar só por objetivo:** a área de cima ou uma área de dentro, nunca duas. As metas vão com o objetivo: o
+  resumo da estratégia junta as metas ao objetivo da mesma área. Se a pessoa quiser só uma meta numa área de dentro,
+  pergunte se ela vira um objetivo daquela área de dentro (com nome e a que pilar da Liv Up serve).
+- **Os projetos vão com o objetivo** que eles movem, por padrão; projeto que move metas de dois lugares: pergunte
+  onde mora. Mover projeto é do admin do LivupOS: vai no pedido de 8.5, e o acompanhamento do projeto vai junto.
+- **Os indicadores ficam onde estão:** a meta aponta para eles pelo caminho, de qualquer área. Mudar indicador de área
+  é do admin e não é preciso para isto.
+- **Área de dentro que já tem estratégia própria** (`<area-de-dentro>/estrategia/2027`): o objetivo entra nela, na
+  mesma mudança que valida a de cima (8.3), como alteração do documento dela, **sem mexer no `preliminar` dela** (a
+  validação dela é separada, seção 10). Se ela tiver uma mudança aberta (a conferência dela, por exemplo), o LivupOS
+  recusa a validação de cima inteira: espere essa mudança ser decidida, ou deixe o objetivo em `<Área>` por agora.
+- **Resultado já registrado:** antes de guardar, para cada meta que muda de lugar, `contexto_liv_up_acompanhar_meta`
+  com `ver` na estratégia de `<Área>`. O resultado fica preso à meta naquele documento: com número registrado, diga
+  que ele fica na estratégia de `<Área>` e sai do resumo quando a meta mudar de lugar (a estratégia preliminar aceita
+  registro, então "livre até a validação" não vale para esse número). A pessoa decide se muda assim mesmo.
+- **Meta que vai para o `2027-restrito` (8.2)** fica lá, na área de cima, mesmo que o objetivo dela mude de lugar:
+  diga isso quando acontecer.
+- **Estratégia restrita:** para ver e aprovar a parte dela na validação, quem responde pela área de dentro precisa da
+  leitura restrita (do admin, com validade, como em C3); sem ela, o LivupOS não mostra a mudança a essa pessoa, e a
+  parte fica para quem responde por `<Área>` decidir como reserva (8.4). Antes de pedir, diga: a leitura restrita vale
+  para tudo o que a pessoa lê, inclusive os restritos de `<Área>` (o `2027-restrito`). Se ali há assunto que ela não
+  deve ler, não peça: a parte dela é decidida como reserva, e ela é avisada.
+- **Leitura da resposta:** "fica assim", "ok", "pode ser" valem a tabela como está. Uma correção numa linha muda só
+  aquela linha; mostre a tabela de novo só se mudou mais de uma. Resposta ambígua ganha a linha "Entendi que ... É
+  isso?", nunca um palpite.
+- **"Depois" ou "não sei":** tudo fica em `<Área>` por enquanto, e a pergunta volta no fecho (8.1). Nada se perde.
+- **Tudo em `<Área>`:** nada muda; o mapa passa a dizer "tudo em `<Área>`".
+
+**Guardar a decisão:** nota da conferência (7.2) "Conferência da estratégia 2027: onde mora cada parte, por
+`<nome>`", origem `.../nota/onde-mora` (a mesma origem atualiza a mesma nota), com o sigilo da estratégia e a tabela
+(objetivo, os ids das metas, os projetos e onde mora). É nota, não registro: o registro da conferência só aceita o id
+de uma meta, o documento inteiro ou os apps e sistemas. Efeito, antes do ok: "Guardo no LivupOS onde mora cada parte
+da estratégia de `<Área>`. Não muda nenhum documento agora: na validação, os objetivos que vão para uma área de dentro
+saem de `<Área>` e entram na estratégia dela, numa mudança só, e os projetos vão no pedido ao admin. Posso guardar?"
+
+**Depois da validação**, mudar um objetivo de lugar ainda é possível, numa mudança das duas estratégias: na de origem,
+cada meta que sai pede uma entrada em `revisoes` (`em`, `saiu` e `por_que`), e o realizado já registrado fica no
+documento antigo, não vai junto. Diga isso antes do ok.
 
 ## 4. C3. O recorte e a passagem de um pedaço
 
@@ -338,6 +426,8 @@ Uma pergunta, com as opções que o mapa mostrou:
   ("O objetivo '<nome>' fica para `<nome>`, que é dono das metas dele; a estratégia em si fica com `<quem responde>`").
 - **Os apps e sistemas da área** são um pedaço próprio (5.5), que também pode ser passado: em geral, a quem mais usa
   os apps do time no dia a dia, com a mensagem de passagem.
+- **Com C2b decidido,** o pedaço de cada área de dentro é o que mora nela (os objetivos, as metas e os projetos):
+  ofereça passar a quem responde por ela.
 - A conferência da parte "a estratégia" (objetivos, pilares e "Em aberto") é de quem responde pela área. Outra pessoa
   pode ler e comentar, e o comentário vai para o registro (C6).
 
@@ -348,7 +438,9 @@ Uma pergunta, com as opções que o mapa mostrou:
 > LivupOS, peça "quero conferir `<o pedaço>` da estratégia de `<Área>`". A skill explica cada item antes de perguntar,
 > e o que você conferir fica guardado. Até `<data-limite>`, por favor.
 > `<Estratégia interna: "Antes, eu te dou o acesso de propor em <Área>" | Estratégia restrita: "Antes, eu te dou o
-> acesso de propor em <Área> e peço a um admin do LivupOS a leitura da estratégia, que ainda é restrita">`
+> acesso de propor em <Área> e peço a um admin do LivupOS a leitura da estratégia, que ainda é restrita" | Quem
+> responde por uma área de dentro de <Área>: interna, nada; restrita, "Antes, peço a um admin do LivupOS a leitura da
+> estratégia, que ainda é restrita">`
 > `<Só para conferir: ", até <data-limite>." | Passa a responder: ". Depois da conferência, os projetos e as metas
 > dessa parte ficam no seu nome."`>
 
@@ -366,8 +458,13 @@ Conforme a resposta:
 - **Só para conferir:** quem responde pela área concede `ler`, `propor` e `depositar` em `<Área>` **com validade**
   até a data-limite (`contexto_liv_up_acesso` com `conceder` e `validade_dias`, pela skill de curadoria). O acesso
   vence sozinho, sem aviso.
+- **Quem recebe responde por uma área de dentro de `<Área>`** (dono ou substituto dela): não precisa de concessão
+  nenhuma. Ele(a) já lê, deixa nota e propõe em `<Área>` (D188) e decide na área de dentro dele(a). Com a estratégia
+  restrita, só a leitura restrita, que vem do admin. Diga isso a quem passa, numa linha, no lugar das concessões
+  abaixo.
 - **Os projetos e os indicadores do pedaço moram numa área de dentro** (o caso das áreas de dentro sem estratégia
-  própria, seção 10: a estratégia fica na área de cima, os projetos e indicadores na de dentro): conceda `propor` e
+  própria, seção 10: a estratégia fica na área de cima, os projetos e indicadores na de dentro), e quem recebe não
+  responde por ela: conceda `propor` e
   `depositar` **na área de dentro do pedaço** (uma concessão por área de dentro) e `ler` (com `depositar`, para
   registrar as metas conferidas) na área de cima; `incluir_subareas: true` só quando o pedaço cobre todas as áreas de
   dentro, porque ele dá o acesso em todas. Com a estratégia restrita, a leitura restrita vem do admin com as mesmas
@@ -378,6 +475,8 @@ Conforme a resposta:
   validação (C7), porque a estratégia do ano muda uma vez só. Diga isso antes do ok.
   - **Área de dentro** só quando a parte é um time de verdade, com projetos próprios: ofereça criar a área de dentro com
     ele(a) respondendo por ela (`SKILL.md`, áreas de dentro). Sem isso, ele(a) é dono dos projetos e das metas, e basta.
+    Criada a área de dentro, a concessão em `<Área>` deixa de ser precisa: quem responde por ela já entra na de cima
+    (D188).
 - **Estratégia restrita** (a área ainda não abriu): além do acesso acima, a **leitura restrita**, que só um admin do
   LivupOS concede (`<nomes>`), sempre com validade: **até depois da última conversa da área** (quando ela abre;
   depois disso, o acesso interno basta), com as áreas de dentro do pedaço incluídas. Peça os nomes ao admin antes da conversa, não na hora. O dono concede só até o nível
@@ -534,16 +633,38 @@ diferença na mesma linha.
    A escolha é o ok do "muda" daquele indicador (C4): a mudança leva `fonte: catalogo` e `catalogo: <term_id>`. Quem só
    deposita não muda o indicador: a escolha vai só para a `observacao` do registro (C6), e a skill diz isso na pergunta.
    Depois da escolha, a pergunta seguinte é só: "Mais alguma coisa muda ou sai em `<indicador>`?". "Nenhuma": nada
-   muda, o indicador fica com a fonte de hoje, e a mais parecida pode entrar em "Não confundir com" no próximo "muda".
+   muda no catálogo, o indicador fica com a fonte de hoje (vale "Uma fonte só", abaixo), e a mais parecida pode entrar
+   em "Não confundir com" no próximo "muda".
    Duas escolhidas: este aponta para a que tem a conta dele (se não estiver claro qual, uma pergunta), e a outra vai na
    `observacao` do registro (C6) e na mensagem de saída para quem responde pela área (C8), como número para a carga
    da área ("quero seguir a carga de `<Área>`"); a conferência não cria indicador.
    **Em bloco** ("Segue tudo deste bloco"), os indicadores com opções vão numa coluna da tabela do bloco, e as
    perguntas de escolha vêm depois das respostas do bloco, um indicador por mensagem. **Nunca aponte por omissão:**
    só aponta o que foi escolhido.
-3. **Nenhuma candidata:** o indicador fica com a fonte de hoje, sem pergunta nova. Qualquer fonte é um indicador
-   completo: `consulta`, `app`, `planilha` (planilha, página do Notion, documento) ou `dono_informa` (`moldes.md`,
-   Indicador, a tabela de `fonte`). Não há lista nem recado a ninguém.
+3. **Nenhuma candidata:** o indicador fica com a fonte de hoje, sem pergunta nova sobre o catálogo (vale "Uma fonte
+   só", abaixo). Qualquer fonte é um indicador completo: `consulta`, `app`, `planilha` (planilha, página do Notion,
+   documento) ou `dono_informa` (`moldes.md`, Indicador, a tabela de `fonte`). Não há lista nem recado a ninguém.
+
+**Uma fonte só: a do número realizado, com o link.** Todo indicador que não aponta para o catálogo passa por esta
+conferência, depois da do catálogo e antes do "segue, muda ou sai":
+
+- **Duas origens no texto** (na linha "De onde vem o número" ou na definição: "BigQuery e o app de projeção", por
+  exemplo), **ou `fonte: consulta` ou `app` sem link:** uma pergunta, numa mensagem própria:
+  > `<Indicador>` cita `<origem A>` e `<origem B>`. O número realizado, o que a área olha para saber se chegou, sai de
+  > qual? E onde ele está: o link da consulta salva, ou o app (se ele tem ficha em `<Área>`, eu aponto para ela)? Por
+  > que pergunto: o indicador guarda uma fonte só, a do realizado, e com o link qualquer pessoa chega ao número.
+  Sem o segundo nome (só falta o link), a pergunta é só a segunda frase. A resposta vira a `fonte` (a tabela de
+  `moldes.md`) e a linha "De onde vem o número", com o link: a consulta salva ou `[<app>](../sistemas/<app>.md)`, se o
+  app tem ficha em `<area>/sistemas/`. "Não tenho o link": a fonte fica, e o "Em aberto" do indicador ganha "Link da
+  consulta. Responde: `<quem a pessoa disser>`."
+- **A origem da meta não é segunda fonte.** Quando a outra origem é de onde sai a meta (o app de projeção, o budget),
+  ela vai numa linha do texto, "**A meta:** sai da projeção do [app](../sistemas/<app>.md)", sem o número da meta, que
+  mora na estratégia. Nunca um segundo campo de fonte no cabeçalho.
+- **`fonte: dono_informa` sem quem e onde** (uma pesquisa de um instituto, por exemplo): uma pergunta, "Quem registra o
+  número realizado de `<indicador>` e onde está o estudo de onde ele sai?". A resposta entra em "De onde vem o
+  número".
+- A resposta é o "muda" daquele indicador, com o efeito e o ok de C4. "Não sei": a fonte de hoje fica, e o "Em aberto"
+  do indicador diz o que falta, com quem responde.
 
 **A tabela das fontes, no fim dos indicadores de cada objetivo.** Depois do último indicador do objetivo, antes dos
 projetos daquele objetivo e antes do registro dele (C6), uma leitura de volta. Ela não tem efeito e não grava nada:
@@ -833,6 +954,10 @@ Validar é tirar a marca `preliminar` da estratégia do ano. Quem não é dono n
    além dele, o que as notas guardaram em "Muda" e "Sai". Mostre a lista e confirme cada item que veio de outra pessoa ("<nome> conferiu que a
    meta '<nome>' muda para R$ 60 mi: entra?").
 
+4. **Onde mora cada parte** (área com áreas de dentro): sem a nota de C2b, faça C2b agora, antes de montar. Com ela,
+   mostre numa linha por área de dentro o que vai para lá ("`<Área de dentro>`: 3 objetivos, 11 metas, 6 projetos") e
+   pergunte se segue assim.
+
 ### 8.2 O que desta área pode abrir (C7a, antes de validar)
 
 A estratégia, os projetos e os indicadores da área estão restritos. Quando a área abrir, **toda a empresa lê**,
@@ -940,6 +1065,29 @@ agora, com tudo junto:
   `<area>/estrategia/2027-restrito` (criar; ou alterar, se já existe), com `fora_da_empresa: true`; a estratégia
   inteira restrita leva a marca no próprio documento. Os projetos que ficaram restritos saem da tabela de projetos e
   da tabela de datas daqui e entram nas mesmas seções do `2027-restrito`. As reescritas de 8.2 entram aqui também.
+- **O que mora numa área de dentro (C2b):** na mesma chamada, cada objetivo que vai para uma área de dentro sai de
+  `<area>/estrategia/2027` com as metas dele (cabeçalho, tabelas e o texto do bloco) e entra em
+  `<area-de-dentro>/estrategia/2027`: criar, ou alterar, se a área de dentro já tem estratégia própria. É uma mudança
+  só para nenhum objetivo ficar em dois lugares nem em nenhum (meta com o mesmo id em dois documentos acende aviso;
+  objetivo repetido em áreas diferentes, não: confira que ele saiu da de cima). O
+  documento novo:
+  - **cabeçalho:** `tipo: referencia`, `titulo` "Estratégia de `<Área de dentro>` 2027", `resumo` (20 a 300
+    caracteres, sem marca de preliminar), `tags: [estrategia]` e **o mesmo `sigilo` da estratégia de `<Área>`**: sem
+    ele, o documento nasce interno: quem lê a área de dentro passa a ler, e a empresa também, se ela já estiver aberta.
+    `fora_da_empresa`, se a de cima tem. Os
+    objetivos com o `serve_a` de antes; as metas com o mesmo id, objetivo, indicador, `dono`, `informa`, `compoe` e
+    números. Sem `preliminar`: ele nasce validado, com a de cima, porque foi conferido nesta conferência. Na área de
+    dentro que já tem estratégia própria, o documento dela só ganha o objetivo: o `preliminar` dela fica como está;
+  - **a linha `> Fonte:`** igual à da de cima depois da validação (com "saída do retreat" e "conferida com…"), mais
+    "; separada da estratégia de `<Área>` em `<data>`";
+  - **o texto do bloco:** o contexto, os objetivos, a tabela de metas, a tabela de projetos e o "Por que estas
+    metas"; o "Em aberto" com as linhas desse bloco (no formato acima; sem nenhuma, "- Nenhuma pendência na validação
+    de `<DD/MM/AAAA>`."); e as linhas da tabela "Datas combinadas no retreat" dos projetos dele;
+  - **os links refeitos para o lugar novo:** indicador que ficou na área de cima vira `../../<area>/indicadores/<i>.md`;
+    projeto, `../../<area>/projetos/<p>/visao-geral.md` até o admin movê-lo (o mover corrige o link depois).
+  Na estratégia de `<Área>`, no lugar do bloco, fica uma linha que aponta para lá: "A estratégia de `<bloco>` mora em
+  [`<Área de dentro>`](../../<area-de-dentro>/estrategia/2027.md), com `<quem responde por ela>`." As metas que
+  compõem uma meta da Liv Up seguem compondo do lugar novo.
 - **Projeto que saiu:** a linha dele sai da tabela de projetos; na tabela "Datas combinadas no retreat", a linha fica
   (é o registro do retreat), sem o link e com "(saiu na conferência)" depois do nome.
 - **"Em aberto", obrigatório:** reescrito no formato `- <o quê>. Responde: <nome>. Até: <quando>.`, uma pendência por
@@ -967,7 +1115,8 @@ agora, com tudo junto:
 Rode a conferência automática na versão final (`scripts/conferir_estrategia.py`, `references/estrategia.md`, seção
 5). Ela precisa de Python 3 com PyYAML: confira com `python3 -c "import yaml"`; sem ele, instale com
 `python3 -m pip install --user pyyaml` (no Claude Code, com o ok da pessoa) ou faça a lista à mão da seção 5 de
-`estrategia.md`, sem travar. Rode-a só com a estratégia da área (a versão final) e a de `liv-up`, com `--existentes` tirado do `listar` (indicadores e
+`estrategia.md`, sem travar. Rode-a só com a estratégia da área (a versão final), a de cada área de dentro que esta
+mudança cria ou altera (C2b) e a de `liv-up`, com `--existentes` tirado do `listar` (indicadores e
 projetos da área e das áreas de dentro) e `--subareas` das áreas de dentro sem estratégia própria: link fora do
 formato ou para documento que não existe não vai ao ar. A seção "Datas combinadas no retreat" não conta como data no
 texto. Na saída, ignore a seção `## liv-up` (a estratégia da empresa entra só para a conta, não é desta conferência) e
@@ -978,7 +1127,9 @@ efeito:
 
 > Validar a estratégia 2027 de `<Área>`: tira a marca de preliminar, `<N>` metas mudam, `<K>` pendências ficam no "Em
 > aberto" com quem responde e até quando, e a linha de fonte diz que a estratégia foi conferida com `<nomes>` em
-> `<data>`. Essa mudança precisa de duas aprovações: a sua, pela área, que eu peço logo depois de mandar, quando você
+> `<data>`. `<Com C2b: "Ela também cria a estratégia de <Áreas de dentro>, com os objetivos que você pôs lá; a parte de
+> cada uma precisa da aprovação de quem responde por ela (<nomes>), ou da sua, como reserva.">` Essa mudança precisa de
+> duas aprovações: a sua, pela área, que eu peço logo depois de mandar, quando você
 > vir a mudança registrada (o LivupOS só aceita a aprovação depois disso), e a da Liv Up (`<nome>`). Quando a Liv Up aprovar, ela é publicada, sem você precisar voltar. Até as duas, a estratégia
 > continua preliminar. Depois de validada, mudar o número de uma meta
 > pede o registro do porquê, ao lado do número de partida. A estratégia segue restrita até o admin abrir o que você
@@ -1004,10 +1155,14 @@ Com o "pode mandar":
    chamada de `contexto_liv_up_decidir_proposta` vai sempre sem `decidir_como_reserva` nem `so_minhas_areas`; se voltar
    `confirmacao_necessaria`, diga de quem é a parte, pelo nome, e pergunte literalmente: "Decido também a parte de
    `<nome>`, como reserva? Ela fica sabendo." Só o "sim" a essa pergunta reenvia com `decidir_como_reserva: true`; um
-   "aprova" anterior não vale. "Não": deixe para quem responde pela área de dentro.
+   "aprova" anterior não vale. "Não": reenvie com `so_minhas_areas: true` (aprova só a parte de `<Área>`) e deixe a
+   parte da área de dentro para quem responde por ela. É o caso da validação que cria a estratégia de uma área de
+   dentro (C2b): o natural é cada pessoa aprovar a parte da área dela. Com a estratégia restrita, só se essa pessoa
+   tem a leitura restrita (C2b): sem ela, ela não vê a mudança, e o caminho é o "sim" como reserva.
    Com o ok dado, diga:
-   > Mandei a validação (nº `<N>`) com a sua aprovação. Falta a da Liv Up (`<nome>`): quando ela aprovar, a
-   > estratégia é publicada, sem você precisar voltar. Quer esperar aqui enquanto `<nome>` aprova, ou seguimos?
+   > Mandei a validação (nº `<N>`) com a sua aprovação. Falta a da Liv Up (`<nome>`)`<, e a de <nome> pela <Área de
+   > dentro>, um nome por área de dentro que ficou com ela>`: quando a última chegar, a estratégia é publicada, sem
+   > você precisar voltar. Quer esperar aqui, ou seguimos?
    Entregue a mensagem pronta para quem responde pela Liv Up (C8) nas duas saídas.
 3. **Esperar na conversa** (a Liv Up está de plantão): quando a pessoa disser que a Liv Up aprovou, confira
    (`contexto_liv_up_minhas_propostas` com o `changeset_id`): status `publicado`, diga que a estratégia está validada
@@ -1044,8 +1199,10 @@ responde pela área não consegue sozinho. A skill monta o manifesto, guarda e e
    - <area>/estrategia/2027-restrito: <critério, em uma linha>
    - <area>/projetos/<p>/visao-geral: <critério>
    ```
-   Ponha também as visões gerais de `estrategia/` e de `projetos/` de cada área de dentro do manifesto. Caminhos aqui
-   estão certos: o manifesto é para o admin. Com quem responde pela área, mostre pelos nomes.
+   Ponha também as visões gerais de `estrategia/` e de `projetos/` de cada área de dentro do manifesto e a
+   `<area-de-dentro>/estrategia/2027` de cada área de dentro que recebeu objetivos (C2b), que passa pela mesma
+   varredura de 8.2. Caminhos aqui estão certos: o manifesto é para o admin. Com quem responde pela área, mostre pelos
+   nomes.
 2. **Guarde como nota restrita da conferência** (C6), com `sigilo: restrito` no cabeçalho e a origem
    `.../nota/manifesto`, com o efeito e o ok de sempre.
 3. **O pedido ao admin**, pronto para copiar (a skill não manda), só **depois da validação publicada** (com a validação
@@ -1060,6 +1217,16 @@ responde pela área não consegue sozinho. A skill monta o manifesto, guarda e e
 
    Confira `aberta_para_a_empresa` (do `listar` com `estrutura: true`) em cada uma: a abertura da área de cima não
    vale para as de dentro.
+
+   **Com projetos que mudam de área (C2b)**, o pedido ganha um parágrafo, depois da validação publicada:
+   > Pode também mover estes projetos para as áreas de dentro, simulando antes (o acompanhamento de cada um vai
+   > junto): `<area>/projetos/<p>` para `<area-de-dentro>/projetos/<p>`, um por linha.
+
+   Mover é do admin; quem responde pela área não move. Até o admin mover, o projeto segue em `<Área>`, e a estratégia
+   da área de dentro aponta para ele lá. O LivupOS só move documento interno e recusa o mover que abriria um documento
+   para a empresa: por isso o parágrafo vai no mesmo pedido, depois da troca de sigilo, e o simular diz se algum
+   projeto espera a área de dentro abrir. Projeto que ficou restrito em 8.2 não se move por enquanto: deixe-o fora da
+   lista.
 4. **Área sigilosa** (as que o admin marcou como sigilosas; a marca é do admin): faça o manifesto do mesmo jeito,
    mas diga que a abertura dessas áreas precisa da decisão do admin maior do LivupOS, e o pedido diz isso na primeira
    linha ("a abertura de `<Área>` depende da sua decisão").
@@ -1093,8 +1260,15 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
 2. **Uma mensagem por pessoa a quem foi passado um pedaço** (a de C3, se ainda não saiu) ou que ficou devendo algo.
 3. **Uma mensagem para quem aprova pela Liv Up**, em toda conversa (não só na validação): o que foi conferido, o que
    ficou devendo e, na validação, o número da mudança, as pendências e os avisos.
-4. **Depois da validação, a mensagem ao admin com o manifesto** (8.5).
-5. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
+4. **Depois da validação, a mensagem ao admin com o manifesto** (8.5), com os projetos a mover, se houver (C2b).
+5. **Uma mensagem por área de dentro que recebeu objetivos** (C2b), para quem responde por ela, quando a validação
+   está esperando a aprovação dele(a) (com a estratégia restrita, só se ele(a) tem a leitura restrita; senão, a
+   mensagem diz que a parte foi decidida como reserva e o que passa a ser dele(a)):
+   > Oi, `<nome>`. Na validação da estratégia 2027 de `<Área>` (nº `<N>`), os objetivos `<nomes>` passam a morar em
+   > `<Área de dentro>`, com você: você confere as metas, registra o resultado e decide as mudanças deles daqui em
+   > diante. A validação espera a sua aprovação da parte de `<Área de dentro>`. No Claude, com o conector do LivupOS,
+   > peça "tem algo para eu aprovar?".
+6. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
    projeto): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
    entregamos o marco 1").
 A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo local
@@ -1104,7 +1278,12 @@ A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo loca
 
 - **Com estratégia própria** (por exemplo, uma área de dentro que tem `<area-de-dentro>/estrategia/2027`): a
   conferência é dela, com quem responde por ela, e a validação dela é separada. Chame `contexto_liv_up_estrategia` com
-  a área dela (a da área de cima não traz as de dentro).
+  a área dela (a da área de dentro não traz a de cima; a da área de cima traz as de dentro junto, D189).
+- **Separada nesta conferência** (C2b): a estratégia da área de dentro nasce na mudança que valida a de cima, já
+  conferida e validada, e quem responde pela área de dentro aprova a parte dela nessa mudança. Daí em diante ela é
+  "com estratégia própria": o que muda nela é com quem responde por ela, e o realizado das metas também. O registro
+  da conferência não mostra essa validação (ela já nasce validada): na retomada da área de dentro, confira pelo
+  cabeçalho do documento (sem `preliminar`), não pelo registro.
 - **Sem estratégia própria** (só a visão geral de `estrategia/`): as metas ficam na estratégia da área de cima, e os
   projetos moram em `<area-de-dentro>/projetos/`. A conferência da área de cima percorre esses projetos junto, e a
   tabela "Datas combinadas no retreat" dela os aponta com `../../<area-de-dentro>/projetos/<p>/visao-geral.md`. Quem
