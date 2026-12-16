@@ -4,14 +4,14 @@ description: |
   Guia quem responde por uma área da Liv Up (ou o substituto) a montar o contexto da área no LivupOS: a estrutura
   (quem responde e quem substitui, as áreas de dentro, criadas com o ok dele; abrir fica num pedido ao admin), o mínimo
   (visão geral e glossário), publicado só com o ok dele, e uma mensagem pronta para cada área de dentro rodar a dela.
-  Sistemas, reuniões, indicadores, um processo e documentos do dia a dia vêm depois. Tudo abre para a empresa; dado de pessoa nunca entra.
+  Sistemas, reuniões, indicadores, processo e documentos do dia a dia vêm depois. Tudo abre para a empresa; dado de pessoa nunca entra.
   Também conduz a conferência da estratégia 2027 publicada: qualquer pessoa da área, por partes, e quem responde pela
   área valida. Use para "quero subir o contexto da minha área", "carga inicial do LivupOS", "montar a estrutura da
-  minha diretoria no LivupOS", "mensagens das áreas de dentro", "conferir a estratégia da minha área", "conferir as
-  minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
+  diretoria no LivupOS", "mensagens das áreas de dentro", "validar ou conferir a estratégia da área (ou da Liv Up)", "conferir
+  as minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-04.3"
+  versao: "2026-12-16.1"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -25,7 +25,9 @@ quais pedaços têm alguém que cuida do dia a dia? Pode ser uma gerência ou um
 cada pedaço vira uma área de dentro, com alguém que mantém o contexto dela atualizado; você segue respondendo pelo
 todo." Se o pedido é montar a
 estratégia do ano a partir do material do retreat (captura), não use este texto: vá para "Captura da estratégia (time
-central)", no fim deste arquivo. Se o pedido é conferir a estratégia de uma área, inteira ou em parte ("quero conferir
+central)", no fim deste arquivo. Se o pedido é **validar** a estratégia de uma área ("quero validar a estratégia de
+<área>"; "quero validar a estratégia da Liv Up" é a área `liv-up`), também não: vá para "Validação direta" (seção V de `references/conferencia.md`) e abra com o texto V1 de
+lá; é o caminho de quem responde pela área. Se o pedido é conferir a estratégia de uma área, inteira ou em parte ("quero conferir
 a estratégia de <área>", "quero conferir as minhas metas e os meus projetos", "me passaram o objetivo X para
 conferir"), também não: vá para "Conferência da área", abaixo, e abra com o texto C1a de `references/conferencia.md`.
 Se o pedido é "mensagens das áreas de
@@ -648,12 +650,36 @@ e a data da próxima conversa. Com o ok, `contexto_liv_up_registrar_resultado` (
 ## Conferência da área (a estratégia 2027 publicada)
 
 A estratégia 2027 de cada área já está publicada no LivupOS, preliminar. A conferência parte dela (`listar` e `ler`):
-não há proposta do time central para procurar nem arquivo para pedir. Siga `references/conferencia.md`, na ordem:
+não há proposta do time central para procurar nem arquivo para pedir.
+
+**Validação direta (o caminho padrão de quem responde pela área):** com "quero validar a estratégia de `<área>`" (ou
+"da Liv Up", a área `liv-up`), ou quando quem responde pela área diz que só quer revisar e validar, siga a seção V de
+`references/conferencia.md`: a abertura e o portão de C1, a estratégia e os projetos lidos de volta pelo documento
+(`ler`, por `secoes` quando a resposta vem cortada; nunca pelo resumo da estratégia, que pode vir cortado), o que muda,
+o aviso de que validar abre a estratégia e os projetos da área para a empresa toda com o ok explícito de abrir, a
+validação (C7) e o manifesto numa nota restrita, numa conversa de uns 30 minutos. O admin do LivupOS abre para a
+empresa assim que a validação publica: a pessoa não manda pedido. Dono ou substituto validam igual; na estratégia da
+Liv Up, quem manda não aprova a própria validação (aprova quem responde pela Liv Up com ela). O start dos projetos, os indicadores um a um, os apps
+e sistemas e onde mora cada parte ficam para depois, e só se a pessoa quiser. A conferência por partes, abaixo, segue
+valendo para quem quer conferir item a item ou passar pedaços a outras pessoas.
+
+**Os nomes das ferramentas na lista de hoje:** o conector mostra à pessoa uma lista enxuta. A leitura do registro da
+conferência, do andamento de um projeto e do realizado de uma meta é `contexto_liv_up_estrategia` com o objeto
+`conferencia` (`ciclo`, `area`), `projeto` (o código) ou `meta` (`caminho`, `meta`), sem os outros campos; a gravação é
+`contexto_liv_up_registrar_na_estrategia` com o objeto `conferencia`, `projeto` ou `meta` (os mesmos campos das
+ferramentas antigas, sem `intencao` dentro do objeto). Onde esta skill diz `contexto_liv_up_conferencia`,
+`contexto_liv_up_atualizar_projeto` ou `contexto_liv_up_acompanhar_meta`, use esses, se os antigos não estiverem na
+lista. A falta dos nomes antigos **não** é conector desatualizado: desatualizado é não ter nem os antigos nem
+`contexto_liv_up_registrar_na_estrategia`.
+
+Para a conferência por partes, siga `references/conferencia.md`, na ordem:
 
 1. **C1, abertura:** quem está rodando (o login) e o papel na área (`contexto_liv_up_minhas_permissoes`): quem responde
    pela área (dono ou substituto), quem propõe, quem deposita ou só leitor. Diga o efeito de cada gravação antes de
    qualquer uma. Quem só lê não conduz: diga a quem pedir o acesso de propor e pare. **O portão:** a linha `> Fonte:`
-   da estratégia da área (e da de cada área de dentro com estratégia própria) diz "saída do retreat"? Se não, a versão
+   da estratégia da área (e da de cada área de dentro com estratégia própria) cita a versão oficial, isto é, o
+   "direcional final" ("direcional, versão final") da estratégia da Liv Up, ou a "saída do retreat"? A conta é pela
+   palavra "direcional" ou por "saída do retreat"; "versão final" sozinha não basta. Se não, a versão
    oficial ainda não subiu: não confira estratégia, projetos nem indicadores (a subida sobrescreveria) e ofereça só o
    que não depende dela (os apps e sistemas core, o teste do conector, quem confere cada bloco). Não há calendário:
    cada área começa quando a versão oficial dela sobe.
@@ -688,9 +714,11 @@ não há proposta do time central para procurar nem arquivo para pedir. Siga `re
 8. **C7, validar:** só quem responde pela área, e nunca pela conta de um admin com acesso total (publicaria sem a
    segunda chave: a skill detecta e alerta). Uma mudança só na estratégia do ano tira o `preliminar` e as marcas de
    versão provisória, leva o que mudou nas metas e o que ficou restrito, reescreve o "Em aberto" (obrigatório) e leva
-   a justificativa padrão, curta. Aprovação: primeiro a Liv Up, depois a área, que publica.
-9. **C7b, o manifesto:** os caminhos que abrem e os que ficam restritos, guardado numa nota restrita, e o pedido
-   pronto ao admin, que é quem troca o sigilo. Área sigilosa: a abertura depende do admin maior.
+   a justificativa padrão, curta. Aprovação: a da área, que quem responde dá logo depois de mandar, e a de quem responde
+   pela Liv Up; a última das duas publica, em qualquer ordem. Na estratégia da própria Liv Up, só a dela, dada por quem responde
+   pela Liv Up e não mandou a mudança.
+9. **C7b, o manifesto:** os caminhos que abrem e os que ficam restritos, guardado numa nota restrita, com o pedido
+   ao admin dentro dela; o admin, que é quem troca o sigilo, vê quem validou e abre, e a pessoa não manda nada. Área sigilosa: a abertura depende do admin maior.
 10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
 
 Antes do start, a skill lê se o acompanhamento de projetos está ligado; desligado, a conferência segue, o start fica
