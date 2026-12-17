@@ -155,18 +155,73 @@ objetivo:
   Projetos: <nome> (dono: <nome>; projeto-chave); <nome> (dono: <nome>)
 ```
 
-O dono da meta só aparece quando não é quem roda. Área grande (mais de 20 metas ou de 15 projetos): em até três
-mensagens, por grupos de objetivos, cada uma com a pergunta abaixo. Feche com uma pergunta só:
+O dono da meta só aparece quando não é quem roda. A meta que pede confirmação (V3b) leva "(confirmar)" depois dos
+números, e a mensagem diz numa linha, antes da pergunta: "As `<K>` metas marcadas com (confirmar) eu te pergunto uma
+por uma, depois." Área grande (mais de 20 metas ou de 15 projetos): em até três mensagens, por grupos de objetivos,
+cada uma com a pergunta abaixo. Feche com uma pergunta só:
 
 > Isso segue como está? Se algo muda (um número, um nome, o dono de um projeto, algo que sai), me diga o quê; o resto
 > segue. Por que pergunto: o que muda na estratégia vai junto da validação, e o que muda num projeto eu mudo antes.
 
-- "Segue", "ok", "está certo", "pode validar": nada muda; siga para V4.
+- "Segue", "ok", "está certo", "pode validar": nada muda; siga para V3b (as metas para confirmar, se houver) e V4.
 - O que a pessoa apontar: uma pergunta por vez, só sobre isso, e o efeito antes do ok, pela tabela de C4 ("Onde grava
   cada resposta 'muda'"). Na estratégia do ano, guarde para a validação. No projeto, uma mudança na visão geral, que
   publica na hora com o ok (quem responde pela área publica direto); "sai" arquiva a visão geral do projeto.
 - Não pergunte o que a pessoa não apontou: indicadores, fontes, datas, apps, quem informa o número. O "Em aberto" que
-  diz que não há pendência não vira pergunta.
+  diz que não há pendência não vira pergunta. A exceção são as metas de V3b: o "segue" desta pergunta não vale para
+  elas.
+
+### V3b. As metas que pedem confirmação (nunca "segue" por omissão)
+
+Depois da resposta de V3 (e das mudanças que ela trouxe), antes de V4, ache no cabeçalho `metas:` lido em V2 as metas
+que pedem confirmação, por estas duas marcas:
+
+- **ajuste de formato:** uma entrada em `revisoes` cujo `por_que` começa com "Ajuste de formato para o" e traz, logo
+  depois do nome da tela de acompanhamento, "— confirmar na validação:", sem uma entrada mais nova na mesma meta cujo
+  `por_que` começa com "Confirmado na validação" ou "Corrigido na validação". É o time da plataforma que mexeu num
+  campo da meta só para o LivupOS acompanhar o número (por exemplo, "mais de 40 operações" virou "40 operações"); o
+  resto do `por_que` diz o que o direcional diz e o que o líder precisa confirmar. Ao repassar, troque o nome da tela,
+  onde ele aparecer no `por_que`, por "o acompanhamento da meta no LivupOS";
+- **base a definir:** `de: "a definir"` (o número de partida da meta ainda não foi informado; sem ele, o LivupOS não
+  desenha o caminho da meta).
+
+A meta com as duas marcas é uma pergunta só, com as duas coisas. Essas metas **nunca seguem por omissão**: nem o
+"segue" de V3, nem "pode validar", nem o silêncio valem por elas. Pergunte **uma meta por mensagem**, em linguagem
+simples, sem nome de campo, sem caminho e sem id:
+
+Ajuste de formato:
+
+> A meta "`<nome>`" teve um ajuste de formato para o LivupOS acompanhar o número:
+> `<o resto do por_que, em palavras simples: o que o direcional diz e como o número ficou>`. Isso segue assim, ou o
+> número é outro? Por que pergunto: o LivupOS acompanha a meta por esse número, e quem confirma é você.
+
+Base a definir:
+
+> A meta "`<nome>`" quer chegar a `<para>` até `<prazo>`, mas a base de 2026 (o número de hoje) está a definir, e
+> sem ela o LivupOS não desenha o caminho da meta. Qual é o número de hoje, e de quando ele é? Se não souber agora, me
+> diga "não sei": fica como pendência para a revisão de fevereiro. Por que pergunto: é a partir dele que o LivupOS
+> mede se a meta está no caminho.
+
+O que fazer com a resposta (tudo vai junto da validação, em V5, como as outras mudanças da estratégia):
+
+- **Confirma o ajuste** ("segue", "está certo", "isso"): o campo fica como está, e a meta ganha em `revisoes` uma
+  entrada `em: <AAAA-MM-DD de hoje>`, com o campo confirmado e o valor dele, e `por_que: "Confirmado na validação por
+  <nome>: <o que ficou, numa frase>"`.
+- **Outro número no ajuste:** é um "muda" de V3 (efeito e ok); o campo muda, com a tabela do texto acertada junto, e
+  a entrada em `revisoes` leva o campo, o valor novo e `por_que: "Corrigido na validação por <nome>: <o que muda>"`.
+- **Informa a base:** grave `de` com o número na unidade do `para` (por exemplo, "1 por área", "35%") e `de_em` com
+  o mês do número (`AAAA-MM`; se ele não disser de quando é, pergunte, numa mensagem; se não souber, use o mês de hoje
+  e diga isso). A meta ganha em `revisoes` uma entrada `em: <AAAA-MM-DD de hoje>`, `de`, `de_em` e `por_que: "Base
+  informada por <nome> na validação"`; a tabela do texto que diz "a definir" para essa meta é acertada junto. Mostre
+  antes o efeito, numa linha: "A meta `<nome>` passa a partir de `<de>` (`<mês>`). Vai junto da validação."
+- **"Não sei" ou "depois":** o padrão da skill (C4): vira uma linha do "Em aberto" da estratégia, no formato de 5.1
+  (o quê, quem responde e até quando): o quê é "a base de 2026 da meta `<nome>`" ou "confirmar o número da meta
+  `<nome>`", quem responde é quem responde pela área (pelo nome) e o prazo é a revisão de fevereiro de 2027; diga que
+  é o padrão. O campo fica como está (`de: "a definir"` continua), e a meta volta a
+  aparecer como pedindo confirmação numa próxima validação ou conferência.
+
+Diga a quantidade no começo ("São `<K>` metas para confirmar; vou uma por vez.") e só siga para V4 depois de todas
+terem resposta. Sem nenhuma meta assim, não diga nada e siga.
 
 ### V4. Abrir para a empresa (no lugar de 8.2 item a item)
 
@@ -231,8 +286,9 @@ vale.
    área de dentro sigilosa) e simule de novo, até `pode_aplicar: true`. O que
    saiu e não ficou restrito por decisão dele vai para o manifesto, para o admin. Os documentos de `documentos` com
    `empresa_depois: true` são os que a empresa passa a ler: são eles que a pergunta de V4 conta.
-3. **Se a estratégia do ano muda na validação** (qualquer mudança de V3, um trecho reescrito ou que fica restrito em
-   V4, um projeto que sai da tabela), tire `<area>/estrategia/2027` dos alvos: a mudança só publica quando a Liv Up
+3. **Se a estratégia do ano muda na validação** (qualquer mudança de V3, a base informada ou o número corrigido em
+   V3b ou na 5.2, um trecho reescrito ou que fica restrito em V4, um projeto que sai da tabela; a confirmação de V3b sem número
+   novo e a pendência do "não sei" não contam), tire `<area>/estrategia/2027` dos alvos: a mudança só publica quando a Liv Up
    aprovar, e abri-la agora mostraria o texto de antes à empresa. Ela vai no manifesto, para o admin abrir assim que a
    validação publicar: o líder não precisa voltar (se quiser, ele mesmo abre depois, com "quero abrir a estratégia de
    `<Área>`"). Diga isso ao líder numa linha. Projeto ou indicador que muda: a mudança dele publica antes (V3, C4) e a
@@ -257,17 +313,21 @@ vale.
 Monte a mudança que valida como em 8.3, **com `edicoes`** sobre a revisão lida em V2, ou sobre a revisão nova, se a
 estratégia abriu em V4b (item 5) (nunca o documento inteiro: em
 documento grande, a leitura vem cortada, e reescrever apagaria o resto): as marcas de preliminar, a linha `> Fonte:`
-terminando com ", conferida com `<nome>` em `<DD/MM/AAAA>`", o que mudou (V3) e o que ficou restrito (V4). O "Em
-aberto" fica como está, salvo o que a pessoa mudar; não acrescente linha que ela não pediu ("Nada em aberto…" vira
-"- Nenhuma pendência na validação de `<DD/MM/AAAA>`."). A justificativa padrão, com "Pendências: 0" quando não houver
+terminando com ", conferida com `<nome>` em `<DD/MM/AAAA>`", o que mudou (V3), as respostas de V3b (as entradas em
+`revisoes`, a base informada e as linhas do "não sei" no "Em aberto") e o que ficou restrito (V4). O "Em
+aberto" fica como está, salvo o que a pessoa mudar e as linhas do "não sei" de V3b; não acrescente linha que ela não pediu ("Nada em aberto…" vira
+"- Nenhuma pendência na validação de `<DD/MM/AAAA>`."; com linhas do "não sei", são elas que entram no lugar, sem a
+linha de "Nenhuma pendência"). A justificativa padrão, com "Pendências: 0" quando não houver (com o "não sei", o número
+dessas linhas)
 e sem a linha dos avisos (ela viria do resumo da estratégia, que pode vir cortado). Confira os links como em 8.4, no
 texto inteiro juntado das seções (só o link quebrado conta; na estratégia da Liv Up, a seção `## liv-up` da saída é a
 que conta; sem Python ou sem PyYAML, confira os links do texto contra o `listar`, sem instalar nada). Mostre o resumo
 antes e depois só onde a frase muda (o resumo do cabeçalho, se tiver marca de preliminar) e o efeito, numa pergunta
 só:
 
-> Vou mandar a validação de `<Área>`: tira a marca de preliminar, `<o que muda, numa linha | e nada mais muda>`, e o
-> "Em aberto" passa a dizer que não ficou pendência. Ela precisa de duas aprovações: a sua, pela área, que eu te peço
+> Vou mandar a validação de `<Área>`: tira a marca de preliminar, `<o que muda, numa linha | e nada mais muda>`,
+> `<com V3b: "registra o que você confirmou nas <K> metas de ajuste ou base">`, e o "Em aberto" passa a dizer que não
+> ficou pendência `<ou, com "não sei" em V3b: "ganha <N> pendências, as metas que ficaram para fevereiro">`. Ela precisa de duas aprovações: a sua, pela área, que eu te peço
 > logo depois de mandar (o LivupOS só aceita depois que a mudança está registrada), e a de `<nome>` (Liv Up), que
 > recebe o aviso do LivupOS. Quando a última chegar, a estratégia é publicada, sem você voltar. Junto, guardo numa nota
 > restrita de `<Área>` a lista do que abre e do que fica restrito, que é o que o admin usa para abrir `<o que ficou
@@ -765,7 +825,7 @@ item e o essencial dele, o contexto do bloco num parágrafo e uma pergunta só. 
 regra 15): quem prefere item a item vai item a item.
 > Estas são as `<N>` metas do objetivo "<nome>". Me diga só as que mudam ou saem; o resto segue.
 Depois, pergunte uma por vez só sobre as que a pessoa apontou. O que ficou sem resposta não "segue" por omissão
-quando o item tem falta conhecida (dono provisório, fonte a confirmar, data a definir): essas perguntas continuam, uma
+quando o item tem falta conhecida (dono provisório, fonte a confirmar, data a definir, as metas de V3b): essas perguntas continuam, uma
 por vez.
 
 Toda resposta é uma de três:
@@ -833,9 +893,13 @@ texto diz (a linha "Quem informa o número" do "Em aberto", a frase "responde pe
 `informa`, só com a pessoa certa).
 
 - Mudar o número enquanto a estratégia é preliminar não pede registro de revisão: a validação é a última mudança livre.
-  Diga isso só se a pessoa perguntar por que pode mudar.
+  Diga isso só se a pessoa perguntar por que pode mudar. A exceção é a meta de V3b: a resposta leva a entrada em
+  `revisoes` de V3b ("Confirmado", "Corrigido" ou "Base informada"), que é o que tira a marca.
 - O tipo em dúvida ("é chegar a ou manter?"): mostre as duas formas escritas e pergunte.
 - Meta sem dono, ou com o dono provisório (a linha "Dono provisório da meta" ou "das metas"): pergunte quem é o dono.
+- Meta com as marcas de V3b (o ajuste de formato a confirmar, ou `de: "a definir"`): mostre o ajuste ou
+  a base que falta e pergunte como em V3b; a resposta vai para o fecho (C7), como as outras da estratégia, e o "não
+  sei" vira a linha do "Em aberto".
 
 ### 5.3 Cada indicador
 

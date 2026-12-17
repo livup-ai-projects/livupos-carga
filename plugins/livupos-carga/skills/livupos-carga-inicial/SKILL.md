@@ -11,7 +11,7 @@ description: |
   as minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-16.2"
+  versao: "2026-12-17.1"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -656,7 +656,8 @@ não há proposta do time central para procurar nem arquivo para pedir.
 "da Liv Up", a área `liv-up`), ou quando quem responde pela área diz que só quer revisar e validar, siga a seção V de
 `references/conferencia.md`: a abertura e o portão de C1, a estratégia e os projetos lidos de volta pelo documento
 (`ler`, por `secoes` quando a resposta vem cortada; nunca pelo resumo da estratégia, que pode vir cortado), o que muda,
-o aviso de que validar abre a estratégia e os projetos da área para a empresa toda com o ok explícito de abrir, a
+as metas que pedem confirmação (o ajuste de formato a confirmar na validação e a base `de: "a definir"`: uma por vez,
+nunca "segue" por omissão; V3b), o aviso de que validar abre a estratégia e os projetos da área para a empresa toda com o ok explícito de abrir, a
 validação (C7) e o manifesto numa nota restrita, numa conversa de uns 30 minutos. Com `contexto_liv_up_definir_sigilo`
 na lista, quem responde pela área abre ele mesmo, com o ok, antes de mandar a validação (V4b); o resto, e tudo sem a
 ferramenta, o admin do LivupOS abre assim que a validação publica: a pessoa não manda pedido. Área sigilosa: abrir é
