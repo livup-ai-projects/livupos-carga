@@ -72,6 +72,13 @@ volta: uma leitura de volta, as mudanças que a pessoa apontar, a pergunta de ab
 apps e sistemas (5.5), onde mora cada parte (C2b), o recorte e a passagem de pedaços (C3), o registro item a item (C6)
 e as mensagens de C8. Se a pessoa pedir qualquer um deles no meio, faça-o pela seção dele e volte.
 
+**Mover projeto para outra área não entra na validação.** Se a pessoa pedir no meio para mover um projeto, distribuir
+os projetos pelas áreas de dentro ou levar um projeto para outra área, não recuse e não mande ao admin: quem
+responde pelas duas áreas move ele mesmo (D202 do LivupOS), com o dono novo, interno ou restrito, e depois da validação
+publicada. Diga numa linha: "Isso se faz numa conversa nova: diga 'distribui meus projetos' ou 'troca o dono do projeto
+X para <pessoa>'." E volte ao passo em que estava. Trocar o dono de um projeto que fica na mesma área segue em V3 (a
+mudança na visão geral, que publica na hora).
+
 Valem as regras de sempre: efeito antes do ok (10), uma pergunta por mensagem com o porquê (12), sem jargão (14), sem
 mensagem a ninguém (2), dado de pessoa fora (8).
 
@@ -357,7 +364,9 @@ admin nem peça que ela mande: o admin vê quem validou e abre. Uma mensagem de 
     de `<Área>`", C5);
   - os indicadores, os apps e os sistemas da área: "quero conferir a estratégia de `<Área>`";
   - mudar a estratégia depois de validada: a mudança vai para a mesma aprovação da Liv Up, e mudar o número de uma
-    meta pede o porquê.
+    meta pede o porquê;
+  - os projetos, numa linha só, depois da validação mandada: "Se quiser distribuir os projetos para as áreas de dentro ou trocar o dono de algum, abra uma conversa nova e diga 'distribui meus projetos' ou 'troca o dono do projeto X para <pessoa>'." Quem responde pelas duas áreas move e troca o dono
+    (D202 do LivupOS); não é pedido ao admin, e não se faz nesta conversa.
 
 Nenhuma outra mensagem: quem responde pela Liv Up recebe o aviso do próprio LivupOS.
 
@@ -452,12 +461,12 @@ estratégia da área). Ele decide o start (C5):
 
 **O sigilo da estratégia decide o acesso.** Leia o `sigilo` de `<area>/estrategia/2027` (o cabeçalho que o `ler`
 devolve). Se o `ler` volta o documento em `nao_encontrados`, a pessoa não lê a estratégia (C1b, "nem lê").
-- **`restrito` (ou acima):** para conferir, a pessoa precisa de **duas coisas**: a leitura restrita, que só um admin
-  do LivupOS concede, com validade (o dono da área concede só até o nível interno), e o direito de propor, que quem
-  responde pela área concede. **Vale também para quem responde pela área:** ser dono ou substituto não sobe o sigilo
-  de ninguém; sem a leitura restrita, nem a dona lê a estratégia restrita. Peça ao admin antes da conversa, com as
-  áreas de dentro incluídas. Sem a leitura restrita, o `ler` não acha a estratégia nem os projetos, e o registro do
-  projeto volta "não encontrado".
+- **`restrito` (ou acima):** **quem responde pela área** (dono ou substituto, nela ou acima) lê e propõe o restrito
+  da área e das de dentro sem concessão (D206 do LivupOS); o confidencial segue só por concessão. **Para as outras
+  pessoas**, conferir pede duas coisas: a leitura restrita, que só um admin do LivupOS concede, com validade (o dono
+  da área concede só até o nível interno), e o direito de propor, que quem responde pela área concede. O dono e o
+  condutor de um projeto leem a pasta dele, mesmo restrita, sem concessão (D203). Sem a leitura restrita, o `ler` não
+  acha a estratégia nem os projetos, e o registro do projeto volta "não encontrado".
 - **`interno` (a área abriu):** basta o direito de propor, com quem responde pela área.
 
 **A versão oficial da área já subiu? (o portão)** Antes de conferir a estratégia, os projetos ou os indicadores, leia
@@ -690,7 +699,9 @@ de cima.
   resumo da estratégia junta as metas ao objetivo da mesma área. Se a pessoa quiser só uma meta numa área de dentro,
   pergunte se ela vira um objetivo daquela área de dentro (com nome e a que pilar da Liv Up serve).
 - **Os projetos vão com o objetivo** que eles movem, por padrão; projeto que move metas de dois lugares: pergunte
-  onde mora. Mover projeto é do admin do LivupOS: vai no pedido de 8.5, e o acompanhamento do projeto vai junto.
+  onde mora. Quem responde pelas duas áreas move o projeto ele mesmo, com o dono novo, interno ou restrito (D202 do
+  LivupOS), e o acompanhamento vai junto. Não é pedido ao admin e não se faz na conferência: depois da validação
+  publicada, numa conversa nova ("distribui meus projetos", V6).
 - **Os indicadores ficam onde estão:** a meta aponta para eles pelo caminho, de qualquer área. Mudar indicador de área
   é do admin e não é preciso para isto.
 - **Área de dentro que já tem estratégia própria** (`<area-de-dentro>/estrategia/2027`): o objetivo entra nela, na
@@ -719,7 +730,7 @@ de cima.
 (objetivo, os ids das metas, os projetos e onde mora). É nota, não registro: o registro da conferência só aceita o id
 de uma meta, o documento inteiro ou os apps e sistemas. Efeito, antes do ok: "Guardo no LivupOS onde mora cada parte
 da estratégia de `<Área>`. Não muda nenhum documento agora: na validação, os objetivos que vão para uma área de dentro
-saem de `<Área>` e entram na estratégia dela, numa mudança só, e os projetos vão no pedido ao admin. Posso guardar?"
+saem de `<Área>` e entram na estratégia dela, numa mudança só; os projetos, quem responde pelas duas áreas move depois da validação, numa conversa nova. Posso guardar?"
 
 **Depois da validação**, mudar um objetivo de lugar ainda é possível, numa mudança das duas estratégias: na de origem,
 cada meta que sai pede uma entrada em `revisoes` (`em`, `saiu` e `por_que`), e o realizado já registrado fica no
@@ -1415,7 +1426,8 @@ agora, com tudo junto:
     metas"; o "Em aberto" com as linhas desse bloco (no formato acima; sem nenhuma, "- Nenhuma pendência na validação
     de `<DD/MM/AAAA>`."); e as linhas da tabela "Datas combinadas no retreat" dos projetos dele;
   - **os links refeitos para o lugar novo:** indicador que ficou na área de cima vira `../../<area>/indicadores/<i>.md`;
-    projeto, `../../<area>/projetos/<p>/visao-geral.md` até o admin movê-lo (o mover corrige o link depois).
+    projeto, `../../<area>/projetos/<p>/visao-geral.md` até quem responde pelas duas áreas movê-lo (o mover corrige o
+    link depois).
   Na estratégia de `<Área>`, no lugar do bloco, fica uma linha que aponta para lá: "A estratégia de `<bloco>` mora em
   [`<Área de dentro>`](../../<area-de-dentro>/estrategia/2027.md), com `<quem responde por ela>`." As metas que
   compõem uma meta da Liv Up seguem compondo do lugar novo.
@@ -1556,15 +1568,12 @@ de 8.2 no lugar das de V4. A skill monta o manifesto e guarda, com o pedido dent
    Confira `aberta_para_a_empresa` (do `listar` com `estrutura: true`) em cada uma: a abertura da área de cima não
    vale para as de dentro.
 
-   **Com projetos que mudam de área (C2b)**, o pedido ganha um parágrafo, depois da validação publicada:
-   > Pode também mover estes projetos para as áreas de dentro, simulando antes (o acompanhamento de cada um vai
-   > junto): `<area>/projetos/<p>` para `<area-de-dentro>/projetos/<p>`, um por linha.
-
-   Mover é do admin; quem responde pela área não move. Até o admin mover, o projeto segue em `<Área>`, e a estratégia
-   da área de dentro aponta para ele lá. O LivupOS só move documento interno e recusa o mover que abriria um documento
-   para a empresa: por isso o parágrafo vai no mesmo pedido, depois da troca de sigilo, e o simular diz se algum
-   projeto espera a área de dentro abrir. Projeto que ficou restrito em 8.2 não se move por enquanto: deixe-o fora da
-   lista.
+   **Projetos que mudam de área (C2b) não entram no pedido ao admin.** Desde a D202 do LivupOS, quem responde pela
+   área de origem e pela de destino (o diretor e o substituto dele, ou quem responde por duas áreas de dentro) move o
+   projeto ele mesmo, com o dono novo, interno ou restrito, simulando antes e com o ok dele; o acompanhamento vai
+   junto. Até ele mover, o projeto segue em `<Área>`, e a estratégia da área de dentro aponta para ele lá (o mover
+   corrige o link). Não se faz na validação: diga a frase de V6, que leva para uma conversa nova ("distribui meus
+   projetos").
 4. **Área sigilosa** (as que o admin marcou como sigilosas; a marca é do admin): abrir é escolha de quem responde
    por ela (V4). Faça o manifesto do mesmo jeito, com a escolha na primeira linha ("`<nome>` escolheu abrir" ou "fica
    fechada, por decisão de `<nome>`"). Fechada, o pedido ao admin não pede abertura nenhuma.
@@ -1598,7 +1607,8 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
 2. **Uma mensagem por pessoa a quem foi passado um pedaço** (a de C3, se ainda não saiu) ou que ficou devendo algo.
 3. **Uma mensagem para quem aprova pela Liv Up**, em toda conversa (não só na validação): o que foi conferido, o que
    ficou devendo e, na validação, o número da mudança, as pendências e os avisos.
-4. **Depois da validação, a mensagem ao admin com o manifesto** (8.5), com os projetos a mover, se houver (C2b).
+4. **Depois da validação, a mensagem ao admin com o manifesto** (8.5). Os projetos que mudam de área (C2b) não vão
+   nela: quem responde pela área move, numa conversa nova ("distribui meus projetos", V6).
 5. **Uma mensagem por área de dentro que recebeu objetivos** (C2b), para quem responde por ela, quando a validação
    está esperando a aprovação dele(a) (com a estratégia restrita, só se ele(a) tem a leitura restrita; senão, a
    mensagem diz que a parte foi decidida como reserva e o que passa a ser dele(a)):
@@ -1615,8 +1625,8 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
    Com a estratégia restrita, só para quem lê o documento (com a leitura restrita do admin, C3): a mensagem cita as
    metas pelo nome, e sem a leitura a pessoa nem registra. Para quem não lê, a mensagem espera a abertura (8.5); diga
    isso a quem responde pela área.
-7. **Uma mensagem por dono de projeto registrado** (depois que a área abriu para a empresa; antes disso, ele não lê o
-   projeto): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
+7. **Uma mensagem por dono de projeto registrado** (já na validação: o dono lê o projeto pela pasta, mesmo restrito e
+   de outra área, D203 do LivupOS; quem ainda não entrou ganha o acesso no primeiro login): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
    entregamos o marco 1").
 A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo local
 `conferencia-estrategia-2027-<area>-<AAAA-MM-DD>.md`.

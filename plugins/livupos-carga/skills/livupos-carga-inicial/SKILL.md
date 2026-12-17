@@ -11,7 +11,7 @@ description: |
   as minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-17.1"
+  versao: "2026-12-17.2"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -97,8 +97,12 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    próprio (`references/subareas.md`, seção 3, item 7). **A conferência da estratégia também não segue esta regra:**
    qualquer pessoa da área conduz, dentro do que o papel dela permite, e só quem responde pela área valida
    (`references/conferencia.md`, seção 1). Não chame `acesso`, `abrir_para_a_empresa`, `compartilhar`,
-   `marcar_fora_da_empresa`, `arquivar_area` nem `mover`: o caminho é o pedido ao admin em arquivo. Para acesso, diga que isso fica fora da carga (numa conversa à parte, com a skill de curadoria, ou com o
-   admin) e siga.
+   `marcar_fora_da_empresa` nem `arquivar_area`: o caminho é o pedido ao admin em arquivo. Para acesso, diga que isso fica fora da carga (numa conversa à parte, com a skill de curadoria, ou com o
+   admin) e siga. **Mover projeto para outra área fica fora desta conversa, mas não é do admin:** quem responde pelas
+   duas áreas move o projeto, com o dono novo, interno ou restrito (D202 do LivupOS). Se a pessoa pedir para mover,
+   distribuir os projetos ou levar um projeto para outra área, não recuse nem mande ao admin; diga: "Isso se faz
+   numa conversa nova: diga 'distribui meus projetos' ou 'troca o dono do projeto X para <pessoa>'." E siga. Trocar o
+   dono de um projeto que fica na mesma área é a mudança de sempre na visão geral dele (V3, C4).
 2. **A skill só fala com quem está rodando.** Nunca manda DM, post, e-mail, convite ou comentário; nunca chama
    ferramenta de envio (Slack, Gmail, Calendar, Notion comment). Mensagens e perguntas a outras pessoas saem prontas
    para copiar. Ler o Slack para achar o e-mail de alguém pelo nome é leitura e pode.
@@ -625,7 +629,7 @@ pessoa: não contorne; registre no plano e siga. Recusa por causa da forma (glos
 documento novo, reenvie no caminho da estrutura 4 e diga numa frase; documento que já existe (área na forma anterior),
 não mexa: "espera a migração". Recusa por causa do campo `estrutura`: diga que a plataforma ainda não aceita a marca de
 versão, publique sem ela só com o ok, e registre no plano "marcar `estrutura: 4` quando a plataforma aceitar". Nunca
-use a ferramenta de mover. Qualquer outra recusa: "Quando travar".
+use a ferramenta de mover para acertar a forma. Qualquer outra recusa: "Quando travar".
 
 ## Etapa 6: fechar
 
@@ -663,7 +667,9 @@ na lista, quem responde pela área abre ele mesmo, com o ok, antes de mandar a v
 ferramenta, o admin do LivupOS abre assim que a validação publica: a pessoa não manda pedido. Área sigilosa: abrir é
 escolha de quem responde por ela; fechado fica fechado. Dono ou substituto validam igual; na estratégia da
 Liv Up, quem manda não aprova a própria validação (aprova quem responde pela Liv Up com ela). O start dos projetos, os indicadores um a um, os apps
-e sistemas e onde mora cada parte ficam para depois, e só se a pessoa quiser. A conferência por partes, abaixo, segue
+e sistemas e onde mora cada parte ficam para depois, e só se a pessoa quiser. Mover os projetos para as áreas de
+dentro (ou levar um projeto para outra área) também, numa conversa nova (V6): nunca dentro da validação, nunca
+pelo admin. A conferência por partes, abaixo, segue
 valendo para quem quer conferir item a item ou passar pedaços a outras pessoas.
 
 **Os nomes das ferramentas na lista de hoje:** o conector mostra à pessoa uma lista enxuta. A leitura do registro da
@@ -691,8 +697,8 @@ Para a conferência por partes, siga `references/conferencia.md`, na ordem:
    pergunta de novo. **C2b, onde mora cada parte** (área com áreas de dentro; só quem responde pela área decide): a
    skill sugere, numa tabela, onde fica cada objetivo, com as metas dele: na área ou numa área de dentro, uma só.
    Quem responde pela área de dentro passa a responder por ele; quem responde pela área continua vendo tudo e decide
-   como reserva. Nada muda até a validação, que separa as estratégias numa mudança só; mover os projetos vai no pedido
-   ao admin.
+   como reserva. Nada muda até a validação, que separa as estratégias numa mudança só; os projetos, quem responde pela
+   área mesmo move, depois da validação publicada, numa conversa nova ("distribui meus projetos").
 3. **C3, o recorte:** tudo, um objetivo, uma lista ou "os que são meus". Em área grande, ofereça passar cada pedaço a
    quem é dono dele, com a mensagem pronta, e diga quem precisa conferir o resto.
 4. **C4, item a item:** a estratégia (objetivos, pilares, "Em aberto"), cada meta, cada indicador e cada projeto.
