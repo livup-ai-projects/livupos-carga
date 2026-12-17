@@ -11,7 +11,7 @@ description: |
   as minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-16.1"
+  versao: "2026-12-16.2"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -657,8 +657,10 @@ não há proposta do time central para procurar nem arquivo para pedir.
 `references/conferencia.md`: a abertura e o portão de C1, a estratégia e os projetos lidos de volta pelo documento
 (`ler`, por `secoes` quando a resposta vem cortada; nunca pelo resumo da estratégia, que pode vir cortado), o que muda,
 o aviso de que validar abre a estratégia e os projetos da área para a empresa toda com o ok explícito de abrir, a
-validação (C7) e o manifesto numa nota restrita, numa conversa de uns 30 minutos. O admin do LivupOS abre para a
-empresa assim que a validação publica: a pessoa não manda pedido. Dono ou substituto validam igual; na estratégia da
+validação (C7) e o manifesto numa nota restrita, numa conversa de uns 30 minutos. Com `contexto_liv_up_definir_sigilo`
+na lista, quem responde pela área abre ele mesmo, com o ok, antes de mandar a validação (V4b); o resto, e tudo sem a
+ferramenta, o admin do LivupOS abre assim que a validação publica: a pessoa não manda pedido. Área sigilosa: abrir é
+escolha de quem responde por ela; fechado fica fechado. Dono ou substituto validam igual; na estratégia da
 Liv Up, quem manda não aprova a própria validação (aprova quem responde pela Liv Up com ela). O start dos projetos, os indicadores um a um, os apps
 e sistemas e onde mora cada parte ficam para depois, e só se a pessoa quiser. A conferência por partes, abaixo, segue
 valendo para quem quer conferir item a item ou passar pedaços a outras pessoas.
@@ -718,7 +720,8 @@ Para a conferência por partes, siga `references/conferencia.md`, na ordem:
    pela Liv Up; a última das duas publica, em qualquer ordem. Na estratégia da própria Liv Up, só a dela, dada por quem responde
    pela Liv Up e não mandou a mudança.
 9. **C7b, o manifesto:** os caminhos que abrem e os que ficam restritos, guardado numa nota restrita, com o pedido
-   ao admin dentro dela; o admin, que é quem troca o sigilo, vê quem validou e abre, e a pessoa não manda nada. Área sigilosa: a abertura depende do admin maior.
+   ao admin dentro dela; quem responde pela área abre o que a abertura pelo líder deixa (V4b), e o admin, o resto,
+   vendo quem validou; a pessoa não manda nada. Área sigilosa: abrir é escolha de quem responde por ela.
 10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
 
 Antes do start, a skill lê se o acompanhamento de projetos está ligado; desligado, a conferência segue, o start fica

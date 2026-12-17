@@ -13,7 +13,9 @@ central, não peça arquivo de captura e não diga que "a estratégia ainda não
 
 **A estratégia segue restrita e preliminar até a conversa da área** (decisão de 01/12/2026, noite). Cada área abre
 para a empresa no fim da conversa com quem responde por ela, depois que ele(a) decide o que **não** pode abrir (8.2).
-Abrir é trocar o sigilo para interno, e isso só um admin do LivupOS faz: a skill entrega o manifesto e o pedido (8.5).
+Abrir é trocar o sigilo para interno. Quem responde pela área abre ele mesmo, com o ok dele, quando o conector traz
+`contexto_liv_up_definir_sigilo` (a abertura pelo líder, D207 do LivupOS: V4b); senão, só um admin do LivupOS abre, e a
+skill entrega o manifesto e o pedido (8.5).
 Até lá, a conferência acontece com a estratégia restrita: vale o que C1 diz da leitura restrita.
 
 **Não há calendário.** Cada área confere quando a versão oficial dela sobe e quando quem conduz pode; ninguém sabe
@@ -36,7 +38,7 @@ desatualizado é não ter nem eles nem `contexto_liv_up_registrar_na_estrategia`
 
 | Passo | O quê | Quem |
 |---|---|---|
-| V | **Validação direta:** revisar, dizer o que muda, o ok de abrir para a empresa e validar, numa conversa; o admin abre quando a validação publica (seção V) | **só quem responde pela área** |
+| V | **Validação direta:** revisar, dizer o que muda, o ok de abrir para a empresa e validar, numa conversa; quem responde pela área abre, com a ferramenta (V4b), ou o admin abre quando a validação publica (seção V) | **só quem responde pela área** |
 | C1 | Abertura: quem está rodando, o papel na área, o efeito de cada gravação e se a versão oficial da área já subiu (o portão) | qualquer pessoa |
 | C2 | O mapa da área e o que já foi conferido (por quem e quando) | qualquer pessoa |
 | C2b | Onde mora cada parte: com áreas de dentro, cada objetivo (com as metas dele) fica na área ou numa área de dentro | **só quem responde pela área** |
@@ -93,15 +95,16 @@ por uma resposta com `corte`.
 > 3. Validar tira a marca de preliminar e **abre a estratégia e os projetos de `<Área>` para a empresa toda** (hoje só
 >    a liderança lê). Antes, eu te mostro o que costuma não abrir e pergunto se tudo bem abrir.
 > 4. A validação vai para a aprovação de quem responde pela Liv Up; quando ela aprovar, a estratégia é publicada, sem
->    você precisar voltar. Quem abre para a empresa é o admin do LivupOS, assim que a validação publicar: você não
->    precisa pedir.
+>    você precisar voltar. Quem abre para a empresa é você mesmo, com um ok, se o LivupOS já deixar; senão,
+>    quem abre para a empresa é o admin do LivupOS, assim que a validação publicar: você não precisa pedir.
 >
 > Nada é gravado sem o seu ok, e eu não mando mensagem a ninguém. Posso ler a estratégia de `<Área>`?
 
 Na estratégia da própria Liv Up, o item 4 fica: "A validação vai para a aprovação de quem responde pela Liv Up com
 você (o substituto, ou o dono, se quem valida é o substituto); quando essa pessoa aprovar, a estratégia é publicada,
-sem você precisar voltar. Quem abre para a empresa é o admin do LivupOS, assim que a validação publicar: você não
-precisa pedir."
+sem você precisar voltar. Quem abre para a empresa é você mesmo, com um ok, se o LivupOS já deixar; senão, quem abre
+para a empresa é o admin do LivupOS, assim que a validação publicar: você não precisa pedir." A abertura pelo líder
+(V4b) vale para a Liv Up como para qualquer área.
 
 ### V2. A abertura (C1, sem pergunta a mais)
 
@@ -190,10 +193,69 @@ registrado de alguma meta, se houver, abre junto; não procure meta por meta. De
 - **"Ainda não quero abrir":** valide do mesmo jeito; tudo fica restrito até quem responde pela área decidir abrir, e
   o manifesto diz "fica restrito, por decisão de `<nome>`". Para abrir depois: "quero abrir a estratégia de `<Área>`"
   (8.2, "Pedido 'quero abrir'").
+- **Área sigilosa** (`sigilosa: true` no `listar` com `estrutura: true`, como Financeiro e People; vale a marca, não o
+  nome, e as áreas de dentro dela herdam a marca): antes da
+  pergunta acima, uma pergunta só, sem a varredura:
+  > `<Área>` é uma área sigilosa: abrir a estratégia para a empresa é escolha sua. Recomendo pensar no que é
+  > específico de `<Área>` (casos e dados de pessoas, salários, números financeiros sensíveis, processos jurídicos) e
+  > que não deveria ser lido por toda a Liv Up. Você quer abrir a estratégia, os projetos e os indicadores de `<Área>`
+  > para a empresa, ou prefere deixar fechado? Se preferir fechado, fica fechado, e eu registro a sua decisão.
+
+  "Abrir": siga com a pergunta de sempre (a varredura e "Pode abrir tudo como está?"). "Fechado" (ou qualquer
+  resposta que não diga abrir): é "Ainda não quero abrir", e o manifesto registra "fica restrito, por decisão de
+  `<nome>` (área sigilosa)". Nunca abra a área sigilosa sem essa escolha.
+
+### V4b. Quem abre: o próprio líder (D207) ou o admin
+
+**Com `contexto_liv_up_definir_sigilo` na lista de ferramentas da pessoa** (ele só aparece para quem responde por
+alguma área quando a abertura pelo líder está ligada), quem responde pela área abre ele mesmo, na conversa, e a
+validação vai depois. Sem a ferramenta, o caminho de sempre: o admin abre pelo manifesto (8.5), e nada desta seção
+vale.
+
+1. **Antes da pergunta de V4, simule** (`simular: true`, `sigilo: interno`, o motivo "Estratégia 2027 de `<Área>`
+   validada por `<nome>`: abre para a empresa"), com os `alvos` **por documento**, nunca por pasta (a pasta levaria
+   junto o que a varredura não leu, como a estratégia de outro ano): os caminhos de "Abrem" do manifesto (8.5, item 1),
+   que são as visões gerais de `estrategia/` e `projetos/`, `<area>/estrategia/2027` (salvo o item 3), a visão geral de
+   cada projeto e os indicadores da varredura, da área e das áreas de dentro sem estratégia própria; até 50 por
+   chamada. Na área sigilosa, com `abrir_area_sigilosa: true` só depois de o líder escolher abrir. O líder só abre a
+   estratégia, os projetos e os indicadores citados pelas metas da estratégia da área, até restrito, nunca o
+   confidencial nem o que está marcado fora da empresa. Se a conta é de admin do LivupOS (sem o acesso total), a
+   ferramenta não tem esses limites: siga os mesmos passos e os mesmos alvos.
+   **Área de dentro sigilosa** (a marca própria ou herdada de uma área sigilosa): na área sigilosa, só quem responde
+   por ela mesma (o dono ou o substituto dela) abre; quem responde pela área de cima, não. Não tente: tire os
+   documentos dela dos alvos e diga ao líder, numa linha, sem pergunta: "Os documentos de `<Área de dentro>` só quem
+   responde por ela abre, ou o admin do LivupOS: deixo no manifesto para o admin abrir assim que a validação publicar."
+   Sem dono nem substituto próprios, só o admin abre. Vale também a recusa que diz "só quem responde pela área abre".
+2. **Recusa tira o documento da conta:** cada documento em `recusas` sai dos `alvos` (o marcado fora da empresa, como o
+   `2027-restrito` que já existe, o confidencial, o indicador que a estratégia não cita, o que tem mudança aberta, o da
+   área de dentro sigilosa) e simule de novo, até `pode_aplicar: true`. O que
+   saiu e não ficou restrito por decisão dele vai para o manifesto, para o admin. Os documentos de `documentos` com
+   `empresa_depois: true` são os que a empresa passa a ler: são eles que a pergunta de V4 conta.
+3. **Se a estratégia do ano muda na validação** (qualquer mudança de V3, um trecho reescrito ou que fica restrito em
+   V4, um projeto que sai da tabela), tire `<area>/estrategia/2027` dos alvos: a mudança só publica quando a Liv Up
+   aprovar, e abri-la agora mostraria o texto de antes à empresa. Ela vai no manifesto, para o admin abrir assim que a
+   validação publicar: o líder não precisa voltar (se quiser, ele mesmo abre depois, com "quero abrir a estratégia de
+   `<Área>`"). Diga isso ao líder numa linha. Projeto ou indicador que muda: a mudança dele publica antes (V3, C4) e a
+   simulação vem depois dela; o que ficou restrito inteiro ganha `fora_da_empresa` nessa mudança e sai dos alvos.
+4. **Com o sim de V4** (e, na sigilosa, a escolha de abrir), aplique: `simular: false` com o `plano_hash` da última
+   simulação. Se a resposta pedir simular de novo, simule, diga o que mudou e peça o ok outra vez. Não aplique com
+   "ok" ou "segue" sem a linha de confirmação de V4.
+5. **A validação (V5) parte da revisão nova:** a abertura troca a linha `sigilo` e cria uma revisão nova de cada
+   documento. Se `<area>/estrategia/2027` abriu, use o `revisao_id_depois` dela (da resposta do aplicar) como a
+   revisão base das `edicoes`, nunca a lida em V2 (daria conflito), e não mexa na linha `sigilo`.
+6. **O manifesto continua** (V5, 8.5): "Abertos por `<nome>` em `<DD/MM/AAAA>`" com os caminhos que ele abriu, os que
+   ficam restritos e, à parte, os que ficam para o admin. Sem nada para o admin, o pedido da nota diz só "nada a abrir
+   pelo admin". Em V6, a frase vira: "A estratégia, os projetos e os indicadores de `<Área>` já estão abertos para a
+   empresa; quando a Liv Up aprovar, a validação é publicada." (com o que ficou para o admin, se houver: "`<admin>`
+   abre o resto assim que a validação publicar"; com a estratégia do ano fora pelo item 3: "A estratégia do ano
+   abre quando a validação publicar, com o que você mudou"). Na estratégia da Liv Up, "quando `<o outro que responde
+   pela Liv Up>` aprovar". Se `liv-up/estrategia/2027` ainda não abriu, a área abre do mesmo jeito: diga no manifesto
+   (8.5, item 5), sem pergunta.
 
 ### V5. A validação
 
-Monte a mudança que valida como em 8.3, **com `edicoes`** sobre a revisão lida em V2 (nunca o documento inteiro: em
+Monte a mudança que valida como em 8.3, **com `edicoes`** sobre a revisão lida em V2, ou sobre a revisão nova, se a
+estratégia abriu em V4b (item 5) (nunca o documento inteiro: em
 documento grande, a leitura vem cortada, e reescrever apagaria o resto): as marcas de preliminar, a linha `> Fonte:`
 terminando com ", conferida com `<nome>` em `<DD/MM/AAAA>`", o que mudou (V3) e o que ficou restrito (V4). O "Em
 aberto" fica como está, salvo o que a pessoa mudar; não acrescente linha que ela não pediu ("Nada em aberto…" vira
@@ -208,7 +270,8 @@ só:
 > "Em aberto" passa a dizer que não ficou pendência. Ela precisa de duas aprovações: a sua, pela área, que eu te peço
 > logo depois de mandar (o LivupOS só aceita depois que a mudança está registrada), e a de `<nome>` (Liv Up), que
 > recebe o aviso do LivupOS. Quando a última chegar, a estratégia é publicada, sem você voltar. Junto, guardo numa nota
-> restrita de `<Área>` a lista do que abre e do que fica restrito, que é o que o admin usa para abrir. Posso mandar?
+> restrita de `<Área>` a lista do que abre e do que fica restrito, que é o que o admin usa para abrir `<o que ficou
+> para ele | , se precisar>`. Posso mandar?
 
 Com o "pode mandar": 8.4, passos 1 e 2 (propor, `contexto_liv_up_ver_proposta` e a pergunta literal "Aprovo, pela
 `<Área>`…"), e o manifesto de 8.5, itens 1 e 2, como nota restrita, já com esse ok. Não espere a Liv Up na conversa. Se
@@ -226,7 +289,8 @@ admin nem peça que ela mande: o admin vê quem validou e abre. Uma mensagem de 
   para a empresa assim que a validação publicar." Com "ainda não quero abrir": "Quando a Liv Up aprovar, a estratégia
   é publicada e segue restrita até você decidir abrir." Na estratégia da Liv Up: "Quando `<o outro que responde pela
   Liv Up>` aprovar, a estratégia é publicada, e `<admin>` abre para a empresa assim que a validação publicar; ela abre
-  antes das áreas." Área sigilosa: "a abertura de `<Área>` depende da decisão do admin maior do LivupOS";
+  antes das áreas." Área sigilosa em que o líder preferiu fechado: "A estratégia de `<Área>` fica fechada, por
+  decisão sua; para abrir depois, diga 'quero abrir a estratégia de `<Área>`'";
 - o que fica para depois, opcional, com a frase de cada um:
   - o start dos projetos (a data final e os marcos de cada um), depois que a estratégia for publicada: "quero
     registrar os projetos de `<Área>`" (com a estratégia ainda preliminar, o start é por "quero conferir a estratégia
@@ -1226,8 +1290,9 @@ restrita da área, como no efeito da tabela. Não prometa outro grupo de leitura
 
 **Pedido "quero abrir `<item>` de `<Área>`"** (depois da validação): só quem responde pela área decide. Mostre o item e
 o efeito ("a empresa toda passa a ler `<item>`"); com o "pode abrir", faça a mudança que desfaz a escolha (a meta volta
-para `<area>/estrategia/2027` com o registro do porquê; no projeto ou indicador, `fora_da_empresa: false`) e entregue o
-pedido ao admin para trocar o sigilo do item para interno (8.5), porque só o admin troca o sigilo. Meta com números
+para `<area>/estrategia/2027` com o registro do porquê; no projeto ou indicador, `fora_da_empresa: false`). Depois,
+troque o sigilo do item para interno: com `contexto_liv_up_definir_sigilo` na lista, quem responde pela área abre ele
+mesmo (V4b, depois de a mudança publicar); sem ela, entregue o pedido ao admin (8.5). Meta com números
 registrados no documento restrito: diga no efeito que esses números ficam lá e não voltam com a meta (o número fica
 ligado ao documento em que foi registrado).
 
@@ -1337,8 +1402,8 @@ efeito:
 > duas aprovações: a sua, pela área, que eu peço logo depois de mandar, quando você
 > vir a mudança registrada (o LivupOS só aceita a aprovação depois disso), e a da Liv Up (`<nome>`). Quando a Liv Up aprovar, ela é publicada, sem você precisar voltar. Até as duas, a estratégia
 > continua preliminar. Depois de validada, mudar o número de uma meta
-> pede o registro do porquê, ao lado do número de partida. A estratégia segue restrita até o admin abrir o que você
-> decidiu que abre (o manifesto, que eu deixo pronto). Posso mandar?
+> pede o registro do porquê, ao lado do número de partida. A estratégia segue restrita até `<você abrir (V4b) | o
+> admin abrir>` o que você decidiu que abre (o manifesto, que eu deixo pronto). Posso mandar?
 
 Com o "pode mandar":
 
@@ -1388,8 +1453,10 @@ Com o "pode mandar":
 
 ### 8.5 O manifesto da área e o pedido de abertura (C7b)
 
-Abrir é trocar o sigilo dos documentos para interno (`definir_sigilo`), e isso **só um admin do LivupOS faz**: quem
-responde pela área não consegue sozinho. A skill monta o manifesto e guarda, com o pedido dentro; quem responde pela área não manda nada.
+Abrir é trocar o sigilo dos documentos para interno (`definir_sigilo`). Com a abertura pelo líder (V4b), quem
+responde pela área abre a estratégia, os projetos e os indicadores citados; o resto (e tudo, sem a ferramenta) **só um
+admin do LivupOS faz**. Na conferência por partes, a abertura de V4b vem depois de 8.2 e antes de 8.3, com as escolhas
+de 8.2 no lugar das de V4. A skill monta o manifesto e guarda, com o pedido dentro; quem responde pela área não manda nada.
 
 1. **O manifesto**, a partir da lista de 8.2 e do `listar` da área (e das áreas de dentro sem estratégia própria):
    ```
@@ -1434,9 +1501,9 @@ responde pela área não consegue sozinho. A skill monta o manifesto e guarda, c
    para a empresa: por isso o parágrafo vai no mesmo pedido, depois da troca de sigilo, e o simular diz se algum
    projeto espera a área de dentro abrir. Projeto que ficou restrito em 8.2 não se move por enquanto: deixe-o fora da
    lista.
-4. **Área sigilosa** (as que o admin marcou como sigilosas; a marca é do admin): faça o manifesto do mesmo jeito,
-   mas diga que a abertura dessas áreas precisa da decisão do admin maior do LivupOS, e o pedido diz isso na primeira
-   linha ("a abertura de `<Área>` depende da sua decisão").
+4. **Área sigilosa** (as que o admin marcou como sigilosas; a marca é do admin): abrir é escolha de quem responde
+   por ela (V4). Faça o manifesto do mesmo jeito, com a escolha na primeira linha ("`<nome>` escolheu abrir" ou "fica
+   fechada, por decisão de `<nome>`"). Fechada, o pedido ao admin não pede abertura nenhuma.
 5. **A estratégia da Liv Up** (`liv-up/estrategia/2027`) abre antes das áreas: sem ela, as metas da área que compõem
    metas da Liv Up aparecem para a empresa apontando para algo que não existe. Se ela ainda não abriu, diga isso no
    pedido.
