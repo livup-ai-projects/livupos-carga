@@ -302,6 +302,18 @@ vale.
    validação publicar: o líder não precisa voltar (se quiser, ele mesmo abre depois, com "quero abrir a estratégia de
    `<Área>`"). Diga isso ao líder numa linha. Projeto ou indicador que muda: a mudança dele publica antes (V3, C4) e a
    simulação vem depois dela; o que ficou restrito inteiro ganha `fora_da_empresa` nessa mudança e sai dos alvos.
+   **Abertura agendada (2026-12-17.4):** se o `contexto_liv_up_definir_sigilo` da pessoa tem o campo `ao_publicar`
+   (o LivupOS com a abertura agendada ligada; confira o schema da ferramenta, não suponha), a estratégia do ano que
+   ficou fora não vai para o admin: depois de V5, com o `changeset_id` da validação, agende-a com o mesmo sim de V4
+   (item 3b). Sem o campo, o caminho de cima, para o admin.
+3b. **Agendar a estratégia do ano (só com `ao_publicar`, depois de V5):** simule com `alvos: ["<area>/estrategia/2027"]`,
+   `sigilo: interno`, `ao_publicar: <changeset_id da validação>`, o mesmo motivo e, na sigilosa, o mesmo
+   `abrir_area_sigilosa` de V4; com `pode_aplicar: true`, aplique (`simular: false`, o `plano_hash`), sem pergunta nova:
+   o sim de V4 já cobre abrir a estratégia. Diga numa linha: "A estratégia 2027 de `<Área>` abre sozinha quando a Liv
+   Up aprovar a validação." Recusa (por exemplo, a área de dentro sigilosa ou o documento marcado fora da empresa):
+   ela vai para o admin, como sem o campo. Se a validação mudar depois (revisão da proposta), o agendamento cai:
+   agende de novo na proposta nova. Na hora da publicação o LivupOS confere tudo de novo; se recusar, o admin vê o
+   motivo na trilha e abre.
 4. **Com o sim de V4** (e, na sigilosa, a escolha de abrir), aplique: `simular: false` com o `plano_hash` da última
    simulação. Se a resposta pedir simular de novo, simule, diga o que mudou e peça o ok outra vez. Não aplique com
    "ok" ou "segue" sem a linha de confirmação de V4.
@@ -313,7 +325,8 @@ vale.
    pelo admin". Em V6, a frase vira: "A estratégia, os projetos e os indicadores de `<Área>` já estão abertos para a
    empresa; quando a Liv Up aprovar, a validação é publicada." (com o que ficou para o admin, se houver: "`<admin>`
    abre o resto assim que a validação publicar"; com a estratégia do ano fora pelo item 3: "A estratégia do ano
-   abre quando a validação publicar, com o que você mudou"). Na estratégia da Liv Up, "quando `<o outro que responde
+   abre quando a validação publicar, com o que você mudou"). Agendada pelo item 3b, ela vai no manifesto como
+   "Agendada para abrir quando a validação `<N>` publicar", não na lista do admin. Na estratégia da Liv Up, "quando `<o outro que responde
    pela Liv Up>` aprovar". Se `liv-up/estrategia/2027` ainda não abriu, a área abre do mesmo jeito: diga no manifesto
    (8.5, item 5), sem pergunta.
 
@@ -343,7 +356,8 @@ só:
 > para ele | , se precisar>`. Posso mandar?
 
 Com o "pode mandar": 8.4, passos 1 e 2 (propor, `contexto_liv_up_ver_proposta` e a pergunta literal "Aprovo, pela
-`<Área>`…"), e o manifesto de 8.5, itens 1 e 2, como nota restrita, já com esse ok. Não espere a Liv Up na conversa. Se
+`<Área>`…"), o agendamento da estratégia do ano (V4b, item 3b, só com `ao_publicar`) e o manifesto de 8.5, itens 1 e
+2, como nota restrita, já com esse ok. Não espere a Liv Up na conversa. Se
 o `ver_proposta` disser que o diff veio incompleto, não peça o ok pelo chat (o LivupOS não o aceita): a aprovação pela
 área fica para o Atlas, e o resto segue.
 
@@ -1557,7 +1571,8 @@ de 8.2 no lugar das de V4. A skill monta o manifesto e guarda, com o pedido dent
    `.../nota/manifesto`, com o efeito e o ok de sempre.
 3. **O pedido ao admin** vai dentro da nota do manifesto (item 2), não para a pessoa mandar: o admin vê pela
    própria trilha do LivupOS quem validou e abre **depois da validação publicada** (o admin não consegue trocar o sigilo de
-   documento com mudança aberta). À pessoa, diga só: "`<admin>` abre para a empresa assim que a validação publicar"
+   documento com mudança aberta; com `ao_publicar`, a estratégia do ano agendada em V4b, item 3b, abre sozinha e sai
+   do pedido). À pessoa, diga só: "`<admin>` abre para a empresa assim que a validação publicar"
    (`<admin>` como em V2). O texto do pedido, na nota:
    > Oi, `<admin do LivupOS que abre as áreas>`. A estratégia 2027 de `<Área>` foi validada em `<data>`. Pode abrir para a empresa os caminhos do
    > manifesto, que está na nota "Conferência da estratégia 2027: manifesto, por `<nome>`" da área:
