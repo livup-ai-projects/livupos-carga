@@ -99,18 +99,20 @@ por uma resposta com `corte`.
 > 1. Eu leio a estratégia e os projetos e te mostro, por objetivo, as metas e os projetos, com os donos.
 > 2. Você me diz se algo muda. O que muda na estratégia vai junto da validação; o que muda num projeto, eu mudo na
 >    hora, com o seu ok.
-> 3. Validar tira a marca de preliminar e **abre a estratégia e os projetos de `<Área>` para a empresa toda** (hoje só
->    a liderança lê). Antes, eu te mostro o que costuma não abrir e pergunto se tudo bem abrir.
-> 4. A validação vai para a aprovação de quem responde pela Liv Up; quando ela aprovar, a estratégia é publicada, sem
->    você precisar voltar. Quem abre para a empresa é você mesmo, com um ok, se o LivupOS já deixar; senão,
->    quem abre para a empresa é o admin do LivupOS, assim que a validação publicar: você não precisa pedir.
+> 3. No fim, **você decide se a estratégia e os projetos de `<Área>` abrem para a empresa toda** (hoje só a liderança
+>    lê). Antes, eu te mostro o que costuma não abrir e pergunto. Se você disser sim, quem abre é você mesmo, aqui,
+>    com o seu ok. Em área sigilosa (como Financeiro, People e Jurídico), abrir é escolha sua: se preferir fechado,
+>    fica fechado.
+> 4. Validar tira a marca de preliminar. A validação vai para a aprovação de quem responde pela Liv Up; quando ela
+>    aprovar, a estratégia é publicada, sem você precisar voltar. Se a estratégia mudar na validação, ela abre depois
+>    dessa aprovação, pelo admin do LivupOS (se você tiver dito sim): você não precisa pedir.
 >
 > Nada é gravado sem o seu ok, e eu não mando mensagem a ninguém. Posso ler a estratégia de `<Área>`?
 
 Na estratégia da própria Liv Up, o item 4 fica: "A validação vai para a aprovação de quem responde pela Liv Up com
 você (o substituto, ou o dono, se quem valida é o substituto); quando essa pessoa aprovar, a estratégia é publicada,
-sem você precisar voltar. Quem abre para a empresa é você mesmo, com um ok, se o LivupOS já deixar; senão, quem abre
-para a empresa é o admin do LivupOS, assim que a validação publicar: você não precisa pedir." A abertura pelo líder
+sem você precisar voltar. Se a estratégia mudar na validação, ela abre depois dessa aprovação, pelo admin do LivupOS
+(se você tiver dito sim): você não precisa pedir." A abertura pelo líder
 (V4b) vale para a Liv Up como para qualquer área.
 
 ### V2. A abertura (C1, sem pergunta a mais)
@@ -1626,8 +1628,10 @@ No fim de cada conversa (não só na validação), entregue, prontas para copiar
    metas pelo nome, e sem a leitura a pessoa nem registra. Para quem não lê, a mensagem espera a abertura (8.5); diga
    isso a quem responde pela área.
 7. **Uma mensagem por dono de projeto registrado** (já na validação: o dono lê o projeto pela pasta, mesmo restrito e
-   de outra área, D203 do LivupOS; quem ainda não entrou ganha o acesso no primeiro login): o projeto está no LivupOS e o andamento se atualiza pelo Claude ("atualiza meu projeto `<nome>`:
-   entregamos o marco 1").
+   de outra área, D203 do LivupOS; quem ainda não entrou ganha o acesso no primeiro login): o projeto está no LivupOS e o andamento se atualiza pelo Claude. Antes do
+   pedido, a linha de preparo, sempre:
+   > Antes, no Claude: instale o plugin livupos (marketplace `livup-ai-projects/claude-plugins`) e conecte o conector
+   > do LivupOS em Configurações → Conectores. Depois, peça "atualiza meu projeto `<nome>`: entregamos o marco 1".
 A skill não manda nenhuma delas (regra 2). Guarde a mesma lista no arquivo local
 `conferencia-estrategia-2027-<area>-<AAAA-MM-DD>.md`.
 
