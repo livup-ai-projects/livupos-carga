@@ -152,7 +152,7 @@ que o `listar` de `liv-up` mostra). É o `<admin>` dos textos abaixo, pelo prime
 
 ### V3. A leitura de volta e o que muda
 
-Os objetivos e as metas vêm do documento lido em V2 (o cabeçalho `objetivos:` e `metas:` e as tabelas das seções);
+Os objetivos e as metas vêm do documento lido em V2 (o cabeçalho `objetivos:` e `metas:` e as listas ou tabelas das seções);
 confira que todas as metas do cabeçalho entram na leitura. Os projetos: `contexto_liv_up_listar` de `<area>/projetos`
 (e das áreas de dentro sem estratégia própria); cada projeto é uma pasta, e o que se lê é
 `<area>/projetos/<projeto>/visao-geral`, com `contexto_liv_up_ler` em lotes de até 5. Mostre, sem caminho nem id, por
@@ -216,12 +216,12 @@ O que fazer com a resposta (tudo vai junto da validação, em V5, como as outras
 - **Confirma o ajuste** ("segue", "está certo", "isso"): o campo fica como está, e a meta ganha em `revisoes` uma
   entrada `em: <AAAA-MM-DD de hoje>`, com o campo confirmado e o valor dele, e `por_que: "Confirmado na validação por
   <nome>: <o que ficou, numa frase>"`.
-- **Outro número no ajuste:** é um "muda" de V3 (efeito e ok); o campo muda, com a tabela do texto acertada junto, e
+- **Outro número no ajuste:** é um "muda" de V3 (efeito e ok); o campo muda, com a linha da meta no texto acertada junto, e
   a entrada em `revisoes` leva o campo, o valor novo e `por_que: "Corrigido na validação por <nome>: <o que muda>"`.
 - **Informa a base:** grave `de` com o número na unidade do `para` (por exemplo, "1 por área", "35%") e `de_em` com
   o mês do número (`AAAA-MM`; se ele não disser de quando é, pergunte, numa mensagem; se não souber, use o mês de hoje
   e diga isso). A meta ganha em `revisoes` uma entrada `em: <AAAA-MM-DD de hoje>`, `de`, `de_em` e `por_que: "Base
-  informada por <nome> na validação"`; a tabela do texto que diz "a definir" para essa meta é acertada junto. Mostre
+  informada por <nome> na validação"`; a linha do texto que diz "a definir" para essa meta é acertada junto. Mostre
   antes o efeito, numa linha: "A meta `<nome>` passa a partir de `<de>` (`<mês>`). Vai junto da validação."
 - **"Não sei" ou "depois":** o padrão da skill (C4): vira uma linha do "Em aberto" da estratégia, no formato de 5.1
   (o quê, quem responde e até quando): o quê é "a base de 2026 da meta `<nome>`" ou "confirmar o número da meta
@@ -1369,9 +1369,9 @@ identificável não é escolha: sai do texto, aberto ou não (regra 8).
 |---|---|
 | **Abre como está** | Nada muda; o documento entra no manifesto como "abre" |
 | **Reescreve antes de abrir** | A pessoa dita ou aceita a nova redação (sem o dado; o texto diz onde ele mora e a quem perguntar). Na estratégia do ano, a troca vai na mudança que valida (8.3). No projeto ou indicador, é uma mudança dele (C4), publicada antes do manifesto. O documento abre |
-| **Fica restrito: um trecho ou uma meta da estratégia** | O trecho, ou a meta inteira (cabeçalho, linha da tabela e texto), sai de `<area>/estrategia/2027` e vai para um documento separado, `<area>/estrategia/2027-restrito`, criado na mesma mudança que valida, com `tags: [estrategia]`, `sigilo: restrito` e `fora_da_empresa: true` (a meta leva o mesmo id e o mesmo objetivo). Quem tem a leitura restrita da área vê os dois; quem lê só o
+| **Fica restrito: um trecho ou uma meta da estratégia** | O trecho, ou a meta inteira (cabeçalho, linha da lista e texto), sai de `<area>/estrategia/2027` e vai para um documento separado, `<area>/estrategia/2027-restrito`, criado na mesma mudança que valida, com `tags: [estrategia]`, `sigilo: restrito` e `fora_da_empresa: true` (a meta leva o mesmo id e o mesmo objetivo). Quem tem a leitura restrita da área vê os dois; quem lê só o
 interno (a empresa, depois de abrir) vê só o principal. Efeito a dizer: quem não lê a área não vê essa meta, e a soma da Liv Up conta sem ela para essa pessoa; depois da validação, mover a meta de volta pede o registro do porquê |
-| **Fica restrito: o documento inteiro** | Projeto ou indicador: `fora_da_empresa: true` no cabeçalho dele, numa mudança dele (C4). A estratégia inteira: a marca entra na mudança que valida. O documento fica fora da abertura, mesmo que alguém abra a pasta inteira. **Projeto restrito não deixa rastro na estratégia aberta:** a linha dele sai da tabela de projetos e da tabela "Datas combinadas no retreat" de `<area>/estrategia/2027` e vai, com o nome, a meta e as datas, para as mesmas seções de `<area>/estrategia/2027-restrito`, na mudança que valida. Indicador restrito que uma meta aberta aponta: a meta aponta só pelo nome, sem link, ou vai junto para o restrito (pergunte) |
+| **Fica restrito: o documento inteiro** | Projeto ou indicador: `fora_da_empresa: true` no cabeçalho dele, numa mudança dele (C4). A estratégia inteira: a marca entra na mudança que valida. O documento fica fora da abertura, mesmo que alguém abra a pasta inteira. **Projeto restrito não deixa rastro na estratégia aberta:** a linha dele sai da lista de projetos e da tabela "Datas combinadas no retreat" de `<area>/estrategia/2027` e vai, com o nome, a meta e as datas, para as mesmas seções de `<area>/estrategia/2027-restrito`, na mudança que valida. Indicador restrito que uma meta aberta aponta: a meta aponta só pelo nome, sem link, ou vai junto para o restrito (pergunte) |
 
 **Fica fechado até quem responde decidir abrir.** Com a primeira escolha "fica restrito" da conversa, diga numa
 linha, sem pergunta nova: "`<item>` fica fechado para a empresa até você, ou quem responder por `<Área>`, decidir
@@ -1416,15 +1416,21 @@ agora, com tudo junto:
     e pergunte.
   Mostre cada marca achada, com o trecho, antes de montar. Depois da validação, "preliminar" só pode sobrar em
   `revisoes` e no que a pessoa decidiu manter.
-- **As metas, objetivos e textos** que mudaram ou saíram (8.1, item 3), com a tabela do texto acertada junto. Meta que
-  sai: sai do cabeçalho e da tabela; o projeto que a movia precisa de outra (pergunte). O `informa` confirmado entra na
+- **As metas, objetivos e textos** que mudaram ou saíram (8.1, item 3), com a linha da meta no texto acertada junto. Meta que
+  sai: sai do cabeçalho e do texto; o projeto que a movia precisa de outra (pergunte). O `informa` confirmado entra na
   meta, só com o e-mail certo.
+- **O formato enxuto (2026-12-17.5):** se o texto publicado ainda tem tabela de metas (uma linha de tabela por meta,
+  com o valor ou o critério inteiro) ou tabela de projetos, troque, na mesma mudança, pela lista curta de
+  `references/estrategia.md` (seção 2, "O texto não repete o cabeçalho"), escrita a partir do cabeçalho já com o que
+  mudou nesta validação. É ajuste de formato: nenhuma meta muda, não pede entrada em `revisoes` e não é pergunta à
+  pessoa; no efeito, uma linha: "o texto das metas passa para a lista curta; as metas não mudam". A tabela "Datas
+  combinadas no retreat" fica como está (é o registro do retreat, lido no start).
 - **O que ficou restrito em 8.2:** a meta ou o trecho que sai de `<area>/estrategia/2027` vai, na mesma chamada, para
   `<area>/estrategia/2027-restrito` (criar; ou alterar, se já existe), com `fora_da_empresa: true`; a estratégia
-  inteira restrita leva a marca no próprio documento. Os projetos que ficaram restritos saem da tabela de projetos e
+  inteira restrita leva a marca no próprio documento. Os projetos que ficaram restritos saem da lista de projetos e
   da tabela de datas daqui e entram nas mesmas seções do `2027-restrito`. As reescritas de 8.2 entram aqui também.
 - **O que mora numa área de dentro (C2b):** na mesma chamada, cada objetivo que vai para uma área de dentro sai de
-  `<area>/estrategia/2027` com as metas dele (cabeçalho, tabelas e o texto do bloco) e entra em
+  `<area>/estrategia/2027` com as metas dele (cabeçalho, listas e o texto do bloco) e entra em
   `<area-de-dentro>/estrategia/2027`: criar, ou alterar, se a área de dentro já tem estratégia própria. É uma mudança
   só para nenhum objetivo ficar em dois lugares nem em nenhum (meta com o mesmo id em dois documentos acende aviso;
   objetivo repetido em áreas diferentes, não: confira que ele saiu da de cima). O
@@ -1438,7 +1444,7 @@ agora, com tudo junto:
     dentro que já tem estratégia própria, o documento dela só ganha o objetivo: o `preliminar` dela fica como está;
   - **a linha `> Fonte:`** igual à da de cima depois da validação (com "saída do retreat" e "conferida com…"), mais
     "; separada da estratégia de `<Área>` em `<data>`";
-  - **o texto do bloco:** o contexto, os objetivos, a tabela de metas, a tabela de projetos e o "Por que estas
+  - **o texto do bloco:** o contexto, os objetivos, a lista de metas, a lista de projetos e o "Por que estas
     metas"; o "Em aberto" com as linhas desse bloco (no formato acima; sem nenhuma, "- Nenhuma pendência na validação
     de `<DD/MM/AAAA>`."); e as linhas da tabela "Datas combinadas no retreat" dos projetos dele;
   - **os links refeitos para o lugar novo:** indicador que ficou na área de cima vira `../../<area>/indicadores/<i>.md`;
@@ -1447,7 +1453,7 @@ agora, com tudo junto:
   Na estratégia de `<Área>`, no lugar do bloco, fica uma linha que aponta para lá: "A estratégia de `<bloco>` mora em
   [`<Área de dentro>`](../../<area-de-dentro>/estrategia/2027.md), com `<quem responde por ela>`." As metas que
   compõem uma meta da Liv Up seguem compondo do lugar novo.
-- **Projeto que saiu:** a linha dele sai da tabela de projetos; na tabela "Datas combinadas no retreat", a linha fica
+- **Projeto que saiu:** a linha dele sai da lista de projetos; na tabela "Datas combinadas no retreat", a linha fica
   (é o registro do retreat), sem o link e com "(saiu na conferência)" depois do nome.
 - **"Em aberto", obrigatório:** reescrito no formato `- <o quê>. Responde: <nome>. Até: <quando>.`, uma pendência por
   linha, sem quebrar a linha. Sai o que foi resolvido; o que segue aberto ganha o "Até" real (nunca "conferência da
@@ -1481,9 +1487,9 @@ formato ou para documento que não existe não vai ao ar. A seção "Datas combi
 texto. Na saída, ignore a seção `## liv-up` (a estratégia da empresa entra só para a conta, não é desta conferência) e
 o aviso "Sem a lista de códigos" (o código vem do registro). Com áreas de dentro sem estratégia própria, ponha em
 `--existentes` também os indicadores e projetos delas. **Da saída, só o link quebrado conta** (o link fora do formato ou para documento que não
-existe): ele vai na mesma mudança, com o ok. O resto (meta "no cabeçalho e não na tabela", "falta o mês do valor de
+existe): ele vai na mesma mudança, com o ok. O resto (meta "no cabeçalho e não no texto", "falta o mês do valor de
 hoje", objetivo com mais metas que o método pede, indicador que não existe noutra área) é da forma do texto que o time
-central publicou, não da validação: não reescreva a tabela nem o texto por causa dele e não leve à pessoa; numa
+central publicou, não da validação: não reescreva o texto por causa dele (a troca da tabela pela lista curta, em 8.3, é outra coisa e vai sempre) e não leve à pessoa; numa
 linha, diga que a conferência automática não achou link quebrado (ou quais achou). Mostre o texto inteiro, se a pessoa pedir, e o
 efeito:
 

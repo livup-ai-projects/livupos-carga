@@ -502,13 +502,24 @@ def main():
             falta(caminho, f"{pre}não diz a que meta ou objetivo da empresa serve", quem)
 
     def conferir_tabela(caminho, metas, corpo, quem):
+        # O texto cita cada meta do cabeçalho: na lista curta (formato enxuto, 2026-12-17.5), uma linha "- ..." com o
+        # id entre crases; no formato antigo, uma linha de tabela. O cabeçalho é a fonte.
         blocos, atual = [], []
+        itens = []  # linhas da lista curta: (texto, dentro de uma seção de metas)
+        em_metas = False
         for l in corpo.splitlines():
-            if l.strip().startswith("|"):
-                atual.append([c.strip() for c in l.strip().strip("|").split("|")])
-            elif atual:
+            s = l.strip()
+            t = re.match(r"^#{2,4}\s+(.+?)\s*$", s)
+            if t:
+                em_metas = norm(t.group(1)).startswith("metas")
+            if s.startswith("|"):
+                atual.append([c.strip() for c in s.strip("|").split("|")])
+                continue
+            if atual:
                 blocos.append(atual)
                 atual = []
+            if re.match(r"^[-*]\s", s):
+                itens.append((s, em_metas))
         if atual:
             blocos.append(atual)
         linhas = []  # (celulas, indice das colunas)
@@ -523,21 +534,29 @@ def main():
                 continue
             achada = next(((c, cols) for c, cols in linhas if c and f"`{mid}`" in c[0] or (c and norm(c[0]) == norm(mid))), None)
             if achada is None:
-                falta(caminho, f"meta `{mid}` está no cabeçalho e não está na tabela do texto", quem)
+                item = next((s for s, _ in itens if f"`{mid}`" in s), None)
+                if item is not None:
+                    achada = ([item], {})
+            if achada is None:
+                falta(caminho, f"meta `{mid}` está no cabeçalho e não está no texto (lista das metas)", quem)
                 continue
             celulas, cols = achada
             for campo in ("de", "para", "prazo"):
                 v = meta.get(campo)
                 if v in (None, "") or sem_aspas(v):
-                    continue  # sem aspas já sai como achado próprio; comparar daria um erro de tabela que não é
+                    continue  # sem aspas já sai como achado próprio; comparar daria um erro de texto que não é
                 i = cols.get(campo)
                 alvo = celulas[i] if i is not None and i < len(celulas) else " ".join(celulas)
                 if not re.search(r"(^| )" + re.escape(norm(v)) + r"( |$)", norm(alvo)):
-                    falta(caminho, f"meta `{mid}`: o {campo} da tabela do texto ({alvo}) não bate com o do cabeçalho ({v})", quem)
+                    falta(caminho, f"meta `{mid}`: o {campo} do texto ({alvo}) não bate com o do cabeçalho ({v})", quem)
         for celulas, _ in linhas:
             m = re.search(r"`([a-z0-9-]+)`", celulas[0]) if celulas else None
             if m and m.group(1) not in ids:
                 falta(caminho, f"a tabela do texto tem a meta `{m.group(1)}`, que não está no cabeçalho", quem)
+        for s, em in itens:
+            m = re.search(r"`([a-z0-9-]+-20[0-9]{2})`", s) if em else None
+            if m and m.group(1) not in ids:
+                falta(caminho, f"a lista das metas do texto tem a meta `{m.group(1)}`, que não está no cabeçalho", quem)
 
     empresa_sem_indicador = []
     for caminho in empresa:

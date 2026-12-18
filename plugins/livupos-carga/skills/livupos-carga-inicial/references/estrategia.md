@@ -95,9 +95,7 @@ metas:
 
 ## Metas
 
-| Meta | Indicador | De | Para | Prazo | Como abre |
-|---|---|---|---|---|---|
-| `recompra-90-dias-2027` | [Recompra em 90 dias](../indicadores/recompra-90-dias.md) | 31% (out/2026) | 36% | 2027-12 | média das diretorias |
+- [Recompra em 90 dias](../indicadores/recompra-90-dias.md) (`recompra-90-dias-2027`): de 31% (out/2026) para 36% até 2027-12; abre pela média das diretorias.
 
 ## Em aberto
 - <o que falta, com quem responde; a data entra na conferência com o diretor>
@@ -136,8 +134,12 @@ metas:
   `receita-varejo-varejo-2027`.
 - Se o material não liga uma meta da empresa a um objetivo, ligue pelo nome só quando não há dúvida (receita em
   "Crescer com margem"), e ponha no "Em aberto" para confirmar. Se há dúvida, `"a confirmar"`.
-- A tabela do texto repete o cabeçalho, para quem lê no Atlas. Escreva a tabela a partir do cabeçalho, na mesma
-  versão. O cabeçalho é a fonte: se os dois divergem, a conferência aponta.
+- **O texto não repete o cabeçalho (formato enxuto, 2026-12-17.5).** As metas ficam numa lista, uma linha curta
+  por meta, escrita a partir do cabeçalho na mesma versão: o nome (com o link da ficha, se houver), o id entre crases
+  e o valor em poucas palavras. O que é longo (o `criterio` da entrega, as `parciais`, o `dono`, o `informa`, as
+  `revisoes`) fica só no cabeçalho, que o LivupOS lê e mostra. Nada de tabela de metas: uma linha de tabela por meta,
+  com o critério inteiro, dobrava o documento, deixava o diff da validação grande demais para o chat e repetia em
+  cada mudança o que já está no cabeçalho. O cabeçalho é a fonte: se os dois divergem, a conferência aponta.
 
 ### Estratégia da diretoria: `<area>/estrategia/2027`
 
@@ -145,16 +147,18 @@ Mesmo formato, sem os objetivos da empresa; pode ter **objetivos da área**, cad
 "Estratégia de `<Área>` 2027". Cada meta traz `compoe: <id da meta da
 empresa>` (um id ou uma lista) quando é parte dela, e `objetivo: <id do objetivo>` (da área ou da empresa) para dizer a
 que objetivo serve. A meta própria da diretoria (que não compõe nenhuma meta da empresa) leva só o `objetivo`; a que
-compõe uma meta da empresa e é resultado-chave de um objetivo da área leva os dois. Na tabela, a coluna "Como abre" vira "Compõe": o id da
-meta da empresa ou, na meta própria, "própria: `<nome do objetivo>`". Depois da
-tabela, uma seção "Por que estas metas" com as escolhas que o material explica (e, por meta, de onde sai o alvo quando
+compõe uma meta da empresa e é resultado-chave de um objetivo da área leva os dois. Na linha da meta, no lugar de
+"abre pela…", vai "compõe `<id da meta da empresa>`"; a meta própria não diz nada a mais (o objetivo é o do bloco).
+Os projetos de cada objetivo também vão numa lista de links, sem tabela (o objetivo, a meta e o dono estão no
+documento do projeto). Depois da
+lista, uma seção "Por que estas metas" com as escolhas que o material explica (e, por meta, de onde sai o alvo quando
 não é a fonte do realizado: "`<meta>`: o alvo sai da projeção do [app](../sistemas/<app>.md)", "do budget v3"; a
 origem do alvo é da meta, não do indicador, porque o mesmo indicador pode servir a metas de áreas diferentes, com
 alvos de origens diferentes), e "Em aberto". Data de entrega ou de
 marco também não entra no texto da estratégia, salvo na seção "Datas combinadas no retreat", que é a última do
 documento, depois do "Em aberto" (o plano combinado no retreat; o andamento fica no acompanhamento do projeto no
 LivupOS). O documento da diretoria traz só os números
-dela. Se alguma meta compõe uma da empresa, a tabela é seguida da frase fixa "O fechamento com as metas da Liv Up está
+dela. Se alguma meta compõe uma da empresa, a lista das metas é seguida da frase fixa "O fechamento com as metas da Liv Up está
 na estratégia da Liv Up.", tenha a soma fechado ou não: a conta entre diretorias, e o que não fecha, ficam só no
 documento da empresa, e assim ninguém reabre o da diretoria por causa dela. O diretor fica sabendo pela lista do que
 falta dele, que leva a linha "a soma das diretorias não fecha a meta `<nome>` da Liv Up", sem os números das outras
@@ -267,8 +271,9 @@ objetivos:                                # só na estratégia de uma área: obj
   para ele e para cada pilar de `serve_a`. Objetivo da área sem `serve_a` vira pergunta ao diretor.
 - **Mudar** `tipo`, `limite`, `sentido`, `periodo`, `criterio`, `parciais` ou `aspiracao` de uma meta publicada pede uma entrada nova
   em `revisoes`, como `de`, `para` e `prazo` (D146): na conferência, a skill nunca troca esses campos em silêncio.
-- **Na tabela do texto,** a coluna do valor diz o que a meta é: "de X para Y" (`chegar_a`), "no máximo 3% todo mês"
-  (`manter`), "entrega: <critério>" (`entrega`).
+- **Na linha da meta, no texto,** o valor diz o que a meta é, curto: "de X (mês) para Y até <prazo>" (`chegar_a`),
+  "no máximo 3% todo mês" (`manter`), "entrega até <prazo>" (`entrega`: o critério fica só no cabeçalho). O prazo vai
+  como no cabeçalho (`2027-12`, `2027-T1`), para a conferência comparar.
 
 ### Projeto: `<area ou subárea>/projetos/<projeto>/visao-geral`
 
@@ -541,7 +546,9 @@ elas, a lista de códigos e as cópias são da conversa principal. Forma igual �
 - "Quem espera algo deste projeto" leva sempre a frase "Quem depende deste projeto entra aqui quando a diretoria dona
   confirma.";
 - dependência de área é `area:` e `espera`, sem `marco`;
-- se alguma meta compõe uma da empresa, uma vez, logo depois da tabela, a frase "O fechamento com as metas da Liv Up
+- as metas numa lista curta, uma linha por meta, sem tabela e sem repetir o critério (seção 2, "O texto não repete o
+  cabeçalho");
+- se alguma meta compõe uma da empresa, uma vez, logo depois da lista das metas, a frase "O fechamento com as metas da Liv Up
   está na estratégia da Liv Up."; a conta entre diretorias não é sua.
 Não chame ferramenta do LivupOS nem de mensagem; não invente código. O que é sensível com pessoa identificável não
 vai a arquivo nenhum nem aos itens 2 a 9 do resumo (nem o nome, nem o código, nem marco ou data dele); decisão
@@ -913,7 +920,8 @@ mesma lista à mão, item por item:
 9. Dependência que só um lado declarou: o projeto do qual se depende não tem quem depende dele em "Quem espera algo
    deste projeto". Dependência de área (`area:`) e de projeto de área que quem roda não lê vão para a lista da área de
    quem se espera, como pergunta. Estes vão à parte, "para confirmar", fora da contagem do que falta.
-10. Tabela do texto que não bate com o cabeçalho.
+10. Lista (ou tabela, no formato antigo) do texto que não bate com o cabeçalho: meta do cabeçalho que o texto não
+    cita pelo id, meta do texto que não está no cabeçalho, ou `de`, `para` e `prazo` diferentes.
 11. Data de marco ou entrega no texto do projeto (fora da linha de Fonte, de "Fora do escopo", de "Em aberto" e de
     data de fonte anterior ao ano da estratégia).
 12. Objetivo da empresa sem nenhuma meta nem projeto (informativo).
