@@ -86,6 +86,35 @@ genéricos: não há lista de temas da Liv Up, e o que decide é o critério, n�
 Vale também a tabela de `references/fora-da-empresa.md` ("o dado que sai do texto"). Dado de uma pessoa
 identificável não é escolha: sai do texto, aberto ou não (regra 8).
 
+**Valores em reais e números que não estão nas metas (2026-12-18.2).** Na mesma varredura, todo valor em reais na
+estratégia, nos projetos e nos indicadores que abrem é candidato, com o critério "valor em reais que a empresa passa a
+ler": `R$`, "reais", e os valores com "mil", "mi", "milhões", "bi", "k" ou "M" quando são dinheiro ("R$ 60k", "15 mi de
+receita", "1,2M de custo"; "2 milhões de refeições" não é). A única exceção é o valor que está no cabeçalho `metas:` do
+que abre (`<area>/estrategia/2027` depois das escolhas desta etapa; nunca o do `2027-restrito` nem o de uma meta que
+foi para ele): esse veio do direcional e foi conferido. O número de hoje de um indicador ("está em 31%") não é
+candidato só por existir, **mas essa exceção não vale para valor em reais: R$ é sempre candidato**, também como número
+de hoje. Também é candidato o número de alvo, orçamento, custo ou receita que aparece no texto de um projeto ou
+indicador e não está no cabeçalho de nenhuma meta que abre: pode ter vindo de outra conta, de uma planilha ou de uma
+conversa, e não do que foi validado. Junte os candidatos desta regra por documento, numa pergunta só por documento
+("No projeto X: R$ A e R$ B. Abre como está, reescrevo sem eles, ou fica restrito?").
+
+**Quais indicadores abrem (2026-12-18.2).** A ficha em `<area>/indicadores/` entra no que abre só se algo que abre a
+cita: uma meta da estratégia que abre (`<area>/estrategia/2027`, ou a de uma área de dentro que abre), pelo campo
+`indicador`, ou o texto de um projeto que abre, por link. A ficha citada só por documento que fica fora da empresa (o
+`2027-restrito`, um projeto restrito, um documento com `fora_da_empresa: true`, de qualquer área) não abre: abri-la
+mostraria à empresa que a meta restrita existe e como ela é medida. **Refaça esta conta com as escolhas desta etapa**,
+antes de simular ou de montar o manifesto: a meta que vai para o `2027-restrito` leva a ficha dela para fora do que
+abre, salvo se outra coisa que abre também a cita. A ficha que só o que fica restrito cita ganha `fora_da_empresa: true`
+na mudança que valida (8.3; no caminho V, em V5), com o efeito dito antes do ok dela, como o indicador restrito da
+tabela abaixo: sem a marca, o LivupOS a deixaria abrir depois
+(ele conta o `2027-restrito` como citação) e abrir a pasta a levaria junto. A ficha que nada cita fica como está, sem
+marca. As duas vão no manifesto em "Não abrem agora" (8.5). Diga numa linha, sem pergunta e sem dizer quem cita: "`<K>`
+indicadores de `<Área>` não são citados por nada que abre: ficam restritos. Se quiser abrir algum, me diga qual." Se
+ele pedir para abrir uma ficha que só um documento restrito cita, diga o efeito ("a empresa passa a ler como a meta
+restrita é medida") e peça o ok; com o ok, ela vai no manifesto, para o admin. Este filtro é da skill: o LivupOS
+aceita também a ficha que só o `2027-restrito` cita, e a conta de admin não tem limite. A ficha nova de V3b segue a
+mesma regra: abre só se a meta que a cita fica no que abre e a área abre.
+
 **Um candidato por vez**, com o documento (pelo nome), o trecho (até duas linhas), o critério e o porquê:
 > No projeto "<nome>", o texto diz "<trecho>". Critério: decisão que afeta um time e ainda não foi comunicada. Aberto,
 > o time lê aqui antes do comunicado. Abre como está, reescrevo o trecho antes de abrir, ou fica restrito?
@@ -95,7 +124,7 @@ identificável não é escolha: sai do texto, aberto ou não (regra 8).
 | **Abre como está** | Nada muda; o documento entra no manifesto como "abre" |
 | **Reescreve antes de abrir** | A pessoa dita ou aceita a nova redação (sem o dado; o texto diz onde ele mora e a quem perguntar). Na estratégia do ano, a troca vai na mudança que valida (8.3). No projeto ou indicador, é uma mudança dele (C4), publicada antes do manifesto. O documento abre |
 | **Fica restrito: um trecho ou uma meta da estratégia** | O trecho, ou a meta inteira (cabeçalho, linha da lista e texto), sai de `<area>/estrategia/2027` e vai para um documento separado, `<area>/estrategia/2027-restrito`, criado na mesma mudança que valida, com `tags: [estrategia]`, `sigilo: restrito` e `fora_da_empresa: true` (a meta leva o mesmo id e o mesmo objetivo). Quem tem a leitura restrita da área vê os dois; quem lê só o
-interno (a empresa, depois de abrir) vê só o principal. Efeito a dizer: quem não lê a área não vê essa meta, e a soma da Liv Up conta sem ela para essa pessoa; depois da validação, mover a meta de volta pede o registro do porquê |
+interno (a empresa, depois de abrir) vê só o principal. Efeito a dizer: quem não lê a área não vê essa meta, e a soma da Liv Up conta sem ela para essa pessoa; depois da validação, mover a meta de volta pede o registro do porquê. A ficha que só essa meta citava sai do que abre ("Quais indicadores abrem", acima) |
 | **Fica restrito: o documento inteiro** | Projeto ou indicador: `fora_da_empresa: true` no cabeçalho dele, numa mudança dele (C4). A estratégia inteira: a marca entra na mudança que valida. O documento fica fora da abertura, mesmo que alguém abra a pasta inteira. **Projeto restrito não deixa rastro na estratégia aberta:** a linha dele sai da lista de projetos e da tabela "Datas combinadas no retreat" de `<area>/estrategia/2027` e vai, com o nome, a meta e as datas, para as mesmas seções de `<area>/estrategia/2027-restrito`, na mudança que valida. Indicador restrito que uma meta aberta aponta: a meta aponta só pelo nome, sem link, ou vai junto para o restrito (pergunte) |
 
 **Fica fechado até quem responde decidir abrir.** Com a primeira escolha "fica restrito" da conversa, diga numa
@@ -159,6 +188,15 @@ com tudo junto:
   `<area>/estrategia/2027-restrito` (criar; ou alterar, se já existe), com `fora_da_empresa: true`; a estratégia
   inteira restrita leva a marca no próprio documento. Os projetos que ficaram restritos saem da lista de projetos e
   da tabela de datas daqui e entram nas mesmas seções do `2027-restrito`. As reescritas de 8.2 entram aqui também.
+- **As fichas novas de V3b (o número sem ficha, 2026-12-18.2):** criadas nesta mesma chamada, como em V3b
+  (`references/conferencia-v-validacao-direta.md`), nunca antes, em C4: criada antes, a ficha existiria sem a
+  estratégia citá-la. A meta ganha `indicador` (e o `informa`, com o e-mail certo) nesta mudança, e isso conta como
+  mudança da estratégia (V4b, item 3). No efeito de 8.4, uma linha: "crio a ficha de `<F>` indicadores, das metas que
+  tinham número sem ficha". Se o LivupOS recusar só a ficha (validação ou DLP), tire-a da chamada e leve a meta para o
+  "Em aberto", como no "não sei"; a validação não espera por ela.
+- **As fichas que só o que fica restrito cita (8.2, "Quais indicadores abrem"):** nesta mesma chamada, `alterar` de
+  cada uma com `fora_da_empresa: true` no cabeçalho. No efeito de 8.4, uma linha: "marca `<K>` fichas como fora da
+  empresa (só o que fica restrito as cita)". Não precisam publicar antes: elas já saíram dos alvos da abertura.
 - **O que mora numa área de dentro (C2b):** na mesma chamada, cada objetivo que vai para uma área de dentro sai de
   `<area>/estrategia/2027` com as metas dele (cabeçalho, listas e o texto do bloco) e entra em
   `<area-de-dentro>/estrategia/2027`: criar, ou alterar, se a área de dentro já tem estratégia própria. É uma mudança
@@ -321,10 +359,12 @@ de 8.2 no lugar das de V4. A skill monta o manifesto e guarda, com o pedido dent
    - <area>/projetos/visao-geral
    - <area>/estrategia/2027
    - <area>/projetos/<p>/visao-geral   (um por linha)
-   - <area>/indicadores/<i>            (um por linha)
+   - <area>/indicadores/<i>            (um por linha; só os que algo que abre cita, 8.2)
    Ficam restritos (com o motivo):
    - <area>/estrategia/2027-restrito: <critério, em uma linha>
    - <area>/projetos/<p>/visao-geral: <critério>
+   Não abrem agora (nada que abre os cita, 8.2):
+   - <area>/indicadores/<i>: nada que abre cita
    ```
    Ponha também as visões gerais de `estrategia/` e de `projetos/` de cada área de dentro do manifesto e a
    `<area-de-dentro>/estrategia/2027` de cada área de dentro que recebeu objetivos (C2b), que passa pela mesma

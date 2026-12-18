@@ -87,8 +87,9 @@ texto diz (a linha "Quem informa o número" do "Em aberto", a frase "responde pe
   `revisoes` de V3b ("Confirmado", "Corrigido" ou "Base informada"), que é o que tira a marca.
 - O tipo em dúvida ("é chegar a ou manter?"): mostre as duas formas escritas e pergunte.
 - Meta sem dono, ou com o dono provisório (a linha "Dono provisório da meta" ou "das metas"): pergunte quem é o dono.
-- Meta com as marcas de V3b (o ajuste de formato a confirmar, ou `de: "a definir"`): mostre o ajuste ou
-  a base que falta e pergunte como em V3b; a resposta vai para o fecho (C7), como as outras da estratégia, e o "não
+- Meta com as marcas de V3b (o ajuste de formato a confirmar, `de: "a definir"`, ou o número sem ficha): mostre o
+  ajuste, a base ou a ficha que falta e pergunte como em V3b (a ficha nova não é criada nesta etapa: ela entra na
+  mudança que valida, 8.3); a resposta vai para o fecho (C7), como as outras da estratégia, e o "não
   sei" vira a linha do "Em aberto".
 
 ### 5.3 Cada indicador

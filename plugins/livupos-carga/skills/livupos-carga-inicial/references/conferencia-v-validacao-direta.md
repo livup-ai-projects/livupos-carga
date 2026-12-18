@@ -124,7 +124,7 @@ cada uma com a pergunta abaixo. Feche com uma pergunta só:
 ### V3b. As metas que pedem confirmação (nunca "segue" por omissão)
 
 Depois da resposta de V3 (e das mudanças que ela trouxe), antes de V4, ache no cabeçalho `metas:` lido em V2 as metas
-que pedem confirmação, por estas duas marcas:
+que pedem confirmação, por estas três marcas:
 
 - **ajuste de formato:** uma entrada em `revisoes` cujo `por_que` começa com "Ajuste de formato para o" e traz, logo
   depois do nome da tela de acompanhamento, "— confirmar na validação:", sem uma entrada mais nova na mesma meta cujo
@@ -133,9 +133,13 @@ que pedem confirmação, por estas duas marcas:
   resto do `por_que` diz o que o direcional diz e o que o líder precisa confirmar. Ao repassar, troque o nome da tela,
   onde ele aparecer no `por_que`, por "o acompanhamento da meta no LivupOS";
 - **base a definir:** `de: "a definir"` (o número de partida da meta ainda não foi informado; sem ele, o LivupOS não
-  desenha o caminho da meta).
+  desenha o caminho da meta);
+- **número sem ficha (2026-12-18.2):** meta `chegar_a` ou `manter` (tem `para` ou `limite`) da estratégia de uma área,
+  sem `indicador`, com ele vazio ou com `"a confirmar"`. A meta `entrega` nunca entra (é sim ou não na data, sem
+  ficha). A meta da empresa (`liv-up`) segue a regra de `references/estrategia.md` ("quem cria os indicadores da
+  empresa?"), não esta.
 
-A meta com as duas marcas é uma pergunta só, com as duas coisas. Essas metas **nunca seguem por omissão**: nem o
+A meta com mais de uma marca é uma pergunta só, com todas as coisas. Essas metas **nunca seguem por omissão**: nem o
 "segue" de V3, nem "pode validar", nem o silêncio valem por elas. Pergunte **uma meta por mensagem**, em linguagem
 simples, sem nome de campo, sem caminho e sem id:
 
@@ -152,6 +156,14 @@ Base a definir:
 > diga "não sei": fica como pendência para a revisão de fevereiro. Por que pergunto: é a partir dele que o LivupOS
 > mede se a meta está no caminho.
 
+Número sem ficha:
+
+> A meta "`<nome>`" tem número (`<de → para | o limite>`), mas ainda não tem ficha de indicador, que diz como o
+> número é medido e quem o traz. Três coisas, numa resposta: como se mede (a conta, numa frase)? De onde vem o
+> número (sistema, relatório ou planilha, com o link se tiver)? E quem informa o número (a pessoa)? Se não souber
+> agora, me diga "não sei": fica como pendência para a revisão de fevereiro. Por que pergunto: é pela ficha que o
+> LivupOS acompanha a meta.
+
 O que fazer com a resposta (tudo vai junto da validação, em V5, como as outras mudanças da estratégia):
 
 - **Confirma o ajuste** ("segue", "está certo", "isso"): o campo fica como está, e a meta ganha em `revisoes` uma
@@ -164,27 +176,54 @@ O que fazer com a resposta (tudo vai junto da validação, em V5, como as outras
   e diga isso). A meta ganha em `revisoes` uma entrada `em: <AAAA-MM-DD de hoje>`, `de`, `de_em` e `por_que: "Base
   informada por <nome> na validação"`; a linha do texto que diz "a definir" para essa meta é acertada junto. Mostre
   antes o efeito, numa linha: "A meta `<nome>` passa a partir de `<de>` (`<mês>`). Vai junto da validação."
+- **Responde como se mede (número sem ficha), mesmo que só em parte:** antes, `contexto_liv_up_listar` de
+  `<area>/indicadores`: se já há uma ficha que mede isso, pergunte numa linha se é a mesma; sendo, a meta só passa a
+  apontar para ela, sem ficha nova. Sem resposta a "como se mede", não crie a ficha: é o
+  ramo do "não sei". Com ela, a ficha nova `<area>/indicadores/<nome, em minúsculas, com hífen>`, pelo molde de
+  indicador (`references/moldes.md`; o catálogo vem primeiro: com `get_business_metrics` nesta conversa, mostre os
+  termos candidatos e a pessoa escolhe, `fonte: catalogo` com o id escolhido, como em 5.3, nunca pelo nome; sem a
+  ferramenta, uma linha "conferir no catálogo" no "Em aberto"), curta: `definicao` (como se
+  mede), `fonte` e a linha "De onde vem o número" (fonte desconhecida: `dono_informa`, com o papel de quem informa, e
+  uma linha no "Em aberto"; nunca `a_confirmar` em `fonte`), "Frequência: a confirmar" se ele não disse, e `sigilo:
+  restrito` no cabeçalho (a exceção aos campos de `moldes.md`, como no `2027-restrito`: sem a linha, a ficha nasce
+  interna). A criação vai na mesma proposta da validação (V5), e a
+  meta ganha `indicador: <caminho da ficha>` e, com a pessoa nomeada e o e-mail certo, `informa: <e-mail>` (sem o
+  e-mail certo, a pessoa vai numa linha do "Em aberto", a regra de `dono` e `informa`). Mostre antes o efeito, numa
+  linha: "Crio a ficha `<nome>` e a meta passa a apontar para ela. Vai junto da validação." A ficha nova não abre em
+  V4b nem pode ser agendada (ela só existe, e a estratégia só a cita, quando a validação publicar). Ela segue a regra
+  de 8.2 ("Quais indicadores abrem"): se a meta que a cita fica no que abre e a área abre, vai no manifesto em "Abrem",
+  para o admin, e o líder pode abri-la ele mesmo depois da publicação ("quero abrir"); se a meta foi para o
+  restrito, ou a área fica fechada, não abre.
 - **"Não sei" ou "depois":** o padrão da skill (C4): vira uma linha do "Em aberto" da estratégia, no formato de 5.1
-  (o quê, quem responde e até quando): o quê é "a base de 2026 da meta `<nome>`" ou "confirmar o número da meta
-  `<nome>`", quem responde é quem responde pela área (pelo nome) e o prazo é a revisão de fevereiro de 2027; diga que
-  é o padrão. O campo fica como está (`de: "a definir"` continua), e a meta volta a
+  (o quê, quem responde e até quando): o quê é "a base de 2026 da meta `<nome>`", "confirmar o número da meta
+  `<nome>`" ou "a ficha do indicador da meta `<nome>` (como se mede, de onde vem e quem informa)", quem responde é quem responde pela área (pelo nome) e o prazo é a revisão de fevereiro de 2027; diga que
+  é o padrão. O campo fica como está (`de: "a definir"` continua; na ficha que falta, o `indicador` com "a confirmar" sai e o campo
+  fica ausente: na validação, com a estratégia ainda preliminar, é a última mudança livre, e "a confirmar" pediria entrada em
+  `revisoes` para ser trocado em fevereiro; numa conferência depois da validação, tirar o valor também pede a entrada), e a meta volta a
   aparecer como pedindo confirmação numa próxima validação ou conferência.
 
+Com mais de 3 metas de número sem ficha, antes de tudo (antes da contagem abaixo, que passa a contar só as que
+ficaram para agora), numa mensagem: "São `<K>` metas com número e sem ficha
+de indicador. Respondemos agora, uma por vez, ou ficam todas como pendência para a revisão de fevereiro?" ("ficam" é o
+"não sei" para todas). Nessa marca, "segue" ou "ok" não respondem: pergunte de novo uma vez; sem resposta, é "não sei".
 Diga a quantidade no começo ("São `<K>` metas para confirmar; vou uma por vez.") e só siga para V4 depois de todas
 terem resposta. Sem nenhuma meta assim, não diga nada e siga.
 
 ### V4. Abrir para a empresa (no lugar de 8.2 item a item)
 
-Antes da pergunta, sem mostrar o trabalho, faça a varredura de 8.2 (os critérios da tabela) na estratégia, nas
+Antes da pergunta, sem mostrar o trabalho, faça a varredura de 8.2 (os critérios da tabela, os valores em reais e os
+números que não estão nas metas, e quais indicadores abrem) na estratégia, nas
 visões gerais dos projetos e nos indicadores da área (e das áreas de dentro sem estratégia própria; os indicadores por
 `contexto_liv_up_listar` de `<area>/indicadores` e `contexto_liv_up_ler` em lotes de até 5), e leia
-`aberta_para_a_empresa` do `listar` (da área e de cada área de dentro). Diga na mensagem, numa frase, que o número já
+`aberta_para_a_empresa` do `listar` (da área e de cada área de dentro). Os `<M>` indicadores da pergunta são só os
+que algo que abre cita (8.2, "Quais indicadores abrem"); os outros vão numa linha antes da pergunta, como em 8.2. Diga
+na mensagem, numa frase, que o número já
 registrado de alguma meta, se houver, abre junto; não procure meta por meta. Depois, numa mensagem só:
 
 > Validando, a estratégia, os `<N>` projetos e os `<M>` indicadores de `<Área>` abrem para a empresa toda: qualquer
 > pessoa da Liv Up passa a ler, inclusive quem é afetado por algo que ainda não foi comunicado. Hoje só a liderança lê.
 > Procurei o que costuma não abrir (pessoas e cargos, contratos e termos de parceiros, preço e margem de cliente com
-> nome, dívida, jurídico, decisão ainda não comunicada) e achei:
+> nome, dívida, jurídico, decisão ainda não comunicada, valores em reais e números que não estão nas metas) e achei:
 > - No `<documento, pelo nome>`: "`<trecho de até duas linhas>`" (`<critério>`).
 >
 > `<ou, sem nenhum: "Não achei nada assim.">`
@@ -194,7 +233,9 @@ registrado de alguma meta, se houver, abre junto; não procure meta por meta. De
 - **Só um sim a esta pergunta abre tudo** ("pode abrir", "sim", "tudo bem abrir"). Resposta que não diz se pode abrir
   ("ok", "segue") ganha uma linha: "Entendi que pode abrir tudo como está. É isso?". Nunca abra por omissão.
 - **O que a pessoa apontar:** a tabela de 8.2 só para esses itens (reescreve antes de abrir, fica restrito um trecho
-  ou uma meta no `2027-restrito`, fica restrito o documento inteiro), com o efeito e o ok de cada um.
+  ou uma meta no `2027-restrito`, fica restrito o documento inteiro), com o efeito e o ok de cada um. A meta que vai
+  para o `2027-restrito` leva a ficha dela para fora dos alvos (8.2, "Quais indicadores abrem"): refaça a conta antes
+  de simular.
 - **"Ainda não quero abrir":** valide do mesmo jeito; tudo fica restrito até quem responde pela área decidir abrir, e
   o manifesto diz "fica restrito, por decisão de `<nome>`". Para abrir depois: "quero abrir a estratégia de `<Área>`"
   (8.2, "Pedido 'quero abrir'").
@@ -221,10 +262,12 @@ vale.
    validada por `<nome>`: abre para a empresa"), com os `alvos` **por documento**, nunca por pasta (a pasta levaria
    junto o que a varredura não leu, como a estratégia de outro ano): os caminhos de "Abrem" do manifesto (8.5, item 1),
    que são as visões gerais de `estrategia/` e `projetos/`, `<area>/estrategia/2027` (salvo o item 3), a visão geral de
-   cada projeto e os indicadores da varredura, da área e das áreas de dentro sem estratégia própria; até 50 por
+   cada projeto e os indicadores que abrem pela regra de 8.2 (os que algo que abre cita), da área e das áreas de
+   dentro sem estratégia própria; até 50 por
    chamada. Na área sigilosa, com `abrir_area_sigilosa: true` só depois de o líder escolher abrir. O líder só abre a
    estratégia, os projetos e os indicadores citados pelas metas da estratégia da área, até restrito, nunca o
-   confidencial nem o que está marcado fora da empresa. Se a conta é de admin do LivupOS (sem o acesso total), a
+   confidencial nem o que está marcado fora da empresa; o LivupOS aceita também a ficha que só o `2027-restrito` cita,
+   por isso o filtro de 8.2 é da skill. Se a conta é de admin do LivupOS (sem o acesso total), a
    ferramenta não tem esses limites: siga os mesmos passos e os mesmos alvos.
    **Área de dentro sigilosa** (a marca própria ou herdada de uma área sigilosa): na área sigilosa, só quem responde
    por ela mesma (o dono ou o substituto dela) abre; quem responde pela área de cima, não. Não tente: tire os
@@ -239,7 +282,8 @@ vale.
    (resumida para caber no chat): nada foi gravado, mas a lista `documentos` pode não ter vindo inteira; simule com menos
    alvos por vez, até vir sem `corte`, antes de contar.
 3. **Se a estratégia do ano muda na validação** (qualquer mudança de V3, a base informada ou o número corrigido em
-   V3b ou na 5.2, um trecho reescrito ou que fica restrito em V4, um projeto que sai da tabela; a confirmação de V3b sem número
+   V3b ou na 5.2, a ficha nova de V3b (a meta ganha `indicador`), um trecho reescrito ou que fica restrito em V4, um
+   projeto que sai da tabela; a confirmação de V3b sem número
    novo e a pendência do "não sei" não contam), tire `<area>/estrategia/2027` dos alvos: a mudança só publica quando a Liv Up
    aprovar, e abri-la agora mostraria o texto de antes à empresa. Ela vai no manifesto, para o admin abrir assim que a
    validação publicar: o líder não precisa voltar (se quiser, ele mesmo abre depois, com "quero abrir a estratégia de
@@ -282,7 +326,8 @@ estratégia abriu em V4b (item 5) (nunca o documento inteiro: em
 documento grande, a leitura vem em páginas ou cortada, e reescrever apagaria o resto; o LivupOS recusa o texto com o
 aviso de conteúdo cortado e o `alterar` que encolhe muito o documento): as marcas de preliminar, a linha `> Fonte:`
 terminando com ", conferida com `<nome>` em `<DD/MM/AAAA>`", o que mudou (V3), as respostas de V3b (as entradas em
-`revisoes`, a base informada e as linhas do "não sei" no "Em aberto") e o que ficou restrito (V4). O "Em
+`revisoes`, a base informada, as fichas novas com o `indicador` da meta e as linhas do "não sei" no "Em aberto") e
+o que ficou restrito (V4). O "Em
 aberto" fica como está, salvo o que a pessoa mudar e as linhas do "não sei" de V3b; não acrescente linha que ela não pediu ("Nada em aberto…" vira
 "- Nenhuma pendência na validação de `<DD/MM/AAAA>`."; com linhas do "não sei", são elas que entram no lugar, sem a
 linha de "Nenhuma pendência"). A justificativa padrão, com "Pendências: 0" quando não houver (com o "não sei", o número
@@ -294,7 +339,9 @@ antes e depois só onde a frase muda (o resumo do cabeçalho, se tiver marca de 
 só:
 
 > Vou mandar a validação de `<Área>`: tira a marca de preliminar, `<o que muda, numa linha | e nada mais muda>`,
-> `<com V3b: "registra o que você confirmou nas <K> metas de ajuste ou base">`, e o "Em aberto" passa a dizer que não
+> `<com V3b: "registra o que você confirmou nas <K> metas de ajuste ou base">`, `<com fichas novas: "cria a ficha
+> de <F> indicadores, das metas que tinham número sem ficha">`, `<com fichas só citadas pelo restrito: "marca <K>
+> fichas como fora da empresa (só o que fica restrito as cita)">`, e o "Em aberto" passa a dizer que não
 > ficou pendência `<ou, com "não sei" em V3b: "ganha <N> pendências, as metas que ficaram para fevereiro">`. Ela precisa de duas aprovações: a sua, pela área, que eu te peço
 > logo depois de mandar (o LivupOS só aceita depois que a mudança está registrada), e a de `<nome>` (Liv Up), que
 > recebe o aviso do LivupOS. Quando a última chegar, a estratégia é publicada, sem você voltar. Junto, guardo numa nota
