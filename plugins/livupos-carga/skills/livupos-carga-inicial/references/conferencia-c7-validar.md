@@ -108,7 +108,7 @@ abre, salvo se outra coisa que abre também a cita. A ficha que só o que fica r
 na mudança que valida (8.3; no caminho V, em V5), com o efeito dito antes do ok dela, como o indicador restrito da
 tabela abaixo: sem a marca, o LivupOS a deixaria abrir depois
 (ele conta o `2027-restrito` como citação) e abrir a pasta a levaria junto. A ficha que nada cita fica como está, sem
-marca. As duas vão no manifesto em "Não abrem agora" (8.5). Diga numa linha, sem pergunta e sem dizer quem cita: "`<K>`
+marca (é ficha sem meta: decide-se na conferência, 5.3b, não aqui). As duas vão no manifesto em "Não abrem agora" (8.5). Diga numa linha, sem pergunta e sem dizer quem cita: "`<K>`
 indicadores de `<Área>` não são citados por nada que abre: ficam restritos. Se quiser abrir algum, me diga qual." Se
 ele pedir para abrir uma ficha que só um documento restrito cita, diga o efeito ("a empresa passa a ler como a meta
 restrita é medida") e peça o ok; com o ok, ela vai no manifesto, para o admin. Este filtro é da skill: o LivupOS

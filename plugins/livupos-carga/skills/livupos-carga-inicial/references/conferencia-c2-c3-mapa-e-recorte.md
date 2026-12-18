@@ -74,6 +74,7 @@ Estratégia de <Área> 2027 (preliminar)
   Objetivo "<nome>": 5 metas, 3 projetos, nada conferido ainda (donos: <nome>, <nome>)
   A estratégia (objetivos, "Em aberto", datas): por conferir
   Apps e sistemas: 14 apps da área na plataforma, 3 com ficha (2 core); por conferir
+  Fichas sem meta: 3 (nenhuma meta nem projeto as usa); por decidir
   Mudanças esperando aprovação: 2 (projeto "<nome>", indicador "<nome>")
   Onde mora cada parte: <decidido por <nome> em <data> | por decidir, com <quem responde> | tudo em <Área>>
 ```
@@ -173,7 +174,7 @@ Uma pergunta, com as opções que o mapa mostrou:
 
 > Por onde você quer conferir? Por que pergunto: em área grande, a conferência funciona melhor dividida entre quem
 > conhece cada parte. Pode ser **tudo**, **um objetivo** ("<nome>"), **uma lista** (só as metas, só os projetos, só
-> **os apps e sistemas da área**, ou os que você disser) ou **os que são seus** (metas e projetos em que você é dono ou condutor: `<N>` metas e `<M>`
+> **os apps e sistemas da área**, só **as fichas sem meta**, ou os que você disser) ou **os que são seus** (metas e projetos em que você é dono ou condutor: `<N>` metas e `<M>`
 > projetos).
 
 - "Os que são seus": metas com `dono` igual ao e-mail de quem roda e projetos com `dono` ou `condutor` igual a ele.
@@ -186,6 +187,7 @@ Uma pergunta, com as opções que o mapa mostrou:
   > Eu deixo pronta uma mensagem para você mandar.
 - **Quem precisa conferir o resto:** ao fechar o recorte, diga numa linha o que fica de fora e quem o mapa indica
   ("O objetivo '<nome>' fica para `<nome>`, que é dono das metas dele; a estratégia em si fica com `<quem responde>`").
+- **As fichas sem meta** (5.3b) só entram no mapa quando a conta de 5.3b acha alguma.
 - **Os apps e sistemas da área** são um pedaço próprio (5.5), que também pode ser passado: em geral, a quem mais usa
   os apps do time no dia a dia, com a mensagem de passagem.
 - **Com C2b decidido,** o pedaço de cada área de dentro é o que mora nela (os objetivos, as metas e os projetos):

@@ -203,6 +203,41 @@ conferência, 8.2), "quem é da área; a empresa toda quando `<Área>` abrir"; d
 (`fora_da_empresa: true`), "quem é da área". Um "não" (ou "este está errado") vira um "muda" normal daquele
 indicador, com o efeito e o ok dele (C4).
 
+### 5.3b As fichas sem meta (2026-12-18.3)
+
+As fichas de `<area>/indicadores/` que nenhuma meta nem contribuição de projeto usa. Entra no recorte "tudo", na lista
+"as fichas sem meta" (C3) e depois do último objetivo do recorte que tem os indicadores da área. Área sem estratégia
+própria (só indicadores do dia a dia) não tem este bloco.
+
+**A conta, sempre sua** (o aviso pode estar desligado, e lista vazia não prova nada): as fichas do
+`contexto_liv_up_listar` de `<area>/indicadores`, menos as que já têm a marca `uso: dia_a_dia` (5.3b, "Fica") e as citadas no `indicador` das metas e na `contribuicao` dos
+projetos de **tudo o que a pessoa lê** (a estratégia da Liv Up, a da área e a das áreas de dentro, o `2027-restrito`,
+os projetos de outras áreas), e **como a estratégia vai ficar**: some o que os "muda" e "sai" desta conversa e do
+registro (`ver`) fazem no fecho. A ficha que uma meta passou a usar aqui não entra; a ficha cuja única meta sai, ou
+trocou de indicador, entra. O aviso `indicador_sem_meta` de `contexto_liv_up_estrategia` (com `area`, `secoes:
+["avisos"]` e `tipos_aviso: ["indicador_sem_meta"]`; o `onde` é o caminho), quando vem, só confirma. Sem nenhuma,
+diga numa linha e siga.
+
+Contexto, uma vez: "Estas fichas estão publicadas, mas nenhuma meta nem projeto as usa (em geral, sobra da carga
+preliminar). Quem lê acha que elas medem uma meta." Por ficha, a `definicao` em uma frase e de onde vem o número.
+Pergunta: liga a uma meta, sai ou fica? Vale o "Segue tudo deste bloco" (uma tabela e "me diga só as que ligam ou
+saem; o resto fica").
+
+- **Liga a uma meta:** é um "muda" da meta (o `indicador` dela passa a ser a ficha) ou do projeto (a `contribuicao`
+  cita a ficha; publica na hora ou vai para a aprovação, pela tabela acima). Na estratégia preliminar, a da meta guarda
+  para o fecho (C7); na já validada (sem `preliminar`), sai na hora como mudança da estratégia, para a aprovação da
+  Liv Up (V6, "mudar a estratégia depois de validada"). O insumo é qual meta ou qual projeto; meta nova não nasce aqui
+  (é mudança da estratégia, com objetivo, tipo e números).
+- **Sai:** a ficha é arquivada (some da leitura e da busca; fica no histórico; nada se apaga no LivupOS), com
+  `arquivar` e o `revisao_base_id`, na mesma chamada das outras mudanças do bloco. Antes, os links de entrada
+  (`contexto_liv_up_conexoes` com `documento`): o de um documento da área sai na mesma chamada; o da estratégia sai no
+  fecho (8.3); o de outra área não entra: diga que a ficha é citada lá e que o dono daquela área decide, e a ficha
+  fica.
+- **Fica como indicador do dia a dia:** acompanhado sem meta, de propósito. É um "muda" da ficha: a marca
+  `uso: dia_a_dia` no cabeçalho, só essa linha (publica na hora ou vai para a aprovação, pela tabela acima); publicada,
+  o aviso do LivupOS some. Só esse valor vale: outro avisa `indicador_uso_desconhecido` e não cala. Vai também para o
+  registro (C6), com a observação "sem meta, do dia a dia".
+
 ### 5.4 Cada projeto
 
 Contexto: a visão geral em duas linhas (por que existe), o dono (e o condutor), a meta que ele move (pelo nome) e as

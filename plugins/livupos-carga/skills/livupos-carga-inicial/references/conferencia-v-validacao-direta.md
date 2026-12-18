@@ -374,7 +374,9 @@ admin nem peça que ela mande: o admin vê quem validou e abre. Uma mensagem de 
   - o start dos projetos (a data final e os marcos de cada um), depois que a estratégia for publicada: "quero
     registrar os projetos de `<Área>`" (com a estratégia ainda preliminar, o start é por "quero conferir a estratégia
     de `<Área>`", C5);
-  - os indicadores, os apps e os sistemas da área: "quero conferir a estratégia de `<Área>`";
+  - os indicadores, os apps e os sistemas da área: "quero conferir a estratégia de `<Área>`". Se a conta de 5.3b
+    (não a de 8.2) acha fichas sem meta, diga quantas nesta linha: "`<K>` indicadores de `<Área>` não medem nenhuma meta nem
+    projeto; na conferência você decide se cada um liga a uma meta, sai ou fica" (5.3b);
   - mudar a estratégia depois de validada: a mudança vai para a mesma aprovação da Liv Up, e mudar o número de uma
     meta pede o porquê;
   - os projetos, numa linha só, depois da validação mandada: "Se quiser distribuir os projetos para as áreas de dentro ou trocar o dono de algum, abra uma conversa nova e diga 'distribui meus projetos' ou 'troca o dono do projeto X para <pessoa>'." Quem responde pelas duas áreas move e troca o dono
