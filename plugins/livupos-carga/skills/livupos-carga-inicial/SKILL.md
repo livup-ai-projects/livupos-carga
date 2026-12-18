@@ -11,7 +11,7 @@ description: |
   as minhas metas e os meus projetos", ou para retomar. Não use para correção pontual (`livupos-contribuir`), para aprovar
   propostas (`livupos-curadoria`) nem para criar diretoria (admin).
 metadata:
-  versao: "2026-12-17.6"
+  versao: "2026-12-18.1"
   estrutura: "4"
   molde: "brain-livup (condução), roteiro de 25/11/2026 (estrutura primeiro e o mínimo) e estrutura v4, a raiz fixa (lugar)"
 ---
@@ -26,10 +26,10 @@ cada pedaço vira uma área de dentro, com alguém que mantém o contexto dela a
 todo." Se o pedido é montar a
 estratégia do ano a partir do material do retreat (captura), não use este texto: vá para "Captura da estratégia (time
 central)", no fim deste arquivo. Se o pedido é **validar** a estratégia de uma área ("quero validar a estratégia de
-<área>"; "quero validar a estratégia da Liv Up" é a área `liv-up`), também não: vá para "Validação direta" (seção V de `references/conferencia.md`) e abra com o texto V1 de
-lá; é o caminho de quem responde pela área. Se o pedido é conferir a estratégia de uma área, inteira ou em parte ("quero conferir
+<área>"; "quero validar a estratégia da Liv Up" é a área `liv-up`), também não: vá para "Validação direta" (seção V, em `references/conferencia-v-validacao-direta.md`) e abra com o texto V1
+de lá; é o caminho de quem responde pela área. Se o pedido é conferir a estratégia de uma área, inteira ou em parte ("quero conferir
 a estratégia de <área>", "quero conferir as minhas metas e os meus projetos", "me passaram o objetivo X para
-conferir"), também não: vá para "Conferência da área", abaixo, e abra com o texto C1a de `references/conferencia.md`.
+conferir"), também não: vá para "Conferência da área", abaixo, e abra com o texto C1a de `references/conferencia-c1-abertura.md`.
 Se o pedido é "mensagens das áreas de
 dentro", também não: vá para a etapa 4, "Pedido 'mensagens das áreas de dentro'".
 
@@ -96,7 +96,7 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
    mensagem pronta para quem responde pela área de cima. **O substituto é a exceção:** quem responde indica e troca o
    próprio (`references/subareas.md`, seção 3, item 7). **A conferência da estratégia também não segue esta regra:**
    qualquer pessoa da área conduz, dentro do que o papel dela permite, e só quem responde pela área valida
-   (`references/conferencia.md`, seção 1). Não chame `acesso`, `abrir_para_a_empresa`, `compartilhar`,
+   (`references/conferencia-c1-abertura.md`, seção 1). Não chame `acesso`, `abrir_para_a_empresa`, `compartilhar`,
    `marcar_fora_da_empresa` nem `arquivar_area`: o caminho é o pedido ao admin em arquivo. Para acesso, diga que isso fica fora da carga (numa conversa à parte, com a skill de curadoria, ou com o
    admin) e siga. **Mover projeto para outra área fica fora desta conversa, mas não é do admin:** quem responde pelas
    duas áreas move o projeto, com o dono novo, interno ou restrito (D202 do LivupOS). Se a pessoa pedir para mover,
@@ -146,7 +146,7 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
     já conferiu também não. Exceção: a captura tem uma parada só (`references/estrategia.md`).
 13. **Tudo abre para a empresa por padrão** (`references/fora-da-empresa.md`). A skill não sugere "não abre" como
     rotina; o que protege o sensível é o corte da regra 8. **Exceção: a estratégia 2027.** Ela está restrita e só abre
-    no fim da conferência da área, depois do passo "o que desta área pode abrir" (`references/conferencia.md`, 8.2),
+    no fim da conferência da área, depois do passo "o que desta área pode abrir" (`references/conferencia-c7-validar.md`, 8.2),
     em que quem responde pela área decide, trecho por trecho, o que abre, o que é reescrito e o que fica restrito.
 14. **Com o diretor, sem jargão e com nomes:** nada de "subárea", "owner", "frontmatter", "proposta", número de
     decisão, caminho ou id na conversa (o id aparece só como "endereço": na árvore da parada 2, na conferência de cada
@@ -186,8 +186,14 @@ a testar); use-os como forma, não como conteúdo nem como lista do que a sua á
   justificativa da publicação.
 - `references/fora-da-empresa.md`: aberto por padrão; o dado que sai do texto; as duas exceções.
 - `references/area-e-ontologia.md`: o que é da área e o que é da ontologia da empresa.
-- `references/conferencia.md`: a conferência da área (a estratégia 2027 publicada: quem pode o quê, retomada, recorte,
-  item a item, start dos projetos, registro da conferência, validação e o que cada pessoa ficou devendo).
+- `references/conferencia.md`: a conferência da área (a estratégia 2027 publicada), em partes por etapa, para cada
+  leitura caber de uma vez: o `conferencia.md` tem o começo, a seção 0 e o mapa das partes; a validação direta (V) está
+  em `conferencia-v-validacao-direta.md`; quem pode o quê e a abertura (1, C1) em `conferencia-c1-abertura.md`; o
+  mapa, a retomada, onde mora cada parte e o recorte (C2, C2b, C3) em `conferencia-c2-c3-mapa-e-recorte.md`; item a
+  item (C4) em `conferencia-c4-item-a-item.md`; o start e o registro (C5, C6) em
+  `conferencia-c5-c6-start-e-registro.md`; validar, o que pode abrir e o manifesto (C7) em
+  `conferencia-c7-validar.md`; a saída, as áreas de dentro e quando travar (C8) em `conferencia-c8-saida.md`. Leia só
+  a parte da etapa em que está.
 - `references/estrategia.md` e `scripts/conferir_estrategia.py`: o molde da estratégia do ano, a captura e a conferência
   automática.
 - `assets/plano-modelo.md`: o modelo do arquivo local do plano.
@@ -248,7 +254,7 @@ pergunte numa linha qual é a área.
    por mensagem, e marque no plano. Diga numa linha de quando é o plano que recebeu ("Versão do plano").
 5. `contexto_liv_up_listar` de `<area>/estrategia`: se a área tem a estratégia 2027 publicada e ainda preliminar, anote
    para o fechamento (a conferência é uma conversa à parte). Com a estratégia publicada, leia a linha `> Fonte:` de
-   `<area>/estrategia/2027` (o portão de `references/conferencia.md`: tem "saída do retreat"?) e anote no plano
+   `<area>/estrategia/2027` (o portão de `references/conferencia-c1-abertura.md`: tem "saída do retreat"?) e anote no plano
    "Versão oficial: sim" ou "não". É desse dado que dependem o destino das metas e dos projetos achados no material
    (`forma-comum.md`, seção 4: espera a estratégia ou vai para a conferência) e a variante `<Antes/Depois da versão
    oficial:>` do fechamento (`conducao.md`). Sem a estratégia publicada, "não". **Numa área de dentro sem estratégia
@@ -524,7 +530,7 @@ são quatro assuntos, uma pergunta curta de cada vez, e o diretor responde o que
   trabalho ou análise não é sistema; sistema que uma área de dentro administra fica para a carga dela. O que a área
   administra ganha a ficha em `<area>/sistemas/<sistema>`, uma por sistema. O app ou sistema de que o processo da área
   depende (o time registra, decide ou opera nele) é core e leva `tags: [sistema, core]`; com muitos apps, a triagem é a
-  da conferência (`references/conferencia.md`, 5.5). Depois, uma mensagem por sistema que vai ganhar ficha em
+  da conferência (`references/conferencia-c4-item-a-item.md`, 5.5). Depois, uma mensagem por sistema que vai ganhar ficha em
   `<area>/sistemas/` ou cujo dono ficou incerto (os de outra área viram link, sem pergunta), já com o que a pessoa
   disse dele, perguntando só o que falta (`conducao.md`, etapa 5); nunca uma tabela com campos em branco para ela
   preencher.
@@ -620,11 +626,47 @@ Para o que é da diretoria e não de uma área de dentro, depois do mínimo. Seg
    sai em duas chamadas, com o mesmo ok. Notas (divergência, o que falta fora da área):
    `contexto_liv_up_depositar`, uma por assunto, com proveniência completa; nunca invente `afirmado_por` nem `data_fato`.
 
+## Respostas grandes, páginas e LivupOS ocupado
+
+O chat recebe até uns 20 mil caracteres por resposta do LivupOS (a regra inteira, para todas as skills, está na skill
+`livupos-consultar`, "Quando passa do tamanho"). Na carga e na conferência:
+
+- **Páginas** (`pagina.proximo_cursor` não null): a resposta não está completa. Chame a mesma ferramenta com os mesmos
+  campos, mais `cursor: <pagina.proximo_cursor>`, até ele vir `null`, sem perguntar, e junte tudo antes de conferir,
+  comparar, contar ou montar `edicoes`. Vale para o `ler` de um documento grande (a estratégia do ano, inclusive uma
+  seção dela), a `estrategia`, o `ver` do registro da conferência, de um projeto ou de uma meta, e o
+  `minhas_propostas`: lá, a mudança grande vem em pedaços do `conteudo_md`; junte-os na ordem tirando só os avisos
+  `<!-- livupos: conteúdo cortado` (sem fechar nem reabrir cerca de código). Cursor recusado porque o documento mudou:
+  leia de novo do começo.
+- **Corte** (`corte`, sem `pagina`): parte ficou de fora; siga `corte.como_pedir`. Nunca conclua que algo não existe
+  por uma resposta incompleta. Numa escrita (o `definir_sigilo` de V4b), o `corte` só resume a resposta: na prévia,
+  nada foi gravado e o `plano_hash` vale para o plano inteiro; na ação feita, não chame de novo (o `como_pedir` diz
+  qual dos dois).
+- **Documento grande muda com `edicoes`** sobre a revisão lida, nunca reenviado inteiro, montado de páginas ou de
+  uma leitura com o aviso `<!-- livupos: conteúdo cortado` (o LivupOS recusa; "Recusas na publicação", abaixo).
+- **`ocupado` ou `limite_excedido`:** não é falha nem recusa. Numa publicação, confira antes com `minhas_propostas`
+  se a primeira entrou; se não, espere os segundos de `detalhes.tentar_em_s` (ou uns 5) e repita a mesma chamada uma
+  vez. Se repetir, diga à pessoa que o LivupOS está ocupado, guarde no plano
+  onde parou e retome mais tarde; não invente o que não leu.
+- **Nunca indique à pessoa um canal que a resposta do LivupOS não citou:** o Slack só avisa (sem botão, sem resumo
+  diário), o Atlas só lê e o líder não tem o CLI. Aprovar é pelo Claude, nesta conversa ou noutra.
+
 ## Recusas na publicação
+
+Recusa por "aviso de conteúdo cortado": o texto veio de uma leitura incompleta; refaça com `edicoes` sobre a revisão
+lida. Não é forma: não mostre de novo à pessoa se o conteúdo não mudou. Recusa porque o `alterar` encolhe muito o
+documento (mais de 40% e de 3 mil caracteres; a mensagem diz o que some): quase sempre é leitura incompleta; refaça com
+`edicoes`. Só reenvie com `confirmar_encolhimento: true` se a pessoa viu o que some e confirmou que é isso (o campo
+vai dentro da mudança, em `mudancas`). Recusa "o trecho atravessa um bloco de código partido pela página": o
+`trecho_antigo` pegou a divisa de duas páginas do `ler` no meio de um bloco de código; tire do `trecho_antigo` e do
+`trecho_novo` as cercas e os avisos que a página pôs, ou divida a edição em duas, uma de cada lado da divisa. "O
+`trecho_antigo` não aparece no documento" ou "aparece mais de uma vez": copie de novo do `ler`, com mais contexto.
 
 Recusa `validacao` ou de formato do Resumo: corrija só a forma (frontmatter, Resumo, tamanho, caminho) e tente de novo;
 se a correção muda o conteúdo aprovado, mostre de novo e espere o ok. `conflito` com `mesmo_autor: true`: revise a
-proposta aberta com `contexto_liv_up_atualizar_proposta`, reenviando todas as mudanças. `conflito` com proposta de outra
+proposta aberta com `contexto_liv_up_atualizar_proposta`, reenviando todas as mudanças (as do `minhas_propostas` com
+`incluir_mudancas`, juntadas das páginas como acima; elas voltam sem o `confirmar_encolhimento`, que vai de novo se a
+proposta encolheu o documento com ele). `conflito` com proposta de outra
 pessoa: não contorne; registre no plano e siga. Recusa por causa da forma (glossário fora do lugar, documento solto na raiz, nome reservado dentro de `geral/`):
 documento novo, reenvie no caminho da estrutura 4 e diga numa frase; documento que já existe (área na forma anterior),
 não mexa: "espera a migração". Recusa por causa do campo `estrutura`: diga que a plataforma ainda não aceita a marca de
@@ -646,7 +688,12 @@ Confira você mesmo o checklist de `references/conducao.md` (fechamento). ⏸ Mo
   responde pela área de cima diz quais objetivos passam a morar na área de dentro;
 - se a área tem a estratégia 2027 preliminar (etapa 1, item 5): uma linha dizendo que a conferência dela é uma conversa
   à parte, que qualquer pessoa da área pode conduzir por partes ("quero conferir a estratégia de <área>");
-- as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento).
+- as sugestões que dependem dele, sem fazer nenhuma (`conducao.md`, fechamento);
+- **a data de revisão**, numa linha, se algo foi publicado: cada documento tem data de revisão (o `revisar_em` que o
+  `ler` mostra nos metadados; os desta carga vencem quase todos juntos, por volta de 15/06/2027). Perto dela, o
+  LivupOS lista nas pendências de quem responde pela área os documentos que vencem em 30 dias; quem responde diz ao
+  Claude quais continuam valendo (renovar) e propõe o que mudou. Sem isso, o documento vencido passa a ser citado como
+  possivelmente desatualizado. "Quando chegar a hora, pergunte ao Claude 'o que tenho para decidir no LivupOS?'".
 
 Termine com duas mensagens, uma pergunta em cada (`conducao.md`, fechamento): o efeito de registrar o resumo da carga (sem nome de pessoa, visto pelo time do LivupOS)
 e a data da próxima conversa. Com o ok, `contexto_liv_up_registrar_resultado` (sem nome de pessoa nem dado sensível).
@@ -657,9 +704,9 @@ A estratégia 2027 de cada área já está publicada no LivupOS, preliminar. A c
 não há proposta do time central para procurar nem arquivo para pedir.
 
 **Validação direta (o caminho padrão de quem responde pela área):** com "quero validar a estratégia de `<área>`" (ou
-"da Liv Up", a área `liv-up`), ou quando quem responde pela área diz que só quer revisar e validar, siga a seção V de
-`references/conferencia.md`: a abertura e o portão de C1, a estratégia e os projetos lidos de volta pelo documento
-(`ler`, por `secoes` quando a resposta vem cortada; nunca pelo resumo da estratégia, que pode vir cortado), o que muda,
+"da Liv Up", a área `liv-up`), ou quando quem responde pela área diz que só quer revisar e validar, siga a seção V
+(`references/conferencia-v-validacao-direta.md`): a abertura e o portão de C1, a estratégia e os projetos lidos de volta pelo documento
+(`ler`, seguindo as páginas até o fim e por `secoes`; nunca pelo resumo da estratégia), o que muda,
 as metas que pedem confirmação (o ajuste de formato a confirmar na validação e a base `de: "a definir"`: uma por vez,
 nunca "segue" por omissão; V3b), a pergunta, no fim, se a estratégia e os projetos da área abrem para a empresa toda (decisão de quem responde, com o ok explícito; abre ele mesmo), a
 validação (C7) e o manifesto numa nota restrita, numa conversa de uns 30 minutos. Com `contexto_liv_up_definir_sigilo`
@@ -681,9 +728,10 @@ ferramentas antigas, sem `intencao` dentro do objeto). Onde esta skill diz `cont
 lista. A falta dos nomes antigos **não** é conector desatualizado: desatualizado é não ter nem os antigos nem
 `contexto_liv_up_registrar_na_estrategia`.
 
-Para a conferência por partes, siga `references/conferencia.md`, na ordem:
+Para a conferência por partes, siga as partes de `references/conferencia.md` (o mapa no começo dele diz o arquivo de
+cada etapa), na ordem:
 
-1. **C1, abertura:** quem está rodando (o login) e o papel na área (`contexto_liv_up_minhas_permissoes`): quem responde
+1. **C1, abertura:** (`conferencia-c1-abertura.md`) quem está rodando (o login) e o papel na área (`contexto_liv_up_minhas_permissoes`): quem responde
    pela área (dono ou substituto), quem propõe, quem deposita ou só leitor. Diga o efeito de cada gravação antes de
    qualquer uma. Quem só lê não conduz: diga a quem pedir o acesso de propor e pare. **O portão:** a linha `> Fonte:`
    da estratégia da área (e da de cada área de dentro com estratégia própria) cita a versão oficial, isto é, o
@@ -692,7 +740,7 @@ Para a conferência por partes, siga `references/conferencia.md`, na ordem:
    oficial ainda não subiu: não confira estratégia, projetos nem indicadores (a subida sobrescreveria) e ofereça só o
    que não depende dela (os apps e sistemas core, o teste do conector, quem confere cada bloco). Não há calendário:
    cada área começa quando a versão oficial dela sobe.
-2. **C2, o mapa e a retomada:** tudo o que está publicado na área, por objetivo, e o que já foi conferido, por quem e
+2. **C2, o mapa e a retomada:** (`conferencia-c2-c3-mapa-e-recorte.md`, com C2b e C3) tudo o que está publicado na área, por objetivo, e o que já foi conferido, por quem e
    quando (as notas da conferência, as mudanças abertas, o registro dos projetos). O que já foi conferido não se
    pergunta de novo. **C2b, onde mora cada parte** (área com áreas de dentro; só quem responde pela área decide): a
    skill sugere, numa tabela, onde fica cada objetivo, com as metas dele: na área ou numa área de dentro, uma só.
@@ -701,7 +749,7 @@ Para a conferência por partes, siga `references/conferencia.md`, na ordem:
    área mesmo move, depois da validação publicada, numa conversa nova ("distribui meus projetos").
 3. **C3, o recorte:** tudo, um objetivo, uma lista ou "os que são meus". Em área grande, ofereça passar cada pedaço a
    quem é dono dele, com a mensagem pronta, e diga quem precisa conferir o resto.
-4. **C4, item a item:** a estratégia (objetivos, pilares, "Em aberto"), cada meta, cada indicador e cada projeto.
+4. **C4, item a item:** (`conferencia-c4-item-a-item.md`) a estratégia (objetivos, pilares, "Em aberto"), cada meta, cada indicador e cada projeto.
    Antes de cada pergunta, o que é aquilo e de onde veio. "Segue, muda ou sai", com o efeito antes do ok. Em cada
    indicador, a skill confere o catálogo antes de perguntar (com o conector "BigQuery Livup" ligado): o termo que ele
    já aponta, numa linha; sem termo, as candidatas viram opções e a pessoa escolhe (a escolha é o "muda" daquele
@@ -709,12 +757,12 @@ Para a conferência por partes, siga `references/conferencia.md`, na ordem:
    tabela das fontes, só uma leitura de volta, que não grava nada (5.3).
    Os apps e sistemas da área são um pedaço próprio (5.5): a triagem dos apps core da plataforma e os sistemas de que a
    área depende, com a ficha pelo molde de sempre.
-5. **C5, o start dos projetos:** a primeira pergunta é a lista dos projetos em que o dono é quem responde pela área,
+5. **C5, o start dos projetos:** (`conferencia-c5-c6-start-e-registro.md`, com C6) a primeira pergunta é a lista dos projetos em que o dono é quem responde pela área,
    inclusive os provisórios. As datas da tabela "Datas combinadas no retreat" viram dia, são lidas de volta e só então
    registradas (`contexto_liv_up_atualizar_projeto`, `registrar`), um projeto por vez.
 6. **C6, o registro da conferência:** o que foi conferido fica registrado no LivupOS, item por item, para a próxima
    pessoa e para a auditoria (a nota só sem o registro).
-7. **C7a, o que desta área pode abrir:** só quem responde pela área. A skill varre a estratégia, os projetos e os
+7. **C7a, o que desta área pode abrir:** (`conferencia-c7-validar.md`, com C7 e C7b) só quem responde pela área. A skill varre a estratégia, os projetos e os
    indicadores por critérios genéricos (pessoas e cargos, terceirização, contrato e termos de parceiro, margem e preço
    por cliente nomeado, financiamento e dívida, jurídico e regulatório, divergência entre líderes, decisão ainda não
    comunicada) e mostra cada candidato, um por vez: abre, é reescrito ou fica restrito. O número registrado de cada
@@ -729,7 +777,7 @@ Para a conferência por partes, siga `references/conferencia.md`, na ordem:
 9. **C7b, o manifesto:** os caminhos que abrem e os que ficam restritos, guardado numa nota restrita, com o pedido
    ao admin dentro dela; quem responde pela área abre o que a abertura pelo líder deixa (V4b), e o admin, o resto,
    vendo quem validou; a pessoa não manda nada. Área sigilosa: abrir é escolha de quem responde por ela.
-10. **C8, a saída:** uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
+10. **C8, a saída:** (`conferencia-c8-saida.md`) uma mensagem pronta por área e por pessoa com o que cada uma ficou devendo.
 
 Antes do start, a skill lê se o acompanhamento de projetos está ligado; desligado, a conferência segue, o start fica
 pendente (no "Em aberto" e no registro) e se faz depois, numa conversa curta, sem conferir de novo. Conector antigo (sem a ferramenta de registro
@@ -745,7 +793,9 @@ A pessoa vai rodar sozinha. Quando algo impedir de seguir, diga em uma ou duas f
 fazer agora e com quem falar; registre no plano local; e siga com o que não depende disso. Nunca contorne. Textos:
 `references/conducao.md`, "Quando travar".
 
-- **ferramenta do LivupOS falha ou some no meio:** tente uma vez de novo; se falhar, o plano guarda onde parou;
+- **ferramenta do LivupOS falha ou some no meio:** tente uma vez de novo; se falhar, o plano guarda onde parou.
+  `ocupado` ou `limite_excedido` não é falha: espere os segundos de `detalhes.tentar_em_s` e repita a mesma chamada uma
+  vez; nada foi gravado ("Respostas grandes, páginas e LivupOS ocupado");
 - **publicação recusada por motivo que não é de forma** (permissão, área arquivada, limite): não tente outra
   ferramenta; mostre a mensagem traduzida e os admins do LivupOS;
 - **ninguém sabe responder:** vira "Em aberto" com quem responde, e segue;

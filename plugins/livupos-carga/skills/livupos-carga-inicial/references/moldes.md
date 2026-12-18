@@ -173,8 +173,8 @@ uma seção nova no mesmo documento, nunca um documento novo: não existe pasta 
 `glossario/<tema>` nem `glossario-<tema>`); criar uma SEÇÃO nova dentro de `<area>/glossario` pode, inclusive em área
 no formato antigo.
 
-Se `<area>/glossario` já existe, altere-o (com a revisão atual como base: `edicoes` ou documento inteiro com
-`revisao_base_id`), nunca crie um segundo; só crie quando não existir. Se a área ainda tem temas no formato antigo
+Se `<area>/glossario` já existe, altere-o (com a revisão atual como base: `edicoes` ou, se ele é curto e veio de uma leitura só, sem
+páginas, o documento inteiro com `revisao_base_id`), nunca crie um segundo; só crie quando não existir. Se a área ainda tem temas no formato antigo
 (uma pasta `glossario/` com um documento por tema, ou `glossario-<tema>` solto na raiz), o termo novo vai para
 `<area>/glossario`, na seção do tema (nova, se ainda não houver); não crie documento de tema, e não mova, converta nem
 arquive o que existe: os temas estão sendo juntados pelo admin (`forma-comum.md`, seção 6). Se `<area>/glossario` já
@@ -310,7 +310,7 @@ Sistemas que ela usa: <links para `../../sistemas/<sistema>.md` ou para a ficha 
 `<area>/sistemas/<sistema>`, sempre na raiz da área (nunca dentro de `geral/` nem de uma frente), `tipo: referencia`,
 `tags: [sistema]`, ou `tags: [sistema, core]` no app ou sistema que quem responde pela área (ou quem conduz a
 conferência) marcou como core: o processo da área depende dele, ou o time registra, decide ou opera nele
-(`references/conferencia.md`, 5.5). Depois do mínimo (`SKILL.md`, etapa 5). Este molde vence o "copie os vizinhos": se a área já tem
+(`references/conferencia-c4-item-a-item.md`, 5.5). Depois do mínimo (`SKILL.md`, etapa 5). Este molde vence o "copie os vizinhos": se a área já tem
 fichas de sistema mais longas (telas, o que o app grava, código), siga este molde no documento novo e não mexa nas
 antigas.
 
@@ -438,7 +438,7 @@ Se a fonte não diz quem escreveu, pergunte ao owner; não deposite sem.
 - Até 20 mudanças por chamada; uma chamada por leva (ou duas, se passar de 20).
 - `origem`: `{ "tipo": "mcp", "ref": "carga-inicial/<area>/minimo" }` no mínimo e `carga-inicial/<area>/leva-<n>` nas
   levas seguintes (área de dentro: o id dela no lugar de `<area>`).
-- A justificativa (até 2.000 caracteres) abre com o Resumo, para o owner que lê no Slack:
+- A justificativa (até 2.000 caracteres) abre com o Resumo, para o owner, que lê o Resumo primeiro:
 
 ```text
 Resumo:

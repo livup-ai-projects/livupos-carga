@@ -197,7 +197,7 @@ da liderança e foram publicados pelo time central, preliminares; a conferência
 pela área valida (`references/conferencia.md`). A pasta nasce com o primeiro documento dela, junto com a visão geral de texto fixo abaixo.
 Meta, projeto ou plano do ano achados no material da carga vão para o plano local como "espera a estratégia"
 (`assets/plano-modelo.md`), sem publicar. **Se a versão oficial da área já subiu** (a linha `> Fonte:` da estratégia
-diz "saída do retreat", o portão de `references/conferencia.md`), não guarde nada para o retreat: compare o achado com
+diz "saída do retreat", o portão de `references/conferencia-c1-abertura.md`), não guarde nada para o retreat: compare o achado com
 a estratégia, as metas, os indicadores e os projetos publicados. O que já está lá não vira item; o que difere ou falta
 vai para a conferência da área ("leve para a conferência: <o quê>"), que é onde se muda a estratégia. Nunca crie meta,
 projeto ou indicador de meta pela carga.
@@ -325,7 +325,7 @@ da diretoria.
   com uma linha e o link para o glossário da diretoria (uma cópia só: a definição mora lá).
 - A estratégia nasce na diretoria; a área de dentro pode ter projetos e indicadores próprios (`estrategia.md`) e,
   quando quem responde pela diretoria decide na conferência que objetivos dela moram na área de dentro, estratégia
-  própria (`conferencia.md`, C2b).
+  própria (`conferencia-c2-c3-mapa-e-recorte.md`, C2b).
 
 A carga da área de dentro é feita por quem responde por ela, com esta mesma skill, depois que a diretoria publicou o
 mínimo dela. Na etapa 2 dela, a pergunta é a mesma: um pedaço com quem cuide do dia a dia vira área de dentro da área de

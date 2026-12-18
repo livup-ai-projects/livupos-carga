@@ -64,7 +64,7 @@ Valem para todas:
    pelo que a pessoa citar. É barato e busca na frota inteira. Evite paginar sem `name`: cada página tem ~100 mil
    caracteres. Se precisar, use `limit` pequeno. Exceção: a triagem dos apps core da conferência precisa de todos os
    apps com o `owner_area` da área, e o `list_projects` não filtra por ele; ali, pagina-se a frota
-   (`references/conferencia.md`, 5.5).
+   (`references/conferencia-c4-item-a-item.md`, 5.5).
 2. **Quais são do time:** os que têm `owner_area` igual ao id do time na plataforma (que usa `_`: a pasta `last-mile` é
    `last_mile` lá), mais os criados por gente do time com `owner_area` da área. `area_raiz` traz a área inteira (no
    Last Mile, 55 apps contra 14 do time): use só para mostrar à pessoa os que ficaram em dúvida. Em área onde todo app

@@ -32,7 +32,7 @@ marca. A visão geral de um projeto é outra coisa: na conferência da estratég
 
 **Exceção: a estratégia 2027.** A estratégia, os projetos e os indicadores da área estão restritos e
 só abrem no fim da conferência. Ali a skill pergunta, sim, candidato por candidato, o que abre, o que é reescrito e o
-que fica restrito (`references/conferencia.md`, 8.2), por critérios genéricos que incluem esta tabela. O que fica
+que fica restrito (`references/conferencia-c7-validar.md`, 8.2), por critérios genéricos que incluem esta tabela. O que fica
 restrito leva `fora_da_empresa: true` (o documento inteiro, inclusive a visão geral de um projeto, ou um documento
 separado da estratégia). Ali também não vale o "as metas do ano em `estrategia/` são abertas por desenho" da tabela
 abaixo: custo e margem que compõem meta da empresa são um dos critérios, e quem decide é quem responde pela área.

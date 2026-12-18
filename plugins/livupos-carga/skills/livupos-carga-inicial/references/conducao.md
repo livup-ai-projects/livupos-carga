@@ -772,7 +772,7 @@ numa pergunta:
 
 ## Conferência da área (a estratégia 2027 publicada)
 
-O que a pessoa lê na conferência está em `references/conferencia.md`: a abertura (C1a e C1b, com o papel de quem roda
+O que a pessoa lê na conferência está em `references/conferencia.md` e nas partes que o mapa dele lista: a abertura (C1a e C1b, com o papel de quem roda
 e o efeito de cada gravação), o mapa do que já foi conferido (C2), a pergunta do recorte e a mensagem de passagem
 (C3), o contexto antes de cada pergunta (C4), a leitura de volta das datas (C5), o efeito da nota (C6), o efeito da
 validação e as perguntas literais de aprovar (C7) e as mensagens do que cada pessoa ficou devendo (C8).

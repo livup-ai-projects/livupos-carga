@@ -6,7 +6,7 @@ A estratégia de 2027 sai do retreat da liderança. Esta referência tem o molde
 - **Captura** (seção 3, para a revisão de fevereiro de 2027; não usada em 2027): alguém do time central transforma o
   material do retreat em rascunhos, confere e manda cada diretoria receber a dela. Ninguém publica nada nessa parte.
 - **Conferência** (cada área no seu tempo, depois que a versão oficial dela sobe): parte do que está publicado e é feita com qualquer pessoa da área, por partes; quem
-  responde pela área valida. Está inteira em `references/conferencia.md`.
+  responde pela área valida. Está inteira em `references/conferencia.md` e nas partes que o mapa dele lista.
 
 Em 2027, a estratégia sobe publicada direto pelo time central, preliminar (primeiro uma versão de antes do retreat, depois a versão oficial, a saída do retreat), sem passar pela captura
 desta referência: a conferência não procura rascunho nem proposta do time central. A estratégia da empresa
@@ -379,7 +379,7 @@ diga e aponte quem cria>
 ### Código dos projetos e dos marcos
 
 - O código do projeto (`PRJ-0001`, `PRJ-0002`…) é **gerado pelo LivupOS** quando o projeto é registrado no
-  acompanhamento (`contexto_liv_up_atualizar_projeto`, `registrar`; `references/conferencia.md`, C5). É uma sequência
+  acompanhamento (`contexto_liv_up_atualizar_projeto`, `registrar`; `references/conferencia-c5-c6-start-e-registro.md`, C5). É uma sequência
   única da empresa, nunca reaproveitada, sem área nem ano.
 - O marco é `m1`, `m2`…, dentro do projeto; o marco de outro projeto é `PRJ-0001/m2`.
 - A skill **nunca inventa código**, nem no formato antigo (`PRJ-001`, `PRJ-001/M01`), que não existe no registro.
@@ -748,8 +748,8 @@ Diga o efeito de enviar, numa mensagem só, com o parágrafo de cada caso que ex
 
 > Em `<áreas>`, vou abrir uma proposta por área com os rascunhos. Nada fica no ar: quem decide cada área vê a proposta
 > na lista de pendências e decide na conversa de conferência dele. Proposta parada há 14 dias expira; se a conversa
-> passar disso, os rascunhos continuam no arquivo da diretoria. O LivupOS mostra a proposta a quem decide a área no
-> resumo diário dele; eu não mando mensagem. Para desfazer antes da decisão, eu cancelo a proposta.
+> passar disso, os rascunhos continuam no arquivo da diretoria. Quem decide a área vê a proposta nas pendências dele,
+> pelo Claude; eu não mando mensagem. Para desfazer antes da decisão, eu cancelo a proposta.
 >
 > Em `<áreas>`, nada sobe agora; os rascunhos vão no arquivo da diretoria, porque `<motivo>`.
 >
@@ -868,7 +868,7 @@ A skill não manda esses arquivos a ninguém: quem roda é quem entrega.
 
 ## 4. Conferência
 
-Está em `references/conferencia.md`: parte do que está publicado, qualquer pessoa da área conduz por partes, e quem
+Está em `references/conferencia.md` (e nas partes que o mapa dele lista): parte do que está publicado, qualquer pessoa da área conduz por partes, e quem
 responde pela área valida (tira o `preliminar`). A antiga "etapa de estratégia" (achar o rascunho do time central,
 aprovar ou recusar a proposta dele) não vale mais.
 
@@ -937,5 +937,5 @@ mesma lista à mão, item por item:
 14. Campo do sistema no cabeçalho (`camada`, `autoridade`, `status`, `owner`, `owner_id`, `revisar_em`): o LivupOS
     recusa.
 
-A conta não julga. O que só lendo se acha fica para a leitura de quem confere (`references/conferencia.md`, C4): projeto que promete algo que o
+A conta não julga. O que só lendo se acha fica para a leitura de quem confere (`references/conferencia-c4-item-a-item.md`, C4): projeto que promete algo que o
 indicador não mede, escopo que a ata cortou e o texto ainda promete, risco sem dono.
