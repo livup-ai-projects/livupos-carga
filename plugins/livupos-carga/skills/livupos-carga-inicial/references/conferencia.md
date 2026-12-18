@@ -1422,7 +1422,11 @@ agora, com tudo junto:
 - **O formato enxuto (2026-12-17.5):** se o texto publicado ainda tem tabela de metas (uma linha de tabela por meta,
   com o valor ou o critério inteiro) ou tabela de projetos, troque, na mesma mudança, pela lista curta de
   `references/estrategia.md` (seção 2, "O texto não repete o cabeçalho"), escrita a partir do cabeçalho já com o que
-  mudou nesta validação. É ajuste de formato: nenhuma meta muda, não pede entrada em `revisoes` e não é pergunta à
+  mudou nesta validação. **Nada do que a tabela diz se perde:** compare cada célula com o cabeçalho e leve, curto, à
+  linha da meta o que o cabeçalho não guarda (a base explicada, o recorte, os cenários, "a partir de"; o critério da
+  entrega, que já está no cabeçalho, não se repete). A tabela de projetos só vira lista de links se o que as outras
+  colunas dizem (escopo, meta, indicador, marcos previstos) já está no documento de cada projeto; se não está, fica a
+  tabela de projetos como está. É ajuste de formato: nenhuma meta muda, não pede entrada em `revisoes` e não é pergunta à
   pessoa; no efeito, uma linha: "o texto das metas passa para a lista curta; as metas não mudam". A tabela "Datas
   combinadas no retreat" fica como está (é o registro do retreat, lido no start).
 - **O que ficou restrito em 8.2:** a meta ou o trecho que sai de `<area>/estrategia/2027` vai, na mesma chamada, para

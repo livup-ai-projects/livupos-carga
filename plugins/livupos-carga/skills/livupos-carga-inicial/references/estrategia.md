@@ -140,6 +140,10 @@ metas:
   `revisoes`) fica só no cabeçalho, que o LivupOS lê e mostra. Nada de tabela de metas: uma linha de tabela por meta,
   com o critério inteiro, dobrava o documento, deixava o diff da validação grande demais para o chat e repetia em
   cada mudança o que já está no cabeçalho. O cabeçalho é a fonte: se os dois divergem, a conferência aponta.
+  **Curto não é cortar:** o que o material diz da meta e o cabeçalho não guarda (a base explicada, como "média de 12
+  meses; 6,9% em outubro"; o recorte, como "das de criticidade média e alta, em até 2 semanas"; os cenários, como
+  "otimista" e "conservador"; "a partir de janeiro") vai na linha da meta, em poucas palavras, ou no "Por que estas
+  metas". Nunca some.
 
 ### Estratégia da diretoria: `<area>/estrategia/2027`
 
